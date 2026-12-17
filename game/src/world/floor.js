@@ -16,9 +16,9 @@ export function drawFloor(g,x,y,w,h,seed=0){
 }
 export function drawRoomInlay(g,x,y,w,h,label){
   g.strokeStyle='rgba(243,229,195,.34)'; g.lineWidth=2; g.strokeRect(x,y,w,h);
-  g.fillStyle='rgba(10,14,24,.72)'; g.fillRect(x+8,y+6,150,20);
+  if(label){ g.fillStyle='rgba(10,14,24,.72)'; g.fillRect(x+8,y+6,150,20);
   g.fillStyle='#d8c58f'; g.font='700 11px Georgia,serif'; g.textAlign='left'; g.textBaseline='middle';
-  g.fillText(label,x+15,y+16);
+  g.fillText(label,x+15,y+16); }
 }
 export function drawCover(g,x,y,w,h,kind){
   g.fillStyle='#151d2e'; g.fillRect(x+4,y+6,w,h);

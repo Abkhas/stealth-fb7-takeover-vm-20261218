@@ -1,7 +1,7 @@
 // Saturated vision cones with sweep ghost: patrol motion readable in a still.
 export function drawCone(g,x,y,angle,len,half,state){
   const seen=state==='SEEN', wary=state==='WARY'||state==='SEARCHING';
-  for(const [da,alpha] of [[-0.30,0.16],[0,seen?0.52:wary?0.46:0.40]]){
+  for(const [da,alpha] of [[-0.22,0.08],[0,seen?0.42:wary?0.34:0.30]]){
     g.beginPath(); g.moveTo(x,y);
     g.arc(x,y,len,angle+da-half,angle+da+half); g.closePath();
     g.fillStyle=seen?`rgba(255,64,64,${alpha})`:wary?`rgba(255,150,40,${alpha})`:`rgba(255,196,64,${alpha})`;
