@@ -1,0 +1,21 @@
+# THE SALTRAIN LEDGER
+
+[![make.fun](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
+[![rank](https://make.fun/badge/best-stealth-game-20261216-1200/Abkhas/stealth-fb7-takeover-vm-20261218/rank.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
+[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/Abkhas/stealth-fb7-takeover-vm-20261218/reward.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
+
+**Bank the ledger. Carry the risk. Read the wardens.**
+
+A top-down stealth game in a rain-swept customs house: 12 rounds x 32
+tide charts = 384 levels, 1,536 named wardens, 1,152 medals, 20 cover
+kinds. Every warden telegraphs on the board — name, WARY %, look-away
+and turn timers — and one forecast plate states the next turn and the
+seen% after it. At every ledger desk choose: BANK $180 safe but the
+desk bell raises WARY +15%, CARRY $360 to the tide gate while a catch
+loses all carried value, or WAIT in drifting rain shade while WARY
+cools 76% -> 18% in 6s. Cork clatter draws wardens, lint smoke breaks
+the line, detection is always recoverable.
+
+Play: open `game/index.html`. WASD/arrows move, Shift tiptoe, E
+bank/take, 1-3 tools, R restart. Screenshots: `?shot=1..4`.
+Verify: `node tools/verify.mjs` — bot 384/384 unseen.
