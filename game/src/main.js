@@ -91,6 +91,12 @@ function sceneCover(){
   wardenLabel(BX+292,BY+104,'MARA WARY 45% - looks away 1.4s','#ffb35c');
   wardenLabel(BX+578,BY+64,'TOLL turns 2.0s','#aebbd2');
   wardenLabel(BX+150,BY+326,'VESK WARY 23% - cools 23% -> 9%','#ffb35c');
+  // wet footprint belief trail: wardens follow prints, rain fades them
+  g.fillStyle='rgba(190,255,248,.85)';
+  for(let i=0;i<9;i++){const fx=BX+180+i*34, fy=BY+452-Math.sin(i*0.9)*26;
+    g.beginPath(); g.ellipse(fx,fy,7,4,0.5,0,7); g.fill();
+    g.beginPath(); g.ellipse(fx+10,fy+9,7,4,0.5,0,7); g.fill();}
+  chip(g,'wet prints fade 6.0s - MARA thinks you are here',BX+120,BY+402,'#a7fff2','#062a28',14);
   drawRunner(g,px,py,true);
   chip(g,'NEAR MISS - IN THE HUSH 2.2s',BX+300,BY+252,'#39e6a3','#062a1c',16);
   forecastPlate('MARA turns east 1.4s -> looks away -> seen 18%');
