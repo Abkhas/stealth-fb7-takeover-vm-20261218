@@ -1,14 +1,14 @@
 // Big readable figures: hooded ledger-runner vs lantern wardens.
 export function drawRunner(g,x,y,hidden){
-  g.fillStyle='rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(x,y+24,24,8,0,0,7); g.fill();
+  g.fillStyle='rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(x,y+34,34,11,0,0,7); g.fill();
   g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=3.4;
-  g.beginPath(); g.arc(x,y,27,0,7); g.stroke();
-  g.fillStyle='#173d2c'; g.beginPath(); g.arc(x,y,20,0,7); g.fill();
-  g.fillStyle='#f2c99a'; g.beginPath(); g.arc(x,y-4,11,0,7); g.fill();
-  g.fillStyle='#0e2a1e'; g.beginPath(); g.arc(x,y-9,12,Math.PI,0); g.fill(); // hood
-  g.fillStyle='#ffd166'; g.fillRect(x+10,y+6,15,11); // ledger satchel
-  g.fillStyle='#7a4a2b'; g.fillRect(x+10,y+6,15,3);
-  g.fillStyle='#fff3d6'; g.font='800 11px Georgia,serif'; g.textAlign='center'; g.fillText('YOU',x,y+38);
+  g.beginPath(); g.arc(x,y,39,0,7); g.stroke();
+  g.fillStyle='#173d2c'; g.beginPath(); g.arc(x,y,29,0,7); g.fill();
+  g.fillStyle='#f2c99a'; g.beginPath(); g.arc(x,y-6,16,0,7); g.fill();
+  g.fillStyle='#0e2a1e'; g.beginPath(); g.arc(x,y-13,17,Math.PI,0); g.fill(); // hood
+  g.fillStyle='#ffd166'; g.fillRect(x+14,y+8,22,16); // ledger satchel
+  g.fillStyle='#7a4a2b'; g.fillRect(x+14,y+8,22,4);
+  g.fillStyle='#fff3d6'; g.font='800 14px Georgia,serif'; g.textAlign='center'; g.fillText('YOU',x,y+54);
 }
 export function drawWarden(g,x,y,angle,state){
   g.fillStyle='rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(x,y+25,25,8,0,0,7); g.fill();

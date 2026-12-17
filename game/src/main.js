@@ -28,26 +28,26 @@ function header(round, alarm, time, loot, state, stateColor){
 }
 function railBankCarry(){
   plate(g,RX,BY,RW,196,'#101827','#ffd166',7);
-  text(g,'NEXT MOVE - pick one',RX+RW/2,BY+22,16,'#ffd166','center',800);
+  text(g,'NEXT MOVE',RX+RW/2,BY+22,16,'#ffd166','center',800);
   const b=bankOutcome(45), c=carryOutcome(), w=waitOutcome(45,18,2.4);
   plate(g,RX+12,BY+38,RW-24,46,'#123524','#39e6a3',6);
   text(g,'1  BANK $180',RX+24,BY+54,19,'#a7ffc9','left',800);
-  text(g,'safe - bell: WARY 45% -> 60%',RX+24,BY+73,13,'#e8f5e9');
+  text(g,'WARY 45% -> 60%',RX+24,BY+73,13,'#e8f5e9');
   plate(g,RX+12,BY+90,RW-24,46,'#3d2410','#ffb35c',6);
   text(g,'2  CARRY $360',RX+24,BY+106,19,'#ffd9a0','left',800);
-  text(g,'catch loses all $360 carried',RX+24,BY+125,13,'#fff0dd');
+  text(g,'lose $360 if caught',RX+24,BY+125,13,'#fff0dd');
   plate(g,RX+12,BY+142,RW-24,46,'#0b3230','#39e6d0',6);
   text(g,'3  WAIT 2.4s',RX+24,BY+158,19,'#a7fff2','left',800);
-  text(g,'rain shade: seen 45% -> 18%',RX+24,BY+177,13,'#e0fffa');
+  text(g,'seen 45% -> 18%',RX+24,BY+177,13,'#e0fffa');
   return [b,c,w];
 }
 function railProof(y){
   plate(g,RX,y,RW,150,'#0d1420','#c9a24d',7);
   text(g,`${LEVELS} LEVELS`,RX+RW/2,y+26,25,'#ffffff','center',800);
-  text(g,'12 rounds x 32 tide charts',RX+RW/2,y+50,13,'#d8c58f','center');
+  
   text(g,`${TOTAL_WARDENS.toLocaleString()} WARDENS`,RX+RW/2,y+78,20,'#ffd166','center',800);
   text(g,`${MEDALS.toLocaleString()} MEDALS - ${COVER_KINDS.length} COVER KINDS`,RX+RW/2,y+104,14,'#f3e5c3','center',800);
-  text(g,'unseen / swift / clean',RX+RW/2,y+126,12,'#aebbd2','center');
+  
 }
 function footer(activeTool){
   plate(g,8,554,1016,78,'#0d1420','#c9a24d',6);
@@ -57,8 +57,8 @@ function footer(activeTool){
     text(g,`[${tool.key}] ${tool.name} x${tool.count}  -$${tool.price}`,x+12,582,16,'#f3e5c3','left',800);
     text(g,tool.line,x+12,604,12,'#aebbd2');
   });
-  text(g,'WASD move - SHIFT tiptoe - E bank/take',624,582,15,'#f3e5c3','left',800);
-  text(g,'1-3 tools - click toss cork - R restart',624,606,13,'#aebbd2');
+  text(g,'WASD - SHIFT tiptoe - E bank',624,582,15,'#f3e5c3','left',800);
+  
 }
 function boardBase(seed){
   drawFloor(g,BX,BY,BW,BH,seed);
@@ -103,7 +103,7 @@ function sceneCover(){
   railBankCarry(); railProof(BY+208);
   plate(g,RX,BY+370,RW,130,'#0d1420','#39e6d0',7);
   text(g,'RAIN masks steps',RX+RW/2,BY+396,17,'#a7fff2','center',800);
-  text(g,'SHADE drifts east 2.4s',RX+RW/2,BY+424,15,'#e0fffa','center');
+  text(g,'drifts east 2.4s',RX+RW/2,BY+424,15,'#e0fffa','center');
   text(g,'TIDE BELL in 0:21',RX+RW/2,BY+452,15,'#ffd166','center',800);
   meter(g,RX+24,BY+468,RW-48,45,'#ffb35c');
   footer(0);
@@ -127,7 +127,7 @@ function sceneSeen(){
   railBankCarry(); railProof(BY+208);
   plate(g,RX,BY+370,RW,130,'#2a100d','#ff6b5e',7);
   text(g,'CATCH LOSES $360',RX+RW/2,BY+402,19,'#ffb0a0','center',800);
-  text(g,'banked $180 stays safe',RX+RW/2,BY+432,14,'#ffe2dc','center');
+  text(g,'$180 banked safe',RX+RW/2,BY+432,14,'#ffe2dc','center');
   meter(g,RX+24,BY+456,RW-48,76,'#ff6b5e');
   footer(1);
 }
@@ -152,7 +152,7 @@ function sceneClatter(){
   railBankCarry(); railProof(BY+208);
   plate(g,RX,BY+370,RW,130,'#0d1420','#ffd166',7);
   text(g,'FOOTFALL: SOFT',RX+RW/2,BY+396,17,'#a7ffc9','center',800);
-  text(g,'rain masks tiptoe steps',RX+RW/2,BY+424,14,'#e8f5e9','center');
+  
   meter(g,RX+24,BY+448,RW-48,18,'#39e6a3');
   footer(0);
 }
