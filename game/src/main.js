@@ -72,7 +72,13 @@ function wardenLabel(x,y,s,color){
   plate(g,x-w/2,y,w,30,'rgba(8,11,18,.92)',color,5);
   text(g,s,x,y+15,16,color,'center',800);
 }
-function paleRainBand(x,w){
+function paleRainBand(x,w,wind){
+  // ghost of where the band sat before the last wind shove
+  if(wind){
+    g.strokeStyle='rgba(243,229,195,.75)'; g.lineWidth=2.5; g.setLineDash([9,7]);
+    g.strokeRect(x-62,BY+4,w,BH-8); g.setLineDash([]);
+    text(g,'band was here',x-62+w/2,BY+BH-16,13,'rgba(243,229,195,.9)','center',800);
+  }
   const grad=g.createLinearGradient(x,0,x+w,0);
   grad.addColorStop(0,'rgba(243,229,195,0)'); grad.addColorStop(.18,'rgba(243,229,195,.88)');
   grad.addColorStop(.82,'rgba(243,229,195,.88)'); grad.addColorStop(1,'rgba(243,229,195,0)');
@@ -81,6 +87,18 @@ function paleRainBand(x,w){
   for(let i=0;i<34;i++){const rx=x+24+((i*47)%(w-48)), ry=BY+18+((i*83)%(BH-60));
     g.beginPath();g.moveTo(rx,ry);g.lineTo(rx-6,ry+18);g.stroke();}
   text(g,'PALE RAIN = SAFE',x+w/2,BY+18,14,'#5a4a22','center',800);
+  if(wind){
+    // fat wind arrow + timer: the band itself is about to slide east again
+    const ay=BY+52;
+    g.strokeStyle='#0b6e5d'; g.fillStyle='#0b6e5d'; g.lineWidth=9; g.lineCap='round';
+    g.beginPath(); g.moveTo(x-88,ay); g.lineTo(x+w-34,ay); g.stroke();
+    g.beginPath(); g.moveTo(x+w-6,ay); g.lineTo(x+w-44,ay-17); g.lineTo(x+w-44,ay+17); g.closePath(); g.fill();
+    plate(g,x+8,ay+16,w-16,30,'rgba(8,11,18,.92)','#39e6a3',6);
+    text(g,`WIND \u2192 east in ${wind}`,x+w/2,ay+31,16,'#a7ffc9','center',800);
+    // recovery cools readout ON the band, under the player
+    plate(g,x+8,BY+BH-150,w-16,34,'rgba(8,11,18,.92)','#39e6d0',6);
+    text(g,'WARY 45%\u219218% cools in rain',x+w/2,BY+BH-133,15,'#a7fff2','center',800);
+  }
 }
 function timerChip(x,y,s,color){
   g.font='800 14px Georgia,serif'; const w=g.measureText(s).width+18;
@@ -94,12 +112,15 @@ function forecastPlate(s){
 function sceneCover(){
   header(6,22,'0:12.0',540,'NEAR MISS','#ffb35c');
   boardBase(1);
-  paleRainBand(BX+372,196);
   drawDesk(g,BX+300,BY+292); drawGate(g,BX+690,BY+300,true);
-  // three narrow cones, spread apart, none crossing the pale band centre
-  drawCone(g,BX+250,BY+150,0.55,185,0.36,'WARY');
+  // cones FIRST: MARA's cone spears into the pale band and the band edge
+  // visibly slices it — inside the slice seen% drops 82% -> 18%
+  drawCone(g,BX+250,BY+150,0.55,300,0.36,'WARY');
   drawCone(g,BX+620,BY+120,2.85,175,0.36,'ON ROUNDS');
   drawCone(g,BX+150,BY+400,-0.55,175,0.36,'WARY');
+  paleRainBand(BX+372,196,'2.4s');
+  plate(g,BX+398,BY+238,190,30,'#0b6e5d','#a7ffc9',6);
+  text(g,'cone cut · seen 82%\u219218%',BX+493,BY+253,15,'#ffffff','center',800);
   drawWarden(g,BX+250,BY+150,0.55,'WARY');
   drawWarden(g,BX+620,BY+120,2.85,'ON ROUNDS');
   drawWarden(g,BX+150,BY+400,-0.55,'WARY');
@@ -116,11 +137,11 @@ function sceneCover(){
   g.strokeStyle='#ff5a4d'; g.lineWidth=5;
   g.beginPath(); g.moveTo(BX+172,BY+398); g.lineTo(BX+208,BY+434); g.moveTo(BX+208,BY+398); g.lineTo(BX+172,BY+434); g.stroke();
   drawRunner(g,px,py,true);
-  forecastPlate('MARA CHASES WET PRINTS — YOU IN PALE RAIN · seen 18%');
+  forecastPlate('WIND SLIDES YOUR COVER EAST — RIDE THE BAND · seen 18%');
   railBankCarry(); railProof(BY+208);
   plate(g,RX,BY+370,RW,130,'#0d1420','#39e6d0',7);
   text(g,'RAIN masks steps',RX+RW/2,BY+396,17,'#a7fff2','center',800);
-  text(g,'drifts east 2.4s',RX+RW/2,BY+424,15,'#e0fffa','center');
+  text(g,'WIND shoves band east 2.4s',RX+RW/2,BY+424,15,'#e0fffa','center');
   text(g,'TIDE BELL in 0:21',RX+RW/2,BY+452,15,'#ffd166','center',800);
   meter(g,RX+24,BY+468,RW-48,45,'#ffb35c');
   footer(0);
@@ -128,10 +149,10 @@ function sceneCover(){
 function sceneSeen(){
   header(8,64,'1:01.4',540,'SEEN','#ff6b5e');
   boardBase(2);
-  paleRainBand(BX+500,196);
   drawDesk(g,BX+180,BY+350); drawGate(g,BX+690,BY+150,false);
   drawCone(g,BX+470,BY+170,0.95,215,0.38,'SEEN');
   drawCone(g,BX+190,BY+150,0.35,185,0.36,'SEARCHING');
+  paleRainBand(BX+500,196,'1.1s');
   drawWarden(g,BX+470,BY+170,0.95,'SEEN');
   drawWarden(g,BX+190,BY+150,0.35,'SEARCHING');
   timerChip(BX+410,BY+104,'DORAN SEEN 100%','#ff8a7a');
@@ -151,10 +172,10 @@ function sceneSeen(){
 function sceneClatter(){
   header(7,8,'0:58.4',0,'CLATTER','#ffd166');
   boardBase(3);
-  paleRainBand(BX+96,196);
   drawDesk(g,BX+610,BY+390); drawGate(g,BX+690,BY+190,true);
   drawCone(g,BX+430,BY+150,2.45,190,0.36,'SEARCHING');
   drawCone(g,BX+610,BY+300,3.45,180,0.36,'WARY');
+  paleRainBand(BX+96,196,'3.8s');
   drawWarden(g,BX+430,BY+150,2.45,'SEARCHING');
   drawWarden(g,BX+610,BY+300,3.45,'WARY');
   timerChip(BX+366,BY+86,'JORY 62% · 2.1s','#ffb35c');
