@@ -236,3 +236,12 @@ export function causeSentence(kind){
 export function causeSentenceLine(){
   return ['cover','seen','clatter','recovery'].map(causeSentence).join(' | ');
 }
+
+// r26 hard label cut for INKPAW legibility: sash/curtain-pill/beam-
+// label/ghost-timer/desk-words/route-dots/state-word all cut; each
+// system stated once (sentence, chain, footer, name plate). Player
+// 1.38x, cone alpha .80, chain verbs 19px.
+export function labelCut(){
+  return ['sash cut to chest badge','curtain pill cut','beam label cut','ghost timer cut','desk words cut','route dots cut','player 1.38x cone .80'];
+}
+export function labelCutLine(){ return labelCut().join(' | '); }

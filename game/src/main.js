@@ -253,7 +253,7 @@ function sceneSeen(){
   drawBeliefBubble(BX+520,BY+190,sceneMachinery('seen').belief,100);
   drawRoutePrediction([[BX+800,BY+336],[BX+770,BY+428],[BX+852,BY+300],[BX+896,BY+196]],sceneMachinery('seen').route,'#39e6d0',-150);
   drawRunner(g,BX+800,BY+330,false);
-  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+800,ground-252,0],[BX+688,ground-122,-1],[BX+812,ground-162,1]]);
+  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+756,ground-252,-1],[BX+688,ground-122,-1],[BX+812,ground-162,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -277,7 +277,7 @@ function sceneClatter(){
   drawBeliefGhost(g,BX+348,BY+372);
   drawBeliefBubble(BX+500,BY+180,sceneMachinery('clatter').belief,62,'#ffd166');
   drawRoutePrediction([[BX+185,BY+336],[BX+430,BY+452],[BX+700,BY+440],[BX+884,BY+240]],sceneMachinery('clatter').route);
-  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,1],[BX+128,BY+392,1],[BX+762,BY+160,-1]]);
+  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1],[BX+762,BY+196,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -375,11 +375,7 @@ function rainCurtain(x,w,label){
   g.strokeStyle='#0b6e5d'; g.fillStyle='#0b6e5d'; g.lineWidth=7; g.lineCap='round';
   g.beginPath(); g.moveTo(x-70,ay); g.lineTo(x+w-40,ay); g.stroke();
   g.beginPath(); g.moveTo(x+w-8,ay); g.lineTo(x+w-50,ay-18); g.lineTo(x+w-50,ay+18); g.closePath(); g.fill();
-  g.font='800 16px Georgia,serif';
-  const tw=g.measureText(label).width+28;
-  g.fillStyle='rgba(6,42,28,.95)'; g.beginPath(); g.roundRect(x+w/2-tw/2,ay+14,tw,32,8); g.fill();
-  g.strokeStyle='#39e6a3'; g.lineWidth=2.4; g.stroke();
-  text(g,label,x+w/2,ay+30,16,'#a7ffc9','center',800);
+  // r26: curtain label pill cut - sentence + wind arrow say it
 }
 // profile watcher: tall coat, hat, lantern arm, memory sash ON the body
 function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#9333d6'){
@@ -411,16 +407,18 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#9333d6'){
   g.fillStyle='#2e2013'; g.fillRect(lx-13,ly-18,26,36);
   g.fillStyle='#ffe08a'; g.fillRect(lx-8,ly-12,16,24);
   g.strokeStyle='#ffd166'; g.lineWidth=2.6; g.strokeRect(lx-13,ly-18,26,36);
-  // MEMORY SASH across the coat: belief + % written on the body
-  g.save(); g.translate(x,top+128); g.rotate(-0.42*dir);
-  g.fillStyle='rgba(255,243,214,.97)'; g.fillRect(-136,-25,272,50);
-  g.strokeStyle=state==='SEEN'?'#ff5a4d':'#c9a24d'; g.lineWidth=4.2; g.strokeRect(-136,-25,272,50);
-  text(g,memory,0,1,21,'#7a1f1f','center',800);
-  g.restore();
+  // r26: diagonal memory sash CUT (duplicated chain BELIEVES verb,
+  // biggest clutter). Belief stays on body as one small chest badge.
+  g.font='800 15px Georgia,serif';
+  const mw=g.measureText(memory).width+22;
+  g.fillStyle='rgba(255,243,214,.97)';
+  g.beginPath(); g.roundRect(x-mw/2,top+112,mw,27,8); g.fill();
+  g.strokeStyle=state==='SEEN'?'#ff5a4d':'#c9a24d'; g.lineWidth=3; g.stroke();
+  text(g,memory,x,top+126,15,'#7a1f1f','center',800);
   // suspicion arc over the hat + name at feet
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
-  text(g,state,x,top-56,21,state==='SEEN'?'#ff8a7a':'#ffb35c','center',800);
+  // r26: state word above hat cut - cause sentence carries it
   g.font='800 17px Georgia,serif';
   const nw=g.measureText(name).width+26;
   g.fillStyle='rgba(8,11,18,.92)'; g.beginPath(); g.roundRect(x-nw/2,ground+14,nw,28,7); g.fill();
@@ -434,8 +432,8 @@ function sideBeam(x,y,dir,len,state,curtainX){
   const col=seen?'255,38,38':'255,122,0';
   g.beginPath(); g.moveTo(x,y);
   g.lineTo(x+dir*len,y-84); g.lineTo(x+dir*len,y+96); g.closePath();
-  g.fillStyle=`rgba(${col},.66)`; g.fill();
-  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=5.5; g.stroke();
+  g.fillStyle=`rgba(${col},.80)`; g.fill();
+  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=7; g.stroke();
   g.strokeStyle='rgba(255,255,255,.98)'; g.lineWidth=5;
   g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len*0.8,y+6); g.stroke();
   if(curtainX){ // spray dissolve inside curtain + hot entry edge
@@ -465,11 +463,13 @@ function beamLabel(cx,y){
   text(g,label,cx,y+16,16,'#ffd9a8','center',800);
 }
 function sideRunner(x,ground,hidden,label){
+  // r26: player figure 1.38x - was 'small blob' in INKPAW verdicts
+  g.save(); g.translate(x,ground); g.scale(1.38,1.38); g.translate(-x,-ground);
   g.fillStyle='rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(x,ground+8,52,11,0,0,7); g.fill();
   g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=4.4;
   g.beginPath(); g.ellipse(x,ground-52,58,72,0,0,7); g.stroke();
   // crouched profile cloak, scarf streaming west, ledger under arm
-  g.fillStyle='#1e8a4c'; g.beginPath();
+  g.fillStyle='#17b964'; g.beginPath();
   g.moveTo(x-44,ground); g.quadraticCurveTo(x-52,ground-86,x-8,ground-116);
   g.quadraticCurveTo(x+34,ground-128,x+44,ground-78);
   g.quadraticCurveTo(x+48,ground-30,x+36,ground);
@@ -491,6 +491,7 @@ function sideRunner(x,ground,hidden,label){
   g.fillStyle='rgba(6,42,28,.94)'; g.beginPath(); g.roundRect(x-w/2,ground+14,w,28,7); g.fill();
   g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=2.2; g.stroke();
   text(g,label,x,ground+28,16,hidden?'#a7ffc9':'#ffd166','center',800);
+  g.restore();
 }
 function sideGhost(x,ground){
   g.strokeStyle='rgba(255,90,77,1)'; g.lineWidth=4.4; g.setLineDash([9,7]);
@@ -502,7 +503,7 @@ function sideGhost(x,ground){
   g.fillStyle='rgba(255,180,170,.9)'; g.beginPath(); g.arc(x+24,ground-96,16,0,7); g.fill();
   g.fillStyle='#ff5a4d'; g.font='800 34px Georgia,serif'; g.textAlign='center';
   g.fillText('?',x,ground-44);
-  text(g,'GHOST \u00b7 3.2s',x,ground+28,15,'#ff8a7a','center',800);
+  // r26: ghost timer label cut - chain verb carries 3.2s
 }
 function sidePrints(x0,x1,y,n,labelDx=-110,labelDy=-72,slope=0,showLabel=true){
   for(let i=0;i<n;i++){ const fx=x0+(x1-x0)*i/(n-1), fy=y+(fx-x0)*slope+(i%2?7:-7);
@@ -524,16 +525,8 @@ function sideRoute(pts,label,labelDx=-90){
   g.beginPath(); g.moveTo(pts[0][0],pts[0][1]);
   for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]);
   g.stroke(); g.setLineDash([]);
-  pts.slice(1).forEach((p,i)=>{
-    g.fillStyle='#062a1c'; g.beginPath(); g.arc(p[0],p[1],15,0,7); g.fill();
-    g.strokeStyle='#39e6a3'; g.lineWidth=3; g.stroke();
-    text(g,String(i+1),p[0],p[1]+1,15,'#39e6a3','center',800);
-  });
-  g.font='800 15px Georgia,serif';
-  const w=g.measureText(label).width+24;
-  g.fillStyle='rgba(6,42,28,.94)'; g.beginPath(); g.roundRect(pts[0][0]-w/2+labelDx,pts[0][1]+22,w,30,8); g.fill();
-  g.strokeStyle='#39e6a3'; g.lineWidth=2.2; g.stroke();
-  text(g,label,pts[0][0]+labelDx,pts[0][1]+37,15,'#39e6a3','center',800);
+  // r26: route dots+label cut (numbered dots collided with chain
+  // badges); dashed path to the gate reads alone
 }
 function sideDesk(x,ground){
   g.fillStyle='#8a5a33'; g.fillRect(x-64,ground-74,128,74);
@@ -544,8 +537,7 @@ function sideDesk(x,ground){
   for(let i=0;i<3;i++){ g.beginPath(); g.moveTo(x-36,ground-89+i*7); g.lineTo(x+20,ground-89+i*7); g.stroke(); }
   g.fillStyle='#ffd166'; g.beginPath(); g.arc(x+46,ground-84,12,Math.PI,0); g.fill();
   g.fillRect(x+32,ground-84,28,5);
-  text(g,'BANK $180 \u00b7 bell rings',x,ground-40,16,'#ffd166','center',800);
-  text(g,'CARRY $360 at risk',x,ground-18,15,'#ffb35c','center',800);
+  // r26: desk BANK/CARRY words cut - priced footer carries them
 }
 
 
@@ -570,15 +562,15 @@ function drawCausalLoop(kind, anchors){
   }
   steps.forEach((st,i)=>{
     const [x,y,side]=anchors[i];
-    g.font='800 16.5px Georgia,serif';
+    g.font='800 19px Georgia,serif';
     const w=g.measureText(st.verb).width+26;
-    const tx=side<0?x-22-w:side>0?x+22:x-w/2, ty=y-15;
-    g.fillStyle='rgba(40,8,6,.94)'; g.beginPath(); g.roundRect(tx,ty,w,30,8); g.fill();
+    const tx=side<0?x-26-w:side>0?x+26:x-w/2, ty=y-17;
+    g.fillStyle='rgba(40,8,6,.94)'; g.beginPath(); g.roundRect(tx,ty,w,34,8); g.fill();
     g.strokeStyle='#ffd166'; g.lineWidth=2.4; g.stroke();
-    text(g,st.verb,tx+w/2,y,16.5,'#ffe9b8','center',800);
-    g.fillStyle='#7a1f1f'; g.beginPath(); g.arc(x,y,19,0,7); g.fill();
+    text(g,st.verb,tx+w/2,y,19,'#ffe9b8','center',800);
+    g.fillStyle='#7a1f1f'; g.beginPath(); g.arc(x,y,22,0,7); g.fill();
     g.strokeStyle='#ffd166'; g.lineWidth=3.2; g.stroke();
-    text(g,String(i+1),x,y+1,19,'#ffffff','center',800);
+    text(g,String(i+1),x,y+1,21,'#ffffff','center',800);
   });
 }
 
@@ -607,11 +599,11 @@ function forecastSign(x,y,kind){
 }
 function drawCauseSentence(kind,x,y,align='left'){
   const label=causeSentence(kind);
-  g.font='italic 800 24px Georgia,serif';
+  g.font='italic 800 27px Georgia,serif';
   const w=g.measureText(label).width;
   const tx=align==='left'?x:x-w;
   g.fillStyle='rgba(6,10,18,.72)';
-  g.beginPath(); g.roundRect(tx-14,y-19,w+28,38,10); g.fill();
+  g.beginPath(); g.roundRect(tx-16,y-22,w+32,44,10); g.fill();
   g.strokeStyle='rgba(255,209,102,.85)'; g.lineWidth=2; g.stroke();
   g.fillStyle='#fff3d6'; g.textAlign='left'; g.textBaseline='middle';
   g.fillText(label,tx,y+1);
@@ -624,7 +616,7 @@ function sceneSideCover(){
   sidePrints(BX+180,BX+430,ground+34,6,-56,-72,0,false);
   sideBeam(BX+392,ground-122,1,430,'WARY',BX+560);
   sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s','REMEMBERS: WEST ?',45,'WARY');
-  rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192'); beamLabel(BX+710,ground-218);
+  rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
   sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('cover',BX+26,BY+82);
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
@@ -646,7 +638,7 @@ function sceneSideSeen(){
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN \u2014 RUN');
   drawCauseSentence('seen',BX+26,BY+118);
-  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+800,ground-252,0],[BX+688,ground-122,-1],[BX+812,ground-162,1]]);
+  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+756,ground-252,-1],[BX+688,ground-122,-1],[BX+812,ground-162,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -664,7 +656,7 @@ function sceneSideClatter(){
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('clatter',BX+26,BY+104);
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
-  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,1],[BX+128,BY+392,1],[BX+762,BY+160,-1]]);
+  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1],[BX+762,BY+196,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -675,7 +667,7 @@ function sceneSideRecovery(){
   sidePrints(BX+180,BX+410,ground+34,6,-110,-72,0,false);
   sideBeam(BX+404,ground-122,1,420,'SEARCHING',BX+570);
   sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','REMEMBERS: WEST ?',38,'SEARCHING');
-  rainCurtain(BX+570,290,'RAIN SHADE \u00b7 it cools you'); beamLabel(BX+715,ground-218);
+  rainCurtain(BX+570,290,'RAIN SHADE \u00b7 it cools you');
   drawGate(g,BX+902,BY+330,true,1.75);
   sideRunner(BX+712,ground,true,'YOU \u00b7 COOLING');
   drawCauseSentence('recovery',BX+26,BY+118);
