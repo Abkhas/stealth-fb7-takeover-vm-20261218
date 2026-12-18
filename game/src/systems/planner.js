@@ -36,6 +36,28 @@ export function guardStrip(wardens){
 export function guardStripLine(wardens){
   return guardStrip(wardens).map(w => w.label).join('  |  ');
 }
+// r15 detection plate: ONE board-scale plate per gameplay scene, merged
+// with the headline - the detection feedback r14 declutter removed
+// (cools %->% + look-away forecast), stated where the decision happens,
+// not stacked as separate counters. from/to drive the cools meter bar.
+export function detectionPlate(kind){
+  if(kind==='seen') return {
+    headline: 'TOLL 100% SEEN \u00b7 lint smoke breaks the line 3.0s',
+    detection: 'seen 100% \u2192 18% \u00b7 alarm cools 76% \u2192 18% in 6s rain',
+    from: 76, to: 18, color: '#ff8a7a' };
+  if(kind==='clatter') return {
+    headline: 'decoy prints -$40 \u2192 MARA follows the ghost 3.2s',
+    detection: 'MARA 62% SEARCHING \u2192 seen 9% \u00b7 cools 62% \u2192 18%',
+    from: 62, to: 18, color: '#ffd166' };
+  return {
+    headline: 'BACKWARDS PRINTS  -$40',
+    detection: 'MARA 45% WARY \u00b7 looks away 1.4s \u2192 seen 18% \u00b7 cools 76% \u2192 18%',
+    from: 76, to: 18, color: '#ffb35c' };
+}
+export function detectionPlateLine(kind){
+  const d = detectionPlate(kind);
+  return d.headline + ' | ' + d.detection;
+}
 // r14 almanac: mechanics stated once, on the grade shot - the depth
 // list VM55/INKPAW separators carry, instead of counters per scene.
 export function almanacMechanics(){

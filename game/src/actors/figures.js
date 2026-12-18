@@ -6,12 +6,12 @@ export function drawRunner(g,x,y,hidden){
   g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=4;
   g.beginPath(); g.arc(x,y,48,0,7); g.stroke();
   // cloak body with a trailing hem
-  g.fillStyle='#14532d'; g.beginPath();
+  g.fillStyle='#1e8a4c'; g.beginPath();
   g.moveTo(x-30,y+38); g.quadraticCurveTo(x-38,y-8,x-16,y-26);
   g.quadraticCurveTo(x,y-36,x+16,y-26); g.quadraticCurveTo(x+38,y-8,x+30,y+38);
   g.quadraticCurveTo(x+12,y+30,x,y+40); g.quadraticCurveTo(x-14,y+30,x-30,y+38);
   g.closePath(); g.fill();
-  g.strokeStyle='#0b3520'; g.lineWidth=2.4; g.stroke();
+  g.strokeStyle='#eafff2'; g.lineWidth=3.2; g.stroke();
   g.strokeStyle='rgba(120,230,170,.55)'; g.lineWidth=2;
   g.beginPath(); g.moveTo(x-18,y+30); g.quadraticCurveTo(x-24,y-4,x-8,y-22); g.stroke();
   // face + hood + eyes looking at the gate
@@ -50,19 +50,22 @@ export function drawBeliefGhost(g,x,y){
   g.fillText('?',x,y+14);
 }
 const WARDEN_LOOK={
-  MARA:{coat:'#6d28a8',hat:'tall',skin:'#e8b98d',scale:1.18},
-  TOLL:{coat:'#31456e',hat:'cap',skin:'#c98d5f',scale:1.28},
-  VESK:{coat:'#7a3b16',hat:'hood',skin:'#f2c99a',scale:1.02},
+  MARA:{coat:'#9333d6',hat:'tall',skin:'#e8b98d',scale:1.18},
+  TOLL:{coat:'#3f6fb5',hat:'cap',skin:'#c98d5f',scale:1.28},
+  VESK:{coat:'#c05a1e',hat:'hood',skin:'#f2c99a',scale:1.02},
 };
 export function drawWarden(g,x,y,angle,state,name='MARA'){
   const L=WARDEN_LOOK[name]||WARDEN_LOOK.MARA, s=L.scale;
   g.fillStyle='rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(x,y+34*s,30*s,10*s,0,0,7); g.fill();
   // long coat body
-  g.fillStyle=state==='SEEN'?'#8e1f1f':L.coat; g.beginPath();
+  g.fillStyle=state==='SEEN'?'#c22a2a':L.coat; g.beginPath();
   g.moveTo(x-24*s,y+34*s); g.quadraticCurveTo(x-28*s,y-6*s,x-13*s,y-20*s);
   g.quadraticCurveTo(x,y-28*s,x+13*s,y-20*s); g.quadraticCurveTo(x+28*s,y-6*s,x+24*s,y+34*s);
   g.closePath(); g.fill();
-  g.strokeStyle='#f3e5c3'; g.lineWidth=2.2; g.stroke();
+  g.strokeStyle='#ffffff'; g.lineWidth=3.4; g.stroke();
+  // state halo ring: wardens never blend into the floor (r15)
+  g.strokeStyle=state==='SEEN'?'#ff5a4d':state==='CALM'?'rgba(167,255,201,.9)':'#ffd166';
+  g.lineWidth=4; g.beginPath(); g.ellipse(x,y+36*s,40*s,13*s,0,0,7); g.stroke();
   // brass buttons + belt
   g.fillStyle='#ffd166';
   for(let i=0;i<3;i++){ g.beginPath(); g.arc(x,y+(2+i*11)*s,2.6,0,7); g.fill(); }

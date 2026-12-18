@@ -2,10 +2,10 @@
 // windows, hanging lamps, barrels, a sleeping cat - a place people work in,
 // not a checkerboard diagram (r6 scene-class fix from gate verdicts).
 export function drawFloor(g,x,y,w,h,seed=0){
-  g.fillStyle='#7d6242'; g.fillRect(x,y,w,h);
+  g.fillStyle='#a37f52'; g.fillRect(x,y,w,h);
   const plank=34;
   for(let py=y,i=0;py<y+h;py+=plank,i++){
-    g.fillStyle=i%2?'#8a6d49':'#755a3a'; g.fillRect(x,py,w,plank-2);
+    g.fillStyle=i%2?'#b08a58':'#99744a'; g.fillRect(x,py,w,plank-2);
     g.strokeStyle='rgba(30,20,10,.55)'; g.lineWidth=1.4;
     g.beginPath(); g.moveTo(x,py+plank-2); g.lineTo(x+w,py+plank-2); g.stroke();
     g.strokeStyle='rgba(120,90,55,.5)';
@@ -15,7 +15,7 @@ export function drawFloor(g,x,y,w,h,seed=0){
     g.beginPath(); g.moveTo(x,py+plank/2);
     g.bezierCurveTo(x+w*.3,py+plank/2-4,x+w*.6,py+plank/2+4,x+w,py+plank/2); g.stroke();
   }
-  g.fillStyle='rgba(165,62,52,.92)'; g.fillRect(x+70,y+h-118,w-210,64);
+  g.fillStyle='rgba(196,74,60,.95)'; g.fillRect(x+70,y+h-118,w-210,64);
   g.strokeStyle='#c9a24d'; g.lineWidth=2.4; g.strokeRect(x+78,y+h-110,w-226,48);
   g.strokeStyle='rgba(201,162,77,.5)';
   for(let rx=x+110;rx<x+w-170;rx+=44){ g.beginPath();
@@ -30,7 +30,7 @@ export function drawFloor(g,x,y,w,h,seed=0){
   }
 }
 function shelf(g,x,y,w){
-  g.fillStyle='#4a3520'; g.fillRect(x,y,w,58);
+  g.fillStyle='#63482a'; g.fillRect(x,y,w,58);
   g.fillStyle='#6b4a2a'; g.fillRect(x,y+52,w,6);
   const cols=['#8e3b2f','#2f5d50','#31456e','#8a6d2f','#5d3a63','#7a4a2b','#3f6b35'];
   let bx=x+6;
@@ -107,8 +107,8 @@ function clerk(g,x,y){
   g.fillStyle='#8e3b2f'; g.fillRect(x+26,y+14,11,8);
 }
 export function drawInhabited(g,x,y,w,h,seed=0,sparse=false){
-  g.fillStyle='#5a4630'; g.fillRect(x,y,w,66);
-  g.fillStyle='#43331f'; g.fillRect(x,y+62,w,5);
+  g.fillStyle='#7a5f3d'; g.fillRect(x,y,w,66);
+  g.fillStyle='#5d4729'; g.fillRect(x,y+62,w,5);
   shelf(g,x+14,y+6,238); shelf(g,x+470,y+6,250);
   windowRain(g,x+272,y+4); windowRain(g,x+356,y+4);
   if(!sparse){ crateStack(g,x+22,y+250); barrel(g,x+52,y+428); barrel(g,x+96,y+446);

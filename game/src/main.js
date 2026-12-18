@@ -8,7 +8,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -52,12 +52,24 @@ function drawBackwardsPrints(x0,y0,x1,y1,n,toeDir=1){
     g.fillStyle='rgba(16,80,74,.95)';
     for(const dy of [-7,0,7]){ g.beginPath(); g.arc(fx+19*toeDir,fy+dy,3.6,0,7); g.fill(); } }
 }
+function coolsBar(x,y,w,from,to,color){
+  // detection-feedback meter: hot % draining to the cooled %, board scale
+  g.fillStyle='#232c3d'; g.fillRect(x,y,w,12);
+  g.fillStyle=color; g.fillRect(x,y,w*from/100,12);
+  g.fillStyle='#39e6a3'; g.fillRect(x,y,w*to/100,12);
+  g.strokeStyle='rgba(255,255,255,.8)'; g.lineWidth=1.6; g.strokeRect(x,y,w,12);
+  text(g,`${from}%`,x+w*from/100-8,y+6,12,'#10131c','right',800);
+  text(g,`${to}%`,x+w*to/100+8,y+6,12,'#a7ffc9','left',800);
+}
 function decoyPlate(x,y){
-  // the priced misdirect, on the board where the decision happens
-  const d=decoyOutcome(45);
-  plate(g,x,y,352,70,'rgba(52,10,8,.96)','#ff5a4d',8);
-  text(g,`BACKWARDS PRINTS  -$${d.price}`,x+18,y+20,21,'#ffd9d2','left',800);
-  text(g,`MARA follows \u2192 ghost ${maraFollowGhostIn(0).toFixed(1)}s \u00b7 you slip east`,x+18,y+48,16,'#ffb3a7','left',800);
+  // r15: priced misdirect + detection feedback MERGED in one plate -
+  // headline, look-away forecast, cools meter. Not stacked counters.
+  const d=detectionPlate('cover');
+  plate(g,x,y,470,96,'rgba(52,10,8,.97)','#ff5a4d',8);
+  text(g,d.headline,x+18,y+22,23,'#ffd9d2','left',800);
+  text(g,`MARA follows \u2192 ghost ${maraFollowGhostIn(0).toFixed(1)}s \u00b7 you slip east`,x+18,y+50,16,'#ffb3a7','left',800);
+  text(g,d.detection,x+18,y+74,15,'#fff3d6','left',800);
+  coolsBar(x+18,y+84,434,d.from,d.to,d.color);
 }
 function footer(activeTool){
   plate(g,8,554,1016,78,'#0d1420','#c9a24d',6);
@@ -125,9 +137,13 @@ function paleRainBand(x,w,wind){
     text(g,`WIND \u2192 east in ${wind}`,x+w/2,ay+31,16,'#a7ffc9','center',800);
   }
 }
-function forecastPlate(s){
-  plate(g,BX+184,BY+BH-58,640,46,'rgba(8,11,18,.94)','#ffd166',7);
-  text(g,s,BX+BW/2,BY+BH-35,18,'#fff3d6','center',800);
+function forecastPlate(kind){
+  // r15: headline + detection feedback merged, cools meter underneath
+  const d=detectionPlate(kind);
+  plate(g,BX+144,BY+BH-92,720,84,'rgba(8,11,18,.96)',d.color,7);
+  text(g,d.headline,BX+BW/2,BY+BH-70,20,'#fff3d6','center',800);
+  text(g,d.detection,BX+BW/2,BY+BH-44,17,d.color,'center',800);
+  coolsBar(BX+184,BY+BH-28,640,d.from,d.to,d.color);
 }
 function sceneCover(){
   header(6,22,'0:12.0',null,'NEAR MISS','#ffb35c');
@@ -144,7 +160,7 @@ function sceneCover(){
   // east at the real runner - MARA follows the lie on a 3.2s timer
   drawBackwardsPrints(BX+560,BY+428,BX+300,BY+402,7);
   drawBeliefGhost(g,BX+196,BY+396);
-  decoyPlate(BX+18,BY+282);
+  decoyPlate(BX+18,BY+116);
   // fat red follow arrow: MARA down the print trail to the ghost
   g.strokeStyle='#ff5a4d'; g.fillStyle='#ff5a4d'; g.lineWidth=8; g.lineCap='round';
   g.beginPath(); g.moveTo(BX+330,BY+286); g.quadraticCurveTo(BX+310,BY+330,BX+238,BY+356); g.stroke();
@@ -168,7 +184,7 @@ function sceneSeen(){
   drawRunner(g,BX+800,BY+330,false);
   g.strokeStyle='#39e6d0'; g.lineWidth=5; g.setLineDash([12,8]);
   g.beginPath(); g.moveTo(BX+785,BY+345); g.lineTo(BX+770,BY+430); g.stroke(); g.setLineDash([]);
-  forecastPlate('lint smoke breaks the line 3.0s \u2192 seen 18% \u00b7 alarm cools');
+  forecastPlate('seen');
   drawGuardStrip([['TOLL',100,'SEEN','break line!'],['VESK',31,'SEARCHING','away 1.8s'],
     ['MARA',58,'WARY','turns 2.2s'],['HESK',12,'CALM','turns 3.6s']]);
   footer(1);
@@ -190,8 +206,8 @@ function sceneClatter(){
   drawRunner(g,BX+185,BY+330,true);
   // decoy prints laid backwards from the runner to a ghost she will chase
   drawBackwardsPrints(BX+150,BY+392,BX+300,BY+420,6,-1);
-  drawBeliefGhost(g,BX+348,BY+408);
-  forecastPlate('decoy prints -$40 \u2192 MARA follows the ghost 3.2s \u2192 seen 9%');
+  drawBeliefGhost(g,BX+348,BY+372);
+  forecastPlate('clatter');
   drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
     ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
   footer(2);
