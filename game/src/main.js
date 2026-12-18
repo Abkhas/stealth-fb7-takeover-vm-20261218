@@ -372,12 +372,17 @@ function rainCurtain(x,w,label){
   // sat before the last shove + painted wind tag with px/second
   g.strokeStyle='rgba(243,229,195,.8)'; g.lineWidth=2.6; g.setLineDash([10,8]);
   g.strokeRect(x-62,BY+6,w,BH-18); g.setLineDash([]);
-  g.font='800 15px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-  const wt='WIND \u2192 shade +62px \u00b7 2.4s';
-  const ww=g.measureText(wt).width+24;
-  g.fillStyle='rgba(6,42,38,.94)'; g.beginPath(); g.roundRect(x+w/2-ww/2,BY+44,ww,28,8); g.fill();
-  g.strokeStyle='#39e6d0'; g.lineWidth=2.2; g.stroke();
-  g.fillStyle='#a7fff2'; g.fillText(wt,x+w/2,BY+58);
+  // r41 INKPAW glance: shade cover obvious at a glance - solid teal
+  // safe floor + one big SAFE pill, wind tag shorter and larger
+  g.fillStyle='rgba(20,180,150,.30)'; g.fillRect(x,BY+BH-118,w,112);
+  g.strokeStyle='#39e6a3'; g.lineWidth=5; g.beginPath();
+  g.moveTo(x+6,BY+BH-118); g.lineTo(x+w-6,BY+BH-118); g.stroke();
+  g.font='800 19px Georgia,serif';
+  const wt='WIND \u2192 +62px \u00b7 2.4s';
+  const ww=g.measureText(wt).width+26;
+  g.fillStyle='rgba(6,42,38,.94)'; g.beginPath(); g.roundRect(x+w/2-ww/2,BY+42,ww,34,9); g.fill();
+  g.strokeStyle='#39e6d0'; g.lineWidth=2.6; g.stroke();
+  g.fillStyle='#a7fff2'; g.fillText(wt,x+w/2,BY+59);
   const grad=g.createLinearGradient(x,0,x+w,0);
   grad.addColorStop(0,'rgba(243,229,195,0)'); grad.addColorStop(.16,'rgba(243,229,195,.74)');
   grad.addColorStop(.84,'rgba(243,229,195,.80)'); grad.addColorStop(1,'rgba(243,229,195,0)'); // r35 brighter curtain, gradient tail restored
@@ -385,6 +390,12 @@ function rainCurtain(x,w,label){
   g.strokeStyle='rgba(255,255,255,.65)'; g.lineWidth=1.7;
   for(let i=0;i<54;i++){ const rx=x+16+((i*47)%(w-32)), ry=BY+14+((i*83)%(BH-70));
     g.beginPath(); g.moveTo(rx,ry); g.lineTo(rx-7,ry+26); g.stroke(); }
+  g.font='800 21px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  const st='SAFE IN RAIN';
+  const sw=g.measureText(st).width+30;
+  g.fillStyle='rgba(6,42,38,.96)'; g.beginPath(); g.roundRect(x+w/2-sw/2,BY+132,sw,36,10); g.fill();
+  g.strokeStyle='#39e6a3'; g.lineWidth=3; g.stroke();
+  g.fillStyle='#a7ffc9'; g.fillText(st,x+w/2,BY+150);
   // wind arrow over the curtain: it slides east in 2.4s
   const ay=BY+34;
   g.strokeStyle='#0b6e5d'; g.fillStyle='#0b6e5d'; g.lineWidth=7; g.lineCap='round';
@@ -450,10 +461,10 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
   // r38 glance state: ONE big painted state word over the hat
   // (INKPAW loss: state only in tiny header chip at shrink)
-  g.font='800 24px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillStyle='rgba(6,8,14,.92)'; g.fillText(state,x+2,top-66);
+  g.font='800 31px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,14,.92)'; g.fillText(state,x+2,top-70);
   g.fillStyle=state==='SEEN'?'#ff6b5e':state==='WARY'?'#ffb35c':'#ffd166';
-  g.fillText(state,x,top-68);
+  g.fillText(state,x,top-72);
   // r27: name painted on the floorboards, no plate
   // r33: name lifted to ground+14, clear of prints row + footer
   g.font='800 15px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
@@ -467,8 +478,8 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.fillStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.fillRect(bx,by,bw*pct/100,15);
   g.fillStyle='#39e6a3'; g.fillRect(bx,by,bw*18/100,15);
   g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=1.4; g.strokeRect(bx,by,bw,15);
-  g.font='800 13px Georgia,serif'; g.textAlign='center';
-  g.fillStyle='#ffffff'; g.fillText(`INTEREST ${pct}% \u2192 18% \u00b7 forgets ${state==='SEEN'?'\u2014':'6s'}`,x,by+7.5);
+  g.font='800 15px Georgia,serif'; g.textAlign='center';
+  g.fillStyle='#ffffff'; g.fillText(`${pct}% \u2192 18% \u00b7 forgets ${state==='SEEN'?'\u2014':'6s'}`,x,by+7.5);
   g.restore();
   return {lx,ly};
 }
@@ -637,7 +648,7 @@ function sideCover(x,ground,label='HIDE',scale=1){
   g.beginPath(); g.moveTo(x+14,ground-140); g.lineTo(x+102,ground-140); g.stroke();
   g.beginPath(); g.moveTo(x+116,ground-80); g.lineTo(x+198,ground-80); g.stroke();
   // HIDE painted on the big crate, cream paint + ink shadow
-  g.font='800 28px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.font='800 35px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+60,ground-37);
   g.fillStyle='#fff3d6'; g.fillText(label,x+58,ground-39);
   // eye-slash mark over the word: unseen here
@@ -651,7 +662,7 @@ function sideCover(x,ground,label='HIDE',scale=1){
 // prints lie -> belief flips -> watcher burns her timer on the ghost
 // -> you cool. Fat gold arrows connect badge to badge so the loop
 // reads as one machine at shrink, not four isolated counters.
-function drawCausalLoop(kind, anchors, verbPx=21){
+function drawCausalLoop(kind, anchors, verbPx=23){
   // r27 in-world chain: chalk-dashed painted arrows + verbs painted
   // straight on the scene (cream paint, ink shadow, brush underline),
   // numbered chalk rings on the objects. No floating verb plates,
@@ -756,7 +767,7 @@ function sceneSideCover(){
   drawCauseSentence('cover',BX+26,BY+86,'left',32);
   drawGate(g,BX+888,BY+312,true,1.95);
   sideCover(BX+580,ground,'HIDE',1.22);
-  drawCausalLoop('cover',[[BX+295,ground-24,-1,0,-8],[BX+308,ground-232,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-286,-1,0,-18]],21);
+  drawCausalLoop('cover',[[BX+295,ground-24,-1,0,-8],[BX+308,ground-232,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-286,-1,0,-18]],23);
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
 }
@@ -790,7 +801,7 @@ function sceneSideClatter(){
   sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind slides it \u2192');
   sideRunner(BX+762,BY+262,true,'');
-  drawCauseSentence('clatter',BX+26,BY+104);
+  drawCauseSentence('clatter',BX+26,BY+150);
   sideCover(BX+648,BY+262);
   drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1,0,64],[BX+762,BY+96,-1,0,-10]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
