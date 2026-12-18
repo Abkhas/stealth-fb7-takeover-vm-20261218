@@ -293,3 +293,15 @@ export function textTrim(){
   return ['verbs clear of watcher','badge name smaller lifted','runner floor label cut','hero scale kept','bright floor HIDE kept'];
 }
 export function textTrimLine(){ return textTrim().join(' | '); }
+
+// r34 figure pop + glanceability (VM64 r33 loss call: single large
+// annotated scene, figures pop vs pale floor): warm/teal spotlight
+// pools + ink halo silhouettes behind watcher and runner, dark
+// under-outline beneath the white outline, thicker ground rings,
+// rain curtain thinned so the runner pops through it, cause
+// sentence 30px and chain verbs 21px on every shot. Hero scale,
+// bright floor and HIDE cover kept; four-round depth evidence kept.
+export function figurePop(){
+  return ['spotlight pools ink halos','dark under-outline figures','ground rings thicker','rain curtain thinned','sentence 30px verbs 21px'];
+}
+export function figurePopLine(){ return figurePop().join(' | '); }

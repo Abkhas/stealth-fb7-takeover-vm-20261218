@@ -364,11 +364,11 @@ function sideBackdrop(seed){
 }
 function rainCurtain(x,w,label){
   const grad=g.createLinearGradient(x,0,x+w,0);
-  grad.addColorStop(0,'rgba(243,229,195,0)'); grad.addColorStop(.16,'rgba(243,229,195,.9)');
-  grad.addColorStop(.84,'rgba(243,229,195,.9)'); grad.addColorStop(1,'rgba(243,229,195,0)');
+  grad.addColorStop(0,'rgba(243,229,195,0)'); grad.addColorStop(.16,'rgba(243,229,195,.74)');
+  grad.addColorStop(.84,'rgba(243,229,195,.74)'); // r34 thinner curtain, runner pops through grad.addColorStop(1,'rgba(243,229,195,0)');
   g.fillStyle=grad; g.fillRect(x,BY,w,BH-6);
   g.strokeStyle='rgba(255,255,255,.65)'; g.lineWidth=1.7;
-  for(let i=0;i<90;i++){ const rx=x+16+((i*47)%(w-32)), ry=BY+14+((i*83)%(BH-70));
+  for(let i=0;i<54;i++){ const rx=x+16+((i*47)%(w-32)), ry=BY+14+((i*83)%(BH-70));
     g.beginPath(); g.moveTo(rx,ry); g.lineTo(rx-7,ry+26); g.stroke(); }
   // wind arrow over the curtain: it slides east in 2.4s
   const ay=BY+34;
@@ -381,13 +381,25 @@ function rainCurtain(x,w,label){
 function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.save(); g.translate(x,ground); g.scale(scale,scale); g.translate(-x,-ground);
   const H=218, top=ground-H;
-  g.fillStyle='rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(x,ground+8,58,12,0,0,7); g.fill();
+  // r34 figure pop: warm spotlight pool + ink halo behind watcher
+  const pool=g.createRadialGradient(x,ground-110,10,x,ground-110,150);
+  pool.addColorStop(0,'rgba(255,196,92,.34)'); pool.addColorStop(1,'rgba(255,196,92,0)');
+  g.fillStyle=pool; g.beginPath(); g.arc(x,ground-110,150,0,7); g.fill();
+  g.fillStyle='rgba(4,6,14,.88)'; g.beginPath();
+  g.moveTo(x-40*dir,ground+4); g.quadraticCurveTo(x-47*dir,top+92,x-19*dir,top+44);
+  g.quadraticCurveTo(x,top+30,x+24*dir,top+46);
+  g.quadraticCurveTo(x+37*dir,top+120,x+32*dir,ground+4);
+  g.quadraticCurveTo(x,ground-8,x-40*dir,ground+4); g.closePath(); g.fill();
+  g.fillStyle='rgba(0,0,0,.72)'; g.beginPath(); g.ellipse(x,ground+8,66,14,0,0,7); g.fill();
+  g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=5;
+  g.beginPath(); g.ellipse(x,ground+8,66,14,0,0,7); g.stroke();
   // long coat profile, hem trailing behind facing dir
   g.fillStyle=state==='SEEN'?'#c22a2a':coat; g.beginPath();
   g.moveTo(x-34*dir,ground); g.quadraticCurveTo(x-40*dir,top+96,x-14*dir,top+52);
   g.quadraticCurveTo(x,top+40,x+18*dir,top+54);
   g.quadraticCurveTo(x+30*dir,top+120,x+26*dir,ground);
   g.quadraticCurveTo(x,ground-12,x-34*dir,ground); g.closePath(); g.fill();
+  g.strokeStyle='rgba(4,6,14,.95)'; g.lineWidth=11; g.stroke();
   g.strokeStyle='#ffffff'; g.lineWidth=6.4; g.stroke();
   g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=7; g.lineCap='round';
   g.beginPath(); g.moveTo(x-8*dir,top+66); g.quadraticCurveTo(x-16*dir,top+140,x-12*dir,ground-18); g.stroke();
@@ -465,7 +477,19 @@ function sideRunner(x,ground,hidden,label,scale=1.38){
   // r26: player figure 1.38x - was 'small blob' in INKPAW verdicts
   // r32: cover hero runner 1.62x
   g.save(); g.translate(x,ground); g.scale(scale,scale); g.translate(-x,-ground);
-  g.fillStyle='rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(x,ground+8,52,11,0,0,7); g.fill();
+  // r34 figure pop: teal spotlight pool + ink halo behind runner
+  const pool=g.createRadialGradient(x,ground-64,10,x,ground-64,132);
+  pool.addColorStop(0,hidden?'rgba(57,230,163,.36)':'rgba(255,209,102,.36)');
+  pool.addColorStop(1,'rgba(57,230,163,0)');
+  g.fillStyle=pool; g.beginPath(); g.arc(x,ground-64,132,0,7); g.fill();
+  g.fillStyle='rgba(4,6,14,.88)'; g.beginPath();
+  g.moveTo(x-51,ground+4); g.quadraticCurveTo(x-59,ground-88,x-12,ground-124);
+  g.quadraticCurveTo(x+36,ground-137,x+51,ground-80);
+  g.quadraticCurveTo(x+55,ground-28,x+43,ground+4);
+  g.quadraticCurveTo(x,ground-8,x-51,ground+4); g.closePath(); g.fill();
+  g.fillStyle='rgba(0,0,0,.72)'; g.beginPath(); g.ellipse(x,ground+8,60,13,0,0,7); g.fill();
+  g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=5.4;
+  g.beginPath(); g.ellipse(x,ground+8,60,13,0,0,7); g.stroke();
   g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=4.4;
   g.beginPath(); g.ellipse(x,ground-52,58,72,0,0,7); g.stroke();
   // crouched profile cloak, scarf streaming west, ledger under arm
@@ -474,6 +498,7 @@ function sideRunner(x,ground,hidden,label,scale=1.38){
   g.quadraticCurveTo(x+34,ground-128,x+44,ground-78);
   g.quadraticCurveTo(x+48,ground-30,x+36,ground);
   g.quadraticCurveTo(x,ground-14,x-44,ground); g.closePath(); g.fill();
+  g.strokeStyle='rgba(4,6,14,.95)'; g.lineWidth=11; g.stroke();
   g.strokeStyle='#ffffff'; g.lineWidth=6.4; g.stroke();
   g.fillStyle='#ffd9ae'; g.beginPath(); g.arc(x+30,ground-104,19,0,7); g.fill();
   g.fillStyle='#0e2a1e'; g.beginPath(); g.arc(x+28,ground-112,20,Math.PI*0.9,Math.PI*2.05); g.fill();
@@ -587,7 +612,7 @@ function sideCover(x,ground,label='HIDE',scale=1){
 // prints lie -> belief flips -> watcher burns her timer on the ghost
 // -> you cool. Fat gold arrows connect badge to badge so the loop
 // reads as one machine at shrink, not four isolated counters.
-function drawCausalLoop(kind, anchors, verbPx=20){
+function drawCausalLoop(kind, anchors, verbPx=21){
   // r27 in-world chain: chalk-dashed painted arrows + verbs painted
   // straight on the scene (cream paint, ink shadow, brush underline),
   // numbered chalk rings on the objects. No floating verb plates,
@@ -658,7 +683,7 @@ function forecastSign(x,y,kind){
   text(g,f.forecast,w/2,45,21,'#fff6df','center',800);
   g.restore();
 }
-function drawCauseSentence(kind,x,y,align='left',px=27){
+function drawCauseSentence(kind,x,y,align='left',px=30){
   // r27: sentence painted on the wall - ink shadow + cream paint +
   // brush underline, no HUD plate behind it
   const label=causeSentence(kind);
