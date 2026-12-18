@@ -46,7 +46,7 @@ export function quayBackdrop(g,BX,BY,BW,BH){
     g.beginPath(); g.moveTo(BX+cx,BY+cy); g.lineTo(BX+cx+cw,BY+cy+ch);
     g.moveTo(BX+cx+cw,BY+cy); g.lineTo(BX+cx,BY+cy+ch); g.stroke();
   }
-  placeSign(g,BX+18,BY+16,'1 \u00b7 THE INK QUAY','#7fe3f0');
+  // r47: cover place sign cut - headline owns top-left, scene first
   return FY;
 }
 export function vaultBackdrop(g,BX,BY,BW,BH){

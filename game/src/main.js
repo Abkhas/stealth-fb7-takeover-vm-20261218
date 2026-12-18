@@ -273,7 +273,7 @@ function sceneSeen(){
   drawBeliefBubble(BX+520,BY+190,sceneMachinery('seen').belief,100);
   drawRoutePrediction([[BX+800,BY+336],[BX+770,BY+428],[BX+852,BY+300],[BX+896,BY+196]],sceneMachinery('seen').route,'#39e6d0',-150);
   drawRunner(g,BX+800,BY+330,false);
-  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+756,ground-252,-1],[BX+688,ground-122,-1],[BX+812,ground-162,-1]]);
+  // r47 scene-first: chain overlay cut, systems in-world
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -297,7 +297,7 @@ function sceneClatter(){
   drawBeliefGhost(g,BX+348,BY+372);
   drawBeliefBubble(BX+500,BY+180,sceneMachinery('clatter').belief,62,'#ffd166');
   drawRoutePrediction([[BX+185,BY+336],[BX+430,BY+452],[BX+700,BY+440],[BX+884,BY+240]],sceneMachinery('clatter').route);
-  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1],[BX+762,BY+196,-1]]);
+  // r47 scene-first: chain overlay cut, systems in-world
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -320,7 +320,7 @@ function sceneRecovery(){
   drawBeliefGhost(g,BX+214,BY+438);
   drawRoutePrediction([[BX+688,BY+392],[BX+772,BY+360],[BX+838,BY+306],[BX+880,BY+262]],mach.route,'#39e6a3',-120);
   drawRunner(g,BX+688,BY+386,true);
-  drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+724,ground-162,-1]]);
+  // r47 scene-first: chain overlay cut, systems in-world
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   // proof strip: scale + bot + grade in ONE line, scene stays dominant
   plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
@@ -406,7 +406,8 @@ function rainCurtain(x,w,label){
   }
 }
 // profile watcher: tall coat, hat, lantern arm, memory sash ON the body
-function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0'){
+function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
+  g.save(); g.translate(x,ground); g.scale(scale,scale); g.translate(-x,-ground);
   const H=218, top=ground-H;
   g.fillStyle='rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(x,ground+8,58,12,0,0,7); g.fill();
   // long coat profile, hem trailing behind facing dir
@@ -453,6 +454,7 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0'){
   g.font='800 19px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+30);
   g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+28);
+  g.restore();
   return {lx,ly};
 }
 // horizontal vision beam that dies where it enters the rain curtain
@@ -486,9 +488,8 @@ function beamLabel(cx,y){
   g.strokeStyle='#ffb35c'; g.lineWidth=2.4; g.stroke();
   text(g,label,cx,y+16,16,'#ffd9a8','center',800);
 }
-function sideRunner(x,ground,hidden,label){
-  // r26: player figure 1.38x - was 'small blob' in INKPAW verdicts
-  g.save(); g.translate(x,ground); g.scale(1.38,1.38); g.translate(-x,-ground);
+function sideRunner(x,ground,hidden,label,scale=1.38){
+  g.save(); g.translate(x,ground); g.scale(scale,scale); g.translate(-x,-ground);
   g.fillStyle='rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(x,ground+8,52,11,0,0,7); g.fill();
   g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=4.4;
   g.beginPath(); g.ellipse(x,ground-52,58,72,0,0,7); g.stroke();
@@ -700,15 +701,15 @@ function sceneSideCover(){
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+430,ground+34,6,-56,-72,0,false);
   sideBeam(BX+392,ground-122,1,430,'WARY',BX+560);
-  sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s','BELIEVES WEST',45,'WARY');
+  sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s','BELIEVES WEST',45,'WARY','#b44bf0',1.16);
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
-  sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN');
-  drawCauseSentence('cover',BX+26,BY+82);
-  drawSolverLine(0,7,BX+26,BY+116); // r44 DECOY-first plan
+  sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN',1.58);
+  drawCauseSentence('cover',BX+26,BY+64);
+  drawSolverLine(0,7,BX+26,BY+102); // r44 DECOY-first plan
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   drawGate(g,BX+902,BY+330,true,1.85);
   sideCover(BX+592,ground);
-  drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+318,ground-196,1],[BX+118,ground-150,1],[BX+700,ground-252,-1]]);
+  // r47 scene-first: chain overlay cut, systems in-world
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover(0,7);
 }
@@ -727,7 +728,7 @@ function sceneSideSeen(){
   drawCauseSentence('seen',BX+26,BY+118);
   drawSolverLine(1,16,BX+26,BY+168);
   sideCover(BX+700,ground,'HIDE');
-  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+900,ground-300,-1],[BX+620,ground-252,-1],[BX+830,ground-252,-1]]);
+  // r47 scene-first: chain overlay cut, systems in-world
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover(1,16);
 }
@@ -747,7 +748,7 @@ function sceneSideClatter(){
   drawSolverLine(7,1,BX+26,BY+152); // r44 WAIT-first plan
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
   sideCover(BX+648,BY+262);
-  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1],[BX+762,BY+96,-1]]);
+  // r47 scene-first: chain overlay cut, systems in-world
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover(7,1);
 }
@@ -765,7 +766,7 @@ function sceneSideRecovery(){
   drawSolverLine(11,7,BX+26,BY+168); // r44 short CARRY plan
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
   sideCover(BX+600,ground);
-  drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+712,ground-252,-1]]);
+  // r47 scene-first: chain overlay cut, systems in-world
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
   text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);

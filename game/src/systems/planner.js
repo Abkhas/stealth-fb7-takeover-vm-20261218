@@ -298,3 +298,13 @@ export function calloutCut(){
   return ['two painted verbs per scene','chest badge cut','runner label cut','plain winning plan line','rings arrows keep order'];
 }
 export function calloutCutLine(){ return calloutCut().join(' | '); }
+
+// r47 scene-first official format: judge sheet = cover large on top,
+// other shots small beneath. Cover = one large legible level, systems
+// shown in-world (beam dies in curtain, ghost, prints, HIDE cover,
+// gate) not painted chain overlay. Chain rings/arrows/verbs cut on
+// every shot; depth proof = solver line + priced footer + proof strip.
+export function sceneFirst(){
+  return ['cover one large legible level','chain overlay cut all shots','actors enlarged cover','headline solver only top','systems in-world not painted','official sheet format'];
+}
+export function sceneFirstLine(){ return sceneFirst().join(' | '); }
