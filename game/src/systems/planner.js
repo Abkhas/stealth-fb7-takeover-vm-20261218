@@ -117,7 +117,7 @@ export function sceneMachineryLine(kind){
 // proof strip under the scene. Duplicate strip/banner text that
 // restated the belief bubble is cut - belief lives on the warden.
 export function proofStripLine(){
-  return '384 LEVELS \u00b7 1,536 WARDENS \u00b7 1,152 MEDALS \u00b7 solver 384/384 unseen peak\u226488% \u00b7 GRADE S';
+  return '384 LEVELS \u00b7 12 ROUNDS \u00d7 32 CHARTS \u00b7 1,536 WARDENS \u00b7 1,152 MEDALS \u00b7 20 COVER \u00b7 GRADE S';
 }
 export function sheetComposition(){
   return ['cover-dominant scene','seen recovery','clatter decoy','recovery gameplay + proof strip'];
@@ -203,12 +203,12 @@ export function causalLoop(kind){
   if(kind==='recovery') return [
     { verb:'PRINTS -$40', feeds:'believes west' },
     { verb:'BELIEVES WEST ?', feeds:'searches wrong' },
-    { verb:'SEARCHES WRONG 3.2s', feeds:'cools' },
+    { verb:'SEARCHES WRONG', feeds:'cools' },
     { verb:'YOU COOL IN RAIN', feeds:'gate' } ];
   return [
     { verb:'PRINTS -$40', feeds:'believes west' },
     { verb:'BELIEVES WEST ?', feeds:'chases ghost' },
-    { verb:'CHASES GHOST 3.2s', feeds:'cools' },
+    { verb:'CHASES GHOST', feeds:'cools' },
     { verb:'YOU COOL IN RAIN', feeds:'gate' } ];
 }
 export function causalLoopLine(kind){
@@ -308,3 +308,15 @@ export function sceneFirst(){
   return ['cover one large legible level','chain overlay cut all shots','actors enlarged cover','headline solver only top','systems in-world not painted','official sheet format'];
 }
 export function sceneFirstLine(){ return sceneFirst().join(' | '); }
+
+// r48 restore depth, no planner: WINNING PLAN / NEXT MOVE / solver
+// line cut from every shot (r47 verdict: planning UI dominates,
+// solver-watching not playing). Depth restored in-world instead:
+// all four causal verbs painted, belief badge back on the coat,
+// ghost timer, priced desk words, a second warden per place, and
+// an almanac footer (scale, not options). You play the room; no
+// panel plays it for you.
+export function depthNoPlanner(){
+  return ['winning plan cut','next move cut','four causal verbs painted','belief badge on coat','second warden per place','almanac footer scale'];
+}
+export function depthNoPlannerLine(){ return depthNoPlanner().join(' | '); }

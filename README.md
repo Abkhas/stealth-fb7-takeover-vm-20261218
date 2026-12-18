@@ -10,13 +10,17 @@ A side-view stealth game across four rain-swept places - the Ink Quay (gangplank
 tide charts = 384 levels, 1,536 named wardens, 1,152 medals, 20 cover
 kinds. Every warden telegraphs on the board — a guard strip on the top board edge (all four wardens: name, WARY %,
 state, next-turn timer) — one detection plate per scene (headline merged with cools 76% -> 18% meter + look-away forecast) — and a move
-planner on the cover prices every option before you commit: BANK $180
+priced choices live in the room itself - desk words, causal chain
+painted on the scene, belief badge on the coat: BANK $180
 safe, DECOY -$40, WAIT 2.4s seen 76% -> 18%, CARRY $360 at risk. At every ledger desk choose: BANK $180 safe but the
 desk bell raises WARY +15%, CARRY $360 to the tide gate while a catch
 loses all carried value, or WAIT in drifting rain shade while WARY cools 76% -> 18% in 6s. Cork clatter draws wardens, lint smoke breaks
 the line, and decoy prints (-$40) send MARA following your backwards
 wet trail to a ghost for 3.2s while you slip the other way.
-Detection is always recoverable. A time-expanded solver verifies an unseen priced plan (WAIT / DECOY / BANK / CARRY) for all 384 levels, peak suspicion capped at 88% — each scene paints its level's solver verdict and plan on the wall, and the planner footer underlines the solver's first verb.
+Detection is always recoverable. Every scene shows the full causal
+loop in-world - prints lie, belief flips, the watcher burns her
+timer on the ghost, you cool in the rain - with a second warden
+patrolling each place. No planner panel plays the room for you.
 
 Play: open `game/index.html`. WASD/arrows move, Shift tiptoe, E
 bank/take, 1-3 tools, R restart. Screenshots: `?shot=1..4`.

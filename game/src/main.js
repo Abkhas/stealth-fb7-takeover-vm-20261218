@@ -10,7 +10,6 @@ import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
 import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence, coverHiding, safePillRestore } from './systems/planner.js';
-import { solverLine, solveLevel } from './systems/solver.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -29,38 +28,12 @@ function header(round, alarm, time, loot, state, stateColor){
   g.font='800 15px Georgia,serif';
   chip(g,state,1016-(g.measureText(state).width+24),7,stateColor,'#10131c',15);
 }
-function footerCover(round=0,variant=16){
-  // r16: planner merged into ONE thin line - priced options + outcome
-  // words, no four sub-boxes eating the frame (r15 clutter verdict)
-  plate(g,8,588,1016,44,'#0d1420','#39e6d0',6);
-  text(g,'NEXT',52,602,15,'#ffd166','center',800);
-  text(g,'MOVE',52,620,15,'#ffd166','center',800);
-  movePlan(45).forEach((o,i)=>{
-    const x=104+i*232;
-    text(g,`${o.key}  ${o.label}`,x+112,602,22,'#ffffff','center',800);
-    text(g,o.note,x+112,622,14.5,o.color,'center',800);
-    if(i<3){ g.strokeStyle='rgba(57,230,208,.4)'; g.lineWidth=1.4;
-      g.beginPath(); g.moveTo(x+228,596); g.lineTo(x+228,624); g.stroke(); }
-  });
-  // r43 solver planner: gold brush underline under the solver's first
-  // verb for this level - the priced choice is verified, not asserted
-  const first=solveLevel(round,variant)?.first;
-  const idx={BANK:0,DECOY:1,WAIT:2,CARRY:3}[first] ?? 2;
-  const ux=104+idx*232;
-  g.strokeStyle='#ffd166'; g.lineWidth=4.5; g.lineCap='round';
-  g.beginPath(); g.moveTo(ux+18,629); g.lineTo(ux+206,627); g.stroke();
-  text(g,'\u2713',ux+196,603,20,'#ffd166','center',800);
-}
-// r43 solver campaign evidence painted on the wall, NO box: level,
-// unseen verdict, peak suspicion and the priced plan the search chose
-function drawSolverLine(round,variant,x,y){
-  const label=solverLine(round,variant);
-  g.font='800 23px Georgia,serif'; g.textAlign='left'; g.textBaseline='middle';
-  const w=g.measureText(label).width;
-  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,y+2);
-  g.fillStyle='#ffd166'; g.fillText(label,x,y);
-  g.strokeStyle='rgba(57,230,163,.85)'; g.lineWidth=3.6; g.lineCap='round';
-  g.beginPath(); g.moveTo(x+2,y+17); g.lineTo(x+w-2,y+15); g.stroke();
+function footerCover(){
+  // r48: almanac footer - campaign scale, NOT a move planner.
+  // Priced choices live in the scene (desk words, chain verbs).
+  plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
+  text(g,proofStripLine(),512,602,19,'#a7ffc9','center',800);
+  text(g,'BANK $180 safe \u00b7 DECOY -$40 \u00b7 CORK -$25 \u00b7 SMOKE -$150 \u00b7 CARRY $360 at risk \u00b7 rain cools 76%\u219218%',512,623,15,'#ffd166','center',800);
 }
 function drawBackwardsPrints(x0,y0,x1,y1,n,toeDir=1){
   // wet prints trail to the ghost, but every toe points BACK east -
@@ -440,16 +413,26 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.strokeStyle='#ffd166'; g.lineWidth=2.6; g.strokeRect(lx-13,ly-18,26,36);
   // r26: diagonal memory sash CUT (duplicated chain BELIEVES verb,
   // biggest clutter). Belief stays on body as one small chest badge.
-  // r46: chest memory badge CUT (duplicated belief verb, callout
-  // mass on the coat) - ghost + sentence carry the belief
+  // r48: belief badge restored ON the coat - memory you can point
+  // at (MARA BELIEVES WEST 45%), depth without a planner panel
+  if(memory){
+    g.font='800 15px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+    const bw=g.measureText(memory).width+22;
+    g.fillStyle='rgba(255,243,214,.97)';
+    g.beginPath(); g.roundRect(x-bw/2,top+128,bw,30,8); g.fill();
+    g.strokeStyle='#7a1f1f'; g.lineWidth=2.6; g.stroke();
+    g.fillStyle='#7a1f1f'; g.fillText(memory,x,top+144);
+  }
   // suspicion arc over the hat + name at feet
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
   // r42: big painted state word kept from r38/r41 glance fix
-  g.font='800 37px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillStyle='rgba(6,8,14,.92)'; g.fillText(state,x+2,top-70);
-  g.fillStyle=state==='SEEN'?'#ff6b5e':state==='WARY'?'#ffb35c':'#ffd166';
-  g.fillText(state,x,top-72);
+  if(scale>=0.8){
+    g.font='800 37px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+    g.fillStyle='rgba(6,8,14,.92)'; g.fillText(state,x+2,top-70);
+    g.fillStyle=state==='SEEN'?'#ff6b5e':state==='WARY'?'#ffb35c':'#ffd166';
+    g.fillText(state,x,top-72);
+  }
   // r27: name painted on the floorboards, no plate
   g.font='800 19px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+30);
@@ -525,7 +508,9 @@ function sideGhost(x,ground){
   g.fillStyle='rgba(255,180,170,.9)'; g.beginPath(); g.arc(x+24,ground-96,16,0,7); g.fill();
   g.fillStyle='#ff5a4d'; g.font='800 34px Georgia,serif'; g.textAlign='center';
   g.fillText('?',x,ground-44);
-  // r26: ghost timer label cut - chain verb carries 3.2s
+  g.font='800 19px Georgia,serif'; g.textAlign='center';
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText('GHOST 3.2s',x+2,ground-178);
+  g.fillStyle='#ff8a7a'; g.fillText('GHOST 3.2s',x,ground-180);
 }
 function sidePrints(x0,x1,y,n,labelDx=-110,labelDy=-72,slope=0,showLabel=true){
   for(let i=0;i<n;i++){ const fx=x0+(x1-x0)*i/(n-1), fy=y+(fx-x0)*slope+(i%2?7:-7);
@@ -559,7 +544,11 @@ function sideDesk(x,ground){
   for(let i=0;i<3;i++){ g.beginPath(); g.moveTo(x-36,ground-89+i*7); g.lineTo(x+20,ground-89+i*7); g.stroke(); }
   g.fillStyle='#ffd166'; g.beginPath(); g.arc(x+46,ground-84,12,Math.PI,0); g.fill();
   g.fillRect(x+32,ground-84,28,5);
-  // r26: desk BANK/CARRY words cut - priced footer carries them
+  // r48: priced desk words painted on the wood - the choice is
+  // in the room, not in a NEXT MOVE panel
+  g.font='800 17px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='#fff3d6'; g.fillText('BANK $180',x,ground-52);
+  g.fillStyle='#ffd166'; g.fillText('CARRY $360',x,ground-28);
 }
 
 
@@ -635,10 +624,10 @@ function drawCausalLoop(kind, anchors){
   // r46 callout cut: only TWO painted verbs per scene (priced cause
   // + payoff); belief/chase verbs cut - badge/sentence/actors say it,
   // rings+arrows still carry order. Fewer words, same machine.
-  const skipVerb={cover:[1,2],recovery:[1,2],seen:[0,2],clatter:[1,2]}[kind];
+  const skipVerb=[]; // r48: all four causal verbs painted
   steps.forEach((st,i)=>{
     const [x,y,side]=anchors[i];
-    g.font='800 22px Georgia,serif';
+    g.font='800 20px Georgia,serif';
     const w=g.measureText(st.verb).width;
     const tx=side<0?x-30-w:side>0?x+30:x-w/2;
     if(!skipVerb.includes(i)){
@@ -694,6 +683,12 @@ function drawCauseSentence(kind,x,y,align='left'){
   g.strokeStyle='rgba(255,209,102,.8)'; g.lineWidth=4.5; g.lineCap='round';
   g.beginPath(); g.moveTo(tx+3,y+20); g.lineTo(tx+w-3,y+18); g.stroke();
 }
+function balcony(x,ground){
+  g.fillStyle='#4a3220'; g.fillRect(x-86,ground,172,12);
+  g.fillStyle='#6e4a2b'; g.fillRect(x-86,ground,172,5);
+  g.strokeStyle='#2e2013'; g.lineWidth=3;
+  for(const dx of [-70,-24,24,70]){ g.beginPath(); g.moveTo(x+dx,ground+12); g.lineTo(x+dx,ground+34); g.stroke(); }
+}
 function sceneSideCover(){
   header(1,22,'0:12.0',null,'NEAR MISS','#ffb35c');
   const FY=quayBackdrop(g,BX,BY,BW,BH), ground=FY+64;
@@ -705,13 +700,12 @@ function sceneSideCover(){
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
   sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN',1.58);
   drawCauseSentence('cover',BX+26,BY+64);
-  drawSolverLine(0,7,BX+26,BY+102); // r44 DECOY-first plan
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   drawGate(g,BX+902,BY+330,true,1.85);
   sideCover(BX+592,ground);
-  // r47 scene-first: chain overlay cut, systems in-world
-  // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
-  footerCover(0,7);
+  balcony(BX+150,ground-196); sideWatcher(BX+150,ground-196,1,'HESK \u00b7 turns 3.1s','BELIEVES EAST',22,'CALM','#3f6fb5',0.58);
+  drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+372,ground-168,1],[BX+118,ground-96,1],[BX+700,ground-252,-1]]);
+  footerCover();
 }
 function sceneSideSeen(){
   header(2,64,'1:01.4',540,'SEEN','#ff6b5e');
@@ -726,11 +720,10 @@ function sceneSideSeen(){
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN \u2014 RUN');
   drawCauseSentence('seen',BX+26,BY+118);
-  drawSolverLine(1,16,BX+26,BY+168);
   sideCover(BX+700,ground,'HIDE');
-  // r47 scene-first: chain overlay cut, systems in-world
-  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
-  footerCover(1,16);
+  balcony(BX+150,ground-196); sideWatcher(BX+150,ground-196,1,'VESK \u00b7 away 1.8s','BELIEVES WEST',31,'SEARCHING','#5d3a63',0.58);
+  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+900,ground-300,-1],[BX+540,ground-252,1],[BX+760,ground-300,0]]);
+  footerCover();
 }
 function sceneSideClatter(){
   header(8,8,'0:58.4',0,'CLATTER','#ffd166');
@@ -745,12 +738,11 @@ function sceneSideClatter(){
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind slides it \u2192');
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('clatter',BX+26,BY+104);
-  drawSolverLine(7,1,BX+26,BY+152); // r44 WAIT-first plan
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
   sideCover(BX+648,BY+262);
-  // r47 scene-first: chain overlay cut, systems in-world
-  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
-  footerCover(7,1);
+  sideWatcher(BX+880,BY+492,-1,'ODILE \u00b7 turns 4.0s','BELIEVES EAST',9,'CALM','#2f5d50',0.58);
+  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+160,-1],[BX+128,BY+392,1],[BX+660,BY+110,1]]);
+  footerCover();
 }
 function sceneSideRecovery(){
   header(12,18,'2:04.7',720,'COOLING','#39e6a3');
@@ -763,13 +755,11 @@ function sceneSideRecovery(){
   drawGate(g,BX+902,BY+330,true,1.75);
   sideRunner(BX+712,ground,true,'YOU \u00b7 COOLING');
   drawCauseSentence('recovery',BX+26,BY+118);
-  drawSolverLine(11,7,BX+26,BY+168); // r44 short CARRY plan
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
   sideCover(BX+600,ground);
-  // r47 scene-first: chain overlay cut, systems in-world
-  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
-  plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
-  text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);
+  balcony(BX+880,ground-196); sideWatcher(BX+880,ground-196,-1,'TOLL \u00b7 turns 2.8s','BELIEVES EAST',18,'CALM','#3f6fb5',0.58);
+  drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+384,ground-168,1],[BX+118,ground-96,1],[BX+712,ground-252,-1]]);
+  footerCover();
 }
 
 // r27 art cohesion: one ink grain + vignette + warm wash over the
