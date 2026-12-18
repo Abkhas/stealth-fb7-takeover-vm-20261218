@@ -12,32 +12,33 @@ import { movePlan, guardStrip, almanacMechanics, detectionPlate } from './system
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
-const BX=8, BY=46, BW=1008, BH=500; // r13: no rail, full-width playfield, guard strip on top board edge
-let px=668, py=402, keys={}, t0=performance.now();
+const BX=8, BY=42, BW=1008, BH=540; // r16: single-frame dominance - board eats header/footer, thin merged strip+planner
+let px=668, py=452, keys={}, t0=performance.now();
 addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 function header(round, alarm, time, loot, state, stateColor){
-  plate(g,8,6,1016,34,'#0d1420','#c9a24d',5);
-  text(g,`ROUND ${round}/12  ${ROUNDS[round-1][0]}`,20,23,17,'#f3e5c3');
-  text(g,'THE SALTRAIN LEDGER',512,23,17,'#e8c46a','center',800);
-  text(g,`ALARM ${alarm}%`,700,23,16,alarm>30?'#ff8a7a':'#a7e8c3','center',800);
-  text(g,time,790,23,20,'#ffffff','center',800);
-  if(loot!==null) text(g,`LOOT $${loot}`,878,23,16,'#ffd166','center',800); else text(g,'EXIT \u2192',878,23,18,'#39e6d0','center',800);
+  plate(g,8,6,1016,30,'#0d1420','#c9a24d',5);
+  text(g,`ROUND ${round}/12  ${ROUNDS[round-1][0]}`,20,21,17,'#f3e5c3');
+  text(g,'THE SALTRAIN LEDGER',512,21,17,'#e8c46a','center',800);
+  text(g,`ALARM ${alarm}%`,700,21,16,alarm>30?'#ff8a7a':'#a7e8c3','center',800);
+  text(g,time,790,21,20,'#ffffff','center',800);
+  if(loot!==null) text(g,`LOOT $${loot}`,878,21,16,'#ffd166','center',800); else text(g,'EXIT \u2192',878,21,18,'#39e6d0','center',800);
   g.font='800 13px Georgia,serif';
-  chip(g,state,1016-(g.measureText(state).width+22),9,stateColor,'#10131c',13);
+  chip(g,state,1016-(g.measureText(state).width+22),8,stateColor,'#10131c',13);
 }
 function footerCover(){
-  // move planner at cover scale: every priced option + its outcome,
-  // stated before you commit - bank, decoy the belief, wait, or carry
-  plate(g,8,554,1016,78,'#0d1420','#39e6d0',6);
-  text(g,'MOVE',58,582,17,'#ffd166','center',800);
-  text(g,'PLANNER',58,606,17,'#ffd166','center',800);
+  // r16: planner merged into ONE thin line - priced options + outcome
+  // words, no four sub-boxes eating the frame (r15 clutter verdict)
+  plate(g,8,588,1016,44,'#0d1420','#39e6d0',6);
+  text(g,'NEXT',52,602,15,'#ffd166','center',800);
+  text(g,'MOVE',52,620,15,'#ffd166','center',800);
   movePlan(45).forEach((o,i)=>{
-    const x=112+i*228;
-    plate(g,x,566,216,54,'#141d2e',o.color,6);
-    text(g,`${o.key}  ${o.label}`,x+108,585,21,'#ffffff','center',800);
-    text(g,o.note,x+108,608,14,o.color,'center',800);
+    const x=104+i*232;
+    text(g,`${o.key}  ${o.label}`,x+112,603,20,'#ffffff','center',800);
+    text(g,o.note,x+112,622,13,o.color,'center',800);
+    if(i<3){ g.strokeStyle='rgba(57,230,208,.4)'; g.lineWidth=1.4;
+      g.beginPath(); g.moveTo(x+228,596); g.lineTo(x+228,624); g.stroke(); }
   });
 }
 function drawBackwardsPrints(x0,y0,x1,y1,n,toeDir=1){
@@ -61,24 +62,25 @@ function coolsBar(x,y,w,from,to,color){
   text(g,`${from}%`,x+w*from/100-8,y+6,12,'#10131c','right',800);
   text(g,`${to}%`,x+w*to/100+8,y+6,12,'#a7ffc9','left',800);
 }
-function decoyPlate(x,y){
-  // r15: priced misdirect + detection feedback MERGED in one plate -
-  // headline, look-away forecast, cools meter. Not stacked counters.
+function decoyPlate(){
+  // r16: detection feedback painted as a floor banner along the board's
+  // bottom edge - integrated into the scene, not a plate overlaid on it
   const d=detectionPlate('cover');
-  plate(g,x,y,470,96,'rgba(52,10,8,.97)','#ff5a4d',8);
-  text(g,d.headline,x+18,y+22,23,'#ffd9d2','left',800);
-  text(g,`MARA follows \u2192 ghost ${maraFollowGhostIn(0).toFixed(1)}s \u00b7 you slip east`,x+18,y+50,16,'#ffb3a7','left',800);
-  text(g,d.detection,x+18,y+74,15,'#fff3d6','left',800);
-  coolsBar(x+18,y+84,434,d.from,d.to,d.color);
+  g.fillStyle='rgba(40,8,6,.88)'; g.fillRect(BX+14,BY+BH-56,660,46);
+  g.strokeStyle='#ff5a4d'; g.lineWidth=2.4; g.strokeRect(BX+14,BY+BH-56,660,46);
+  text(g,`${d.headline}  \u00b7  MARA chases ghost ${maraFollowGhostIn(0).toFixed(1)}s`,BX+30,BY+BH-40,19,'#ffd9d2','left',800);
+  text(g,d.detection,BX+30,BY+BH-19,14.5,'#fff3d6','left',800);
+  coolsBar(BX+470,BY+BH-26,188,d.from,d.to,d.color);
 }
 function footer(activeTool){
-  plate(g,8,554,1016,78,'#0d1420','#c9a24d',6);
+  plate(g,8,588,1016,44,'#0d1420','#c9a24d',6);
   TOOLS.forEach((tool,i)=>{
     const x=18+i*248;
-    plate(g,x,566,232,54,i===activeTool?'#24304a':'#141d2e',i===activeTool?'#ffd166':'#5b6b86',6);
-    text(g,`[${tool.key}] ${tool.name} -$${tool.price}`,x+116,594,21,'#f3e5c3','center',800);
+    if(i===activeTool){ g.fillStyle='#24304a'; g.fillRect(x,594,232,32);
+      g.strokeStyle='#ffd166'; g.lineWidth=2; g.strokeRect(x,594,232,32); }
+    text(g,`[${tool.key}] ${tool.name} -$${tool.price}`,x+116,610,19,i===activeTool?'#ffffff':'#f3e5c3','center',800);
   });
-  text(g,'WASD move · SHIFT tiptoe',890,594,15,'#aebbd2','center',800);
+  text(g,'WASD move \u00b7 SHIFT tiptoe',890,610,14,'#aebbd2','center',800);
 }
 const ROOM_TINTS=['rgba(255,190,90,.10)','rgba(70,120,200,.20)','rgba(40,180,150,.16)'];
 const ROOM_COVERS=[
@@ -94,17 +96,17 @@ function boardBase(seed,sparse=false,variant=0){
   ROOM_COVERS[variant].forEach((c,i)=>drawCover(g,BX+c[0],BY+c[1],c[2],c[3],i+variant));
 }
 function drawGuardStrip(wardens){
-  // r13: four named wardens, % + state + timer, ONE thin strip inside
-  // the top board edge. No rail - breadth at board scale, playfield wide.
-  plate(g,BX+4,BY+4,BW-8,38,'rgba(8,11,18,.96)','#c9a24d',6);
+  // r16: strip merged thinner - ONE line per warden (name % state timer),
+  // meter as a hairline under the words. Breadth without a second row.
+  plate(g,BX+4,BY+4,BW-8,30,'rgba(8,11,18,.94)','#c9a24d',6);
   guardStrip(wardens).forEach((w,i)=>{
     const x=BX+10+i*250;
-    g.fillStyle=w.color; g.beginPath(); g.arc(x+10,BY+17,7,0,7); g.fill();
-    text(g,`${w.name} ${w.pct}%`,x+24,BY+17,17,'#ffffff','left',800);
-    text(g,`${w.state} \u00b7 ${w.timer}`,x+24,BY+33,12.5,w.color,'left',800);
-    meter(g,x+150,BY+13,86,w.pct,w.color);
+    g.fillStyle=w.color; g.beginPath(); g.arc(x+9,BY+15,6,0,7); g.fill();
+    text(g,`${w.name} ${w.pct}%`,x+21,BY+13,16,'#ffffff','left',800);
+    text(g,`${w.state} \u00b7 ${w.timer}`,x+21,BY+27,11.5,w.color,'left',800);
+    meter(g,x+150,BY+10,86,w.pct,w.color);
     if(i<3){ g.strokeStyle='rgba(201,162,77,.45)'; g.lineWidth=1.4;
-      g.beginPath(); g.moveTo(x+242,BY+9); g.lineTo(x+242,BY+37); g.stroke(); }
+      g.beginPath(); g.moveTo(x+242,BY+8); g.lineTo(x+242,BY+30); g.stroke(); }
   });
 }
 function wardenLabel(x,y,s,color){
@@ -130,41 +132,39 @@ function paleRainBand(x,w,wind){
   if(wind){
     // fat wind arrow + timer: the band itself is about to slide east again
     const ay=BY+52;
-    g.strokeStyle='#0b6e5d'; g.fillStyle='#0b6e5d'; g.lineWidth=9; g.lineCap='round';
+    g.strokeStyle='#0b6e5d'; g.fillStyle='#0b6e5d'; g.lineWidth=6; g.lineCap='round';
     g.beginPath(); g.moveTo(x-88,ay); g.lineTo(x+w-34,ay); g.stroke();
     g.beginPath(); g.moveTo(x+w-6,ay); g.lineTo(x+w-44,ay-17); g.lineTo(x+w-44,ay+17); g.closePath(); g.fill();
-    plate(g,x+8,ay+16,w-16,30,'rgba(8,11,18,.92)','#39e6a3',6);
-    text(g,`WIND \u2192 east in ${wind}`,x+w/2,ay+31,16,'#a7ffc9','center',800);
+    text(g,`WIND \u2192 east in ${wind}`,x+w/2,ay+24,15,'#0b4a3e','center',800);
   }
 }
 function forecastPlate(kind){
-  // r15: headline + detection feedback merged, cools meter underneath
+  // r16: same floor-banner grammar as cover - one integrated band
   const d=detectionPlate(kind);
-  plate(g,BX+144,BY+BH-92,720,84,'rgba(8,11,18,.96)',d.color,7);
-  text(g,d.headline,BX+BW/2,BY+BH-70,20,'#fff3d6','center',800);
-  text(g,d.detection,BX+BW/2,BY+BH-44,17,d.color,'center',800);
-  coolsBar(BX+184,BY+BH-28,640,d.from,d.to,d.color);
+  g.fillStyle='rgba(8,11,18,.90)'; g.fillRect(BX+14,BY+BH-56,760,46);
+  g.strokeStyle=d.color; g.lineWidth=2.4; g.strokeRect(BX+14,BY+BH-56,760,46);
+  text(g,d.headline,BX+30,BY+BH-40,18,'#fff3d6','left',800);
+  text(g,d.detection,BX+30,BY+BH-19,14.5,d.color,'left',800);
+  coolsBar(BX+560,BY+BH-26,196,d.from,d.to,d.color);
 }
 function sceneCover(){
   header(6,22,'0:12.0',null,'NEAR MISS','#ffb35c');
   boardBase(1,true,0);
   // ONE giant glowing exit, right edge: the goal reads before anything else
-  drawGate(g,BX+880,BY+218,true,1.7);
+  drawGate(g,BX+880,BY+250,true,1.7);
   // ONE giant cone only (MARA): spears into the pale band, band slices it
-  drawCone(g,BX+336,BY+230,0.42,270,0.30,'WARY');
-  drawCone(g,BX+880,BY+440,2.75,120,0.26,'CALM');
-  drawWarden(g,BX+880,BY+440,2.75,'CALM','ODILE');
+  drawCone(g,BX+336,BY+250,0.42,290,0.30,'WARY');
   paleRainBand(BX+560,220,'2.4s');
-  drawWarden(g,BX+336,BY+230,0.42,'WARY','MARA');
+  drawWarden(g,BX+336,BY+250,0.42,'WARY','MARA');
   // backwards wet prints: trail leads west to the ghost, toes point
   // east at the real runner - MARA follows the lie on a 3.2s timer
-  drawBackwardsPrints(BX+560,BY+428,BX+300,BY+402,7);
-  drawBeliefGhost(g,BX+196,BY+396);
-  decoyPlate(BX+18,BY+116);
+  drawBackwardsPrints(BX+560,BY+462,BX+300,BY+436,7);
+  drawBeliefGhost(g,BX+196,BY+430);
+  decoyPlate();
   // fat red follow arrow: MARA down the print trail to the ghost
   g.strokeStyle='#ff5a4d'; g.fillStyle='#ff5a4d'; g.lineWidth=8; g.lineCap='round';
-  g.beginPath(); g.moveTo(BX+330,BY+286); g.quadraticCurveTo(BX+310,BY+330,BX+238,BY+356); g.stroke();
-  g.beginPath(); g.moveTo(BX+222,BY+366); g.lineTo(BX+226,BY+330); g.lineTo(BX+258,BY+348); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(BX+330,BY+306); g.quadraticCurveTo(BX+310,BY+356,BX+238,BY+390); g.stroke();
+  g.beginPath(); g.moveTo(BX+222,BY+400); g.lineTo(BX+226,BY+364); g.lineTo(BX+258,BY+382); g.closePath(); g.fill();
   drawRunner(g,px,py,true);
   drawGuardStrip([['MARA',45,'WARY','away 1.4s'],['TOLL',22,'CALM','turns 3.1s'],
     ['VESK',31,'SEARCHING','away 1.8s'],['ODILE',9,'CALM','turns 4.0s']]);

@@ -71,3 +71,14 @@ export function almanacMechanics(){
   ];
 }
 export function almanacLine(){ return almanacMechanics().map(m=>m[0]+' '+m[1]).join(' | '); }
+
+// r16 single-frame: planner + strip merge into ONE thin line each -
+// priced options survive, the four sub-boxes and two-line strip do not.
+export function thinPlannerLine(waryPct = 45){
+  return 'NEXT MOVE \u00b7 ' + movePlan(waryPct)
+    .map(o => `${o.key} ${o.label}`).join('  \u00b7  ');
+}
+export function floorBannerLine(kind){
+  const d = detectionPlate(kind);
+  return d.headline + '  \u00b7  ' + d.detection;
+}
