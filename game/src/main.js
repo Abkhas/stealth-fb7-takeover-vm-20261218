@@ -640,7 +640,7 @@ function sideCover(x,ground,label='HIDE',scale=1){
 // prints lie -> belief flips -> watcher burns her timer on the ghost
 // -> you cool. Fat gold arrows connect badge to badge so the loop
 // reads as one machine at shrink, not four isolated counters.
-function drawCausalLoop(kind, anchors, verbPx=21){
+function drawCausalLoop(kind, anchors, verbPx=18){
   // r27 in-world chain: chalk-dashed painted arrows + verbs painted
   // straight on the scene (cream paint, ink shadow, brush underline),
   // numbered chalk rings on the objects. No floating verb plates,
@@ -650,7 +650,7 @@ function drawCausalLoop(kind, anchors, verbPx=21){
     const [x0,y0]=anchors[i], [x1,y1]=anchors[i+1];
     const mx=(x0+x1)/2, my=Math.max(y0,y1)+30;
     const d=Math.hypot(x1-x0,y1-y0)||1, ux=(x1-x0)/d, uy=(y1-y0)/d;
-    g.strokeStyle='rgba(255,243,214,.26)'; g.lineWidth=2.6; g.lineCap='round';
+    g.strokeStyle='rgba(255,243,214,.16)'; g.lineWidth=1.8; g.lineCap='round';
     g.setLineDash([9,10]);
     g.beginPath(); g.moveTo(x0+ux*30,y0+uy*30); g.quadraticCurveTo(mx,my,x1-ux*30,y1-uy*30); g.stroke();
     g.setLineDash([]);
@@ -665,26 +665,31 @@ function drawCausalLoop(kind, anchors, verbPx=21){
   // r29: one duplicate verb per scene is NOT painted (chest badge /
   // cause sentence already says it) - 3 verbs, 4 rings, less label
   // mass near the cone. Rings + arrows still carry the loop order.
-  const skipVerb={cover:1,recovery:1,seen:0,clatter:1}[kind];
+  // r39 subtract: TWO painted verbs per scene (priced cause + payoff),
+  // middle belief/search verbs cut - chest badge, state word and cause
+  // sentence already say them; rings+arrows keep loop order. Chain
+  // verbs 18px, rings smaller, arrows fainter: less label mass on
+  // cover/cones (direct-vs-r30 loss call), state word/cone kept.
+  const skipVerb={cover:[1,2],recovery:[1,2],seen:[0,2],clatter:[1,2]}[kind];
   steps.forEach((st,i)=>{
     const [x,y,side,dx=0,dy=0]=anchors[i]; // r33 per-anchor text offset
     g.font=`800 ${verbPx}px Georgia,serif`;
     const w=g.measureText(st.verb).width;
     const tx=(side<0?x-30-w:side>0?x+30:x-w/2)+dx, ty=y+dy;
-    if(i!==skipVerb){
+    if(!skipVerb.includes(i)){
       // painted verb: ink shadow pass, cream paint pass, brush underline
       g.textAlign='left'; g.textBaseline='middle';
       g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,ty+2);
       g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,ty);
       g.strokeStyle='rgba(255,209,102,.5)'; g.lineWidth=3; g.lineCap='round';
-      g.beginPath(); g.moveTo(tx+2,ty+15); g.lineTo(tx+w-2,ty+13); g.stroke();
+      g.beginPath(); g.moveTo(tx+2,ty+12); g.lineTo(tx+w-2,ty+11); g.stroke();
     }
     // numbered chalk ring pinned on the object
-    g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,21,0,7); g.fill();
-    g.strokeStyle='#fff3d6'; g.lineWidth=4; g.stroke();
-    g.strokeStyle='rgba(255,209,102,.7)'; g.lineWidth=1.8;
-    g.beginPath(); g.arc(x,y,25.5,0.4,5.4); g.stroke();
-    text(g,String(i+1),x,y+1,20,'#ffffff','center',800);
+    g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,16,0,7); g.fill();
+    g.strokeStyle='#fff3d6'; g.lineWidth=3; g.stroke();
+    g.strokeStyle='rgba(255,209,102,.55)'; g.lineWidth=1.4;
+    g.beginPath(); g.arc(x,y,19.5,0.4,5.4); g.stroke();
+    text(g,String(i+1),x,y+1,15,'#ffffff','center',800);
   });
 }
 
@@ -741,7 +746,7 @@ function sceneSideCover(){
   drawCauseSentence('cover',BX+26,BY+86,'left',32);
   drawGate(g,BX+888,BY+312,true,1.95);
   sideCover(BX+580,ground,'HIDE',1.22);
-  drawCausalLoop('cover',[[BX+295,ground-24,-1,0,-8],[BX+308,ground-232,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-286,-1,0,-18]],21);
+  drawCausalLoop('cover',[[BX+295,ground-24,-1,0,-8],[BX+308,ground-232,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-286,-1,0,-18]],18);
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
 }

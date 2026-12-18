@@ -336,3 +336,13 @@ export function glanceState(){
   return ['big state word over hat','cone ink white-hot edges','footer notes shortened bigger','no new HUD band','bright floor HIDE kept'];
 }
 export function glanceStateLine(){ return glanceState().join(' | '); }
+
+// r39 subtract verb chain (direct-vs-r30 loss call: labels sit on
+// game art, clutter cover/cones): two painted verbs per scene
+// (priced cause + payoff), middle belief/search verbs cut, chain
+// verbs 18px, rings smaller, arrows fainter. State word, cone
+// edges, bright floor and HIDE kept.
+export function verbSubtract(){
+  return ['two painted verbs per scene','middle verbs cut','chain verbs 18px rings smaller','arrows fainter','state word cone kept'];
+}
+export function verbSubtractLine(){ return verbSubtract().join(' | '); }
