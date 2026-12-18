@@ -9,7 +9,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence, coverHiding, heroSheet } from './systems/planner.js';
+import { movePlan, glanceState, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence, coverHiding, heroSheet } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -25,23 +25,23 @@ function header(round, alarm, time, loot, state, stateColor){
   text(g,`ALARM ${alarm}%`,700,21,16,alarm>30?'#ff8a7a':'#a7e8c3','center',800);
   text(g,time,790,21,20,'#ffffff','center',800);
   if(loot!==null) text(g,`LOOT $${loot}`,878,21,16,'#ffd166','center',800); else text(g,'EXIT \u2192',878,21,18,'#39e6d0','center',800);
-  g.font='800 13px Georgia,serif';
-  chip(g,state,1016-(g.measureText(state).width+22),8,stateColor,'#10131c',13);
+  g.font='800 15px Georgia,serif';
+  chip(g,state,1016-(g.measureText(state).width+26),7,stateColor,'#10131c',15);
 }
 function footerCover(){
   // r16: planner merged into ONE thin line - priced options + outcome
   // words, no four sub-boxes eating the frame (r15 clutter verdict)
   plate(g,8,588,1016,44,'#0d1420','#39e6d0',6);
-  text(g,'NEXT',52,602,15,'#ffd166','center',800);
-  text(g,'MOVE',52,620,15,'#ffd166','center',800);
+  // r38 footer cut: one NEXT word, shorter quantified notes, bigger
+  // type - repeated footer density was INKPAW glance complaint
+  text(g,'NEXT \u2192',52,610,17,'#ffd166','center',800);
+  const shortNotes=['+15% \u00b7 away 1.4s','ghost 3.2s \u00b7 18%','76%\u219218% \u00b7 6s','catch -$360 \u00b7 82%'];
   movePlan(45).forEach((o,i)=>{
     const x=104+i*232;
-    // r35 colour-coded planner cells: tinted fill + fat colour spine,
-    // quantified timer/% note at 14.5px reads at shrink
     g.fillStyle=o.color+'2e'; g.fillRect(x+4,592,220,36);
     g.fillStyle=o.color; g.fillRect(x+4,592,6,36);
-    text(g,`${o.key}  ${o.label}`,x+116,603,20,'#ffffff','center',800);
-    text(g,o.note,x+116,622,14.5,o.color,'center',800);
+    text(g,`${o.key}  ${o.label}`,x+116,603,21,'#ffffff','center',800);
+    text(g,shortNotes[i],x+116,622,16,o.color,'center',800);
     if(i<3){ g.strokeStyle='rgba(57,230,208,.4)'; g.lineWidth=1.4;
       g.beginPath(); g.moveTo(x+228,596); g.lineTo(x+228,624); g.stroke(); }
   });
@@ -437,7 +437,12 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   // suspicion arc over the hat + name at feet
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
-  // r26: state word above hat cut - cause sentence carries it
+  // r38 glance state: ONE big painted state word over the hat
+  // (INKPAW loss: state only in tiny header chip at shrink)
+  g.font='800 24px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,14,.92)'; g.fillText(state,x+2,top-66);
+  g.fillStyle=state==='SEEN'?'#ff6b5e':state==='WARY'?'#ffb35c':'#ffd166';
+  g.fillText(state,x,top-68);
   // r27: name painted on the floorboards, no plate
   // r33: name lifted to ground+14, clear of prints row + footer
   g.font='800 15px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
@@ -462,8 +467,17 @@ function sideBeam(x,y,dir,len,state,curtainX){
   const col=seen?'255,38,38':'255,122,0';
   g.beginPath(); g.moveTo(x,y);
   g.lineTo(x+dir*len,y-84); g.lineTo(x+dir*len,y+96); g.closePath();
-  g.fillStyle=`rgba(${col},.80)`; g.fill();
-  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=7; g.stroke();
+  g.fillStyle=`rgba(${col},.84)`; g.fill();
+  // r38 cone edge glance: dark ink under-outline, fat colour edge,
+  // white-hot inner lines on BOTH edges + tip cap - cone boundary
+  // reads at 384px shrink, not a soft orange wash
+  g.strokeStyle='rgba(6,8,14,.92)'; g.lineWidth=13; g.lineJoin='round'; g.stroke();
+  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=8; g.stroke();
+  g.strokeStyle='rgba(255,255,255,.98)'; g.lineWidth=3.4; g.lineCap='round';
+  g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,y-84);
+  g.moveTo(x,y); g.lineTo(x+dir*len,y+96); g.stroke();
+  g.strokeStyle=seen?'#ffb3ab':'#ffe0a8'; g.lineWidth=6;
+  g.beginPath(); g.moveTo(x+dir*len,y-84); g.lineTo(x+dir*len,y+96); g.stroke();
   g.strokeStyle='rgba(255,255,255,.98)'; g.lineWidth=5;
   g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len*0.8,y+6); g.stroke();
   if(curtainX){ // spray dissolve inside curtain + hot entry edge

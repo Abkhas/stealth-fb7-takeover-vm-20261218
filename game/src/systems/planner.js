@@ -326,3 +326,13 @@ export function forgetBadge(){
   return ['roster rail cut','forget timer on cooldown bar','r35 sheet kept','no new HUD band','bright floor HIDE kept'];
 }
 export function forgetBadgeLine(){ return forgetBadge().join(' | '); }
+
+// r38 INKPAW glance state/cone/footer (r37 INKPAW pooled 0.550,
+// loss calls: watch panel + glance readability vs cramped repeated
+// HUD): ONE big painted state word over each watcher hat, cone
+// edges ink-outlined + white-hot inner lines + tip cap, footer
+// notes shortened with bigger type. No new HUD band.
+export function glanceState(){
+  return ['big state word over hat','cone ink white-hot edges','footer notes shortened bigger','no new HUD band','bright floor HIDE kept'];
+}
+export function glanceStateLine(){ return glanceState().join(' | '); }
