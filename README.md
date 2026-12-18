@@ -14,7 +14,7 @@ priced choices live in the footer strip - causal chain
 painted on the scene, belief badge on the coat: BANK $180
 safe, DECOY -$40, WAIT 2.4s seen 76% -> 18%, CARRY $360 at risk. At every ledger desk choose: BANK $180 safe but the
 desk bell raises WARY +15%, CARRY $360 to the tide gate while a catch
-loses all carried value, or WAIT in drifting rain shade while WARY cools 76% -> 18% in 6s. Cork clatter draws wardens, lint smoke breaks
+loses all carried value, or WAIT in drifting rain shade while WARY cools 76% -> 18% in 6s. Pull the chain (-$30) and the sluice gate drops in the doorway — iron bars break the warden's route to your ghost and she must crank it back up for 3.2s while her belief burns; if she reaches the crank first, the gate stays open and she comes through. Cork clatter draws wardens, lint smoke breaks
 the line, and decoy prints (-$40) send MARA following your backwards
 wet trail to a ghost for 3.2s while you slip the other way.
 Detection is always recoverable. Every level shows the full causal loop in-world - prints lie,

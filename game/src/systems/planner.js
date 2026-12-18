@@ -228,10 +228,10 @@ export function sheetDeclutterLine(){ return sheetDeclutter().join(' | '); }
 // reads as story, not a numeric plate - INKPAW grammar ("NEAR MISS
 // - shade saved you"). One sentence per place, painted in scene.
 export function causeSentence(kind){
-  if(kind==='seen') return 'SEEN \u2014 smoke breaks her line, run';
-  if(kind==='clatter') return 'cork heard, not seen \u2014 MARA turns wrong';
-  if(kind==='recovery') return 'she searches west \u2014 the rain cools you';
-  return 'NEAR MISS \u2014 rain saved you \u2014 MARA WARY';
+  if(kind==='seen') return 'SEEN \u2014 gate open, smoke breaks her line';
+  if(kind==='clatter') return 'cork heard, not seen \u2014 gate bars her way';
+  if(kind==='recovery') return 'she cranks the gate \u2014 the rain cools you';
+  return 'NEAR MISS \u2014 gate down, her route broken';
 }
 export function causeSentenceLine(){
   return ['cover','seen','clatter','recovery'].map(causeSentence).join(' | ');

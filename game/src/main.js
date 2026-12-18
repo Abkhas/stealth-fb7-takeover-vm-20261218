@@ -1,4 +1,8 @@
-// THE SALTRAIN LEDGER — r52 glance declutter on r51 depth evidence. INKPAW confirm
+// THE SALTRAIN LEDGER — r53 physical loop on r52 glance declutter.
+// LANTERN LANE leg (0.25) read its loop in-world (snuff->relight
+// route break) vs our labels/economy HUD: now the sluice gate
+// drops in the doorway, bars break the warden route, she cranks
+// 3.2s while belief burns; economy footer demoted. INKPAW confirm
 // read dense HUD/labels vs glance (pooled 0.350): overlapping labels cut
 // (prints label, desk words, route numbers, duplicate price tags), guard
 // chips shortened, forgets/behaviours kept. Side-view sheets read
@@ -8,7 +12,7 @@
 // glance. Systems kept in-world: backwards prints -> belief ghost,
 // priced desk, cools recovery, almanac footer. No planner panel.
 import { plate, text, chip } from './hud/plates.js';
-import { BX, BY, BW, BH, topFloor, topWalls, topCover, rainShadeBand, topDesk, topExit } from './world/topdown.js';
+import { BX, BY, BW, BH, topFloor, topWalls, topCover, rainShadeBand, topDesk, topExit, sluiceGate } from './world/topdown.js';
 import { topCone, topGuard, beliefBubble, topPlayer, topGhost, topPrints, topRoute } from './actors/topdown.js';
 import { proofStripLine, causeSentence } from './systems/planner.js';
 
@@ -32,7 +36,7 @@ function header(round, alarm, time, loot, state, stateColor) {
 function footerCover() {
   plate(g, 8, 588, 1016, 44, '#0d1420', '#39e6a3', 6);
   text(g, proofStripLine(), 512, 602, 19, '#a7ffc9', 'center', 800);
-  text(g, 'BANK $180 · DECOY -$40 · CORK -$25 · SMOKE -$150 · CARRY $360', 512, 623, 17, '#ffd166', 'center', 800);
+  text(g, 'BANK $180 · DECOY -$40 · CHAIN -$30 · CARRY $360', 512, 623, 15, '#ffd166', 'center', 800);
 }
 function sentence(kind, x = BX + 34, y = BY + 44) {
   // cause sentence painted on the wall band, ink shadow + cream
@@ -68,6 +72,7 @@ function sceneCover() {
   topCone(g, 470, 250, 0.12, 330, 'WARY');
   topCone(g, 180, 240, 1.35, 205, 'CALM', 'lantern');
   rainShadeBand(g, 600, 240, 'slides → 2.4s');
+  sluiceGate(g, 340, 208, 92, 'DOWN', '3.2s');
   topExit(g, 928, 270, true);
   topGhost(g, 265, 385, true);
   topPrints(g, 640, 492, 310, 415, 7);
@@ -97,6 +102,7 @@ function sceneSeen() {
     g.fillStyle = `rgba(240,246,250,${0.20 + ((i * 29) % 30) / 100})`;
     g.beginPath(); g.arc(cx, cy, 28 + ((i * 17) % 30), 0, 7); g.fill();
   }
+  sluiceGate(g, 650, 190, 110, 'OPEN');
   topExit(g, 928, 180, false);
   beliefBubble(g, 520, 230, 'SEES YOU EAST ! 100%');
   topGuard(g, 520, 230, 0.45, 'TOLL', 100, 'SEEN', 'scents · break line!', '#3f6fb5', true);
@@ -124,6 +130,7 @@ function sceneClatter() {
   topCone(g, 520, 270, 2.75, 280, 'SEARCHING');
   topCone(g, 905, 355, 3.6, 155, 'CALM', 'listen');
   rainShadeBand(g, 640, 220, 'slides → 3.8s');
+  sluiceGate(g, 480, 198, 132, 'DOWN', '2.1s', true);
   topExit(g, 928, 150, true);
   beliefBubble(g, 520, 270, 'BELIEVES GHOST ? 62%', 6.8, 62);
   topGuard(g, 520, 270, 2.75, 'MARA', 62, 'SEARCHING', 'tracks belief 2.1s', '#b44bf0', true);
@@ -150,6 +157,7 @@ function sceneRecovery() {
   topCone(g, 480, 240, 0.1, 320, 'SEARCHING');
   topCone(g, 850, 430, 3.8, 185, 'CALM', 'scent');
   rainShadeBand(g, 610, 240, 'slides → 2.4s');
+  sluiceGate(g, 360, 218, 122, 'DOWN', '2.6s');
   topExit(g, 928, 260, true);
   topGhost(g, 230, 420, true);
   topPrints(g, 650, 480, 300, 460, 6);
