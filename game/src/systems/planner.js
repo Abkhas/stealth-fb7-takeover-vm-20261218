@@ -510,3 +510,24 @@ export function movingCover(){
   return ['rain cover slides pill with timer','ghost trail prior band west','guard chip one line timers in watch slate','belief bubble one row decay bar','ghost hide words cut','guards player bigger'];
 }
 export function movingCoverLine(){ return movingCover().join(' | '); }
+
+// r62 recovery watch: VM55 leg (0.45) cited its Night Watch
+// per-guard panel + explicit detection recovery. Slate WATCH
+// becomes NIGHT WATCH: each warden gets state + next move +
+// cools/forgets timer on two lines. Each scene states its
+// recovery step in-world (break line -> rain cools -> belief
+// fades) as one pill; slate place name cut (floor sign says it).
+export function recoveryWatch(kind){
+  if(kind==='seen') return { step:1, pill:'RECOVERY \u2460 BREAK LINE 100%\u219218%',
+    rows:[['TOLL',100,'SEEN','break line \u00b7 cools 18%','#ff5a4d'],['VESK',31,'SEARCHING','listens 1.8s \u00b7 forgets 6.8s','#ffbe28']] };
+  if(kind==='clatter') return { step:3, pill:'RECOVERY \u2462 BELIEF FADES 62%\u219218%',
+    rows:[['MARA',62,'SEARCHING','tracks belief 2.1s \u00b7 forgets 6.8s','#ffbe28'],['ODILE',9,'CALM','listens 4.0s \u00b7 cools 9%','#a7ffc9']] };
+  if(kind==='recovery') return { step:2, pill:'RECOVERY \u2461 RAIN COOLS 76%\u219218%',
+    rows:[['MARA',38,'SEARCHING','tracks belief 2.6s \u00b7 forgets 3.6s','#ffbe28'],['TOLL',18,'CALM','scents 2.8s \u00b7 cools 18%','#a7ffc9']] };
+  return { step:2, pill:'RECOVERY \u2461 RAIN COOLS 45%\u219218%',
+    rows:[['MARA',45,'WARY','away 1.4s \u00b7 cools 18%','#ff7a00'],['HESK',22,'CALM','lantern 3.1s \u00b7 turns east','#a7ffc9']] };
+}
+export function recoveryWatchLine(kind){
+  const r = recoveryWatch(kind);
+  return 'NIGHT WATCH ' + r.rows.map(w=>`${w[0]} ${w[1]}% ${w[2]} ${w[3]}`).join(' | ') + ' | ' + r.pill;
+}
