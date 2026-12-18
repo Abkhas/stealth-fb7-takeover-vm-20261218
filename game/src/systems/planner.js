@@ -374,3 +374,16 @@ export function identityPlace(){
   return ['four named places own palette','salt piles lint bales cork awnings rails','distinct guard hats','slide label cut','guard chip one line','gate belief loop kept'];
 }
 export function identityPlaceLine(){ return identityPlace().join(' | '); }
+
+// r55 cone disambiguation: r54 identity registered but VM64
+// verdict read "ambiguous cone colours" (CALM/WARY/SEARCHING
+// were all orange) and binding legs fell. Each state now has
+// its own colour AND texture AND symbol, readable at shrink
+// without the chip: CALM pale straw dotted edge, WARY solid
+// orange, SEARCHING hatched amber with a painted ?, SEEN
+// solid red with a painted !. Footer carries the legend;
+// centre lines and extra scent/ear marks cut for busyness.
+export function coneState(){
+  return ['calm straw dotted cone','wary solid orange cone','searching hatched amber cone question mark','seen solid red cone exclamation','cone legend in footer','centre lines cut'];
+}
+export function coneStateLine(){ return coneState().join(' | '); }

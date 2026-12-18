@@ -1,4 +1,8 @@
-// THE SALTRAIN LEDGER — r54 identity/readability on r53 physical loop.
+// THE SALTRAIN LEDGER — r55 cone disambiguation on r54 identity.
+// VM64 verdict read ambiguous cone colours: CALM/WARY/SEARCHING
+// were all orange. Now colour+texture+symbol per state (straw
+// dotted / solid orange / hatched amber ? / solid red !) with
+// a footer legend; centre lines cut for busyness.
 // VM64 identity/teaching won its leg (0.35) and WRONGFOOT read a
 // dense label wall vs its snowy place (pooled 0.525): four named
 // places with own palettes/props, distinct guard hats, smallest
@@ -40,7 +44,17 @@ function header(round, alarm, time, loot, state, stateColor) {
 function footerCover() {
   plate(g, 8, 588, 1016, 44, '#0d1420', '#39e6a3', 6);
   text(g, proofStripLine(), 512, 602, 19, '#a7ffc9', 'center', 800);
-  text(g, 'BANK $180 · DECOY -$40 · CHAIN -$30 · CARRY $360', 512, 623, 15, '#ffd166', 'center', 800);
+  // r55 cone legend: state colour + symbol, taught once here
+  const legend = [['#ffe9a8', 'CALM'], ['#ff7a00', 'WARY'], ['#ffbe28', '? SEARCHING'], ['#ff2d2d', '! SEEN']];
+  let lx = 26;
+  g.font = '800 15px Georgia,serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  for (const [col, word] of legend) {
+    g.fillStyle = col;
+    g.beginPath(); g.moveTo(lx, 623); g.lineTo(lx + 20, 615); g.lineTo(lx + 20, 631); g.closePath(); g.fill();
+    g.fillStyle = '#f3e5c3'; g.fillText(word, lx + 26, 623);
+    lx += 32 + g.measureText(word).width + 18;
+  }
+  text(g, 'BANK $180 · DECOY -$40 · CHAIN -$30 · CARRY $360', 1000, 623, 15, '#ffd166', 'right', 800);
 }
 function sentence(kind, x = BX + 34, y = BY + 44) {
   // cause sentence painted on the wall band, ink shadow + cream

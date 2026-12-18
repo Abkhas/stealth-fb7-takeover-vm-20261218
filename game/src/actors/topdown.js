@@ -9,36 +9,68 @@
 import { text } from '../hud/plates.js';
 import { BX, BY } from '../world/topdown.js';
 
+// r55 cone state grammar: colour + texture + symbol per state,
+// so CALM/WARY/SEARCHING/SEEN read at shrink without the chip.
+// CALM pale straw, dotted edge; WARY solid orange; SEARCHING
+// hatched amber, dashed edge, painted ?; SEEN solid red,
+// double edge, painted !. Behaviour shapes kept: lantern
+// narrow sweep, listen wide ear-arc, scent dotted trail.
+const CONE = {
+  CALM:      { fill: 'rgba(255,233,168,.34)', edge: '#e8c46a', lw: 3,   dash: [3, 9] },
+  WARY:      { fill: 'rgba(255,122,0,.52)',   edge: '#ff7a00', lw: 4,   dash: [] },
+  SEARCHING: { fill: 'rgba(255,190,40,.42)',  edge: '#d98a00', lw: 4.5, dash: [14, 9] },
+  SEEN:      { fill: 'rgba(255,38,38,.62)',   edge: '#ff2d2d', lw: 5.5, dash: [] },
+};
 export function topCone(g, x, y, angle, len, state, style = 'watch') {
-  const seen = state === 'SEEN';
-  const col = seen ? '255,38,38' : state === 'SEARCHING' ? '255,170,0' : '255,122,0';
-  // behaviour shapes: lantern = narrow long sweep, listen = wide
-  // short dashed ear-arc, scent = watch cone + dotted smell trail
+  const c = CONE[state] || CONE.WARY;
   const half = style === 'lantern' ? 0.20 : style === 'listen' ? 0.58 : 0.34;
-  g.beginPath(); g.moveTo(BX + x, BY + y);
-  g.arc(BX + x, BY + y, len, angle - half, angle + half); g.closePath();
-  g.fillStyle = `rgba(${col},${style === 'listen' ? .30 : .55})`; g.fill();
-  g.strokeStyle = seen ? '#ff2d2d' : '#ff9d00'; g.lineWidth = 4;
-  if (style === 'listen') g.setLineDash([12, 9]);
-  g.stroke(); g.setLineDash([]);
-  g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3;
-  g.beginPath(); g.moveTo(BX + x, BY + y);
-  g.lineTo(BX + x + Math.cos(angle) * len * 0.82, BY + y + Math.sin(angle) * len * 0.82); g.stroke();
+  const path = () => {
+    g.beginPath(); g.moveTo(BX + x, BY + y);
+    g.arc(BX + x, BY + y, len, angle - half, angle + half); g.closePath();
+  };
+  path(); g.fillStyle = c.fill; g.fill();
+  if (state === 'SEARCHING') {
+    // diagonal hatch clipped inside the cone: searching texture
+    g.save(); path(); g.clip();
+    g.strokeStyle = 'rgba(160,90,0,.55)'; g.lineWidth = 5;
+    for (let d = -len; d < len * 2; d += 34) {
+      g.beginPath();
+      g.moveTo(BX + x + d, BY + y - len);
+      g.lineTo(BX + x + d + len * 0.7, BY + y + len);
+      g.stroke();
+    }
+    g.restore();
+  }
+  path(); g.strokeStyle = c.edge; g.lineWidth = c.lw;
+  g.setLineDash(c.dash); g.stroke(); g.setLineDash([]);
+  if (state === 'SEEN') {
+    g.beginPath(); g.moveTo(BX + x, BY + y);
+    g.arc(BX + x, BY + y, len - 9, angle - half, angle + half); g.closePath();
+    g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; g.stroke();
+  }
   if (style === 'listen') {
     g.strokeStyle = 'rgba(255,209,102,.95)'; g.lineWidth = 4; g.lineCap = 'round';
-    for (const r of [52, 78]) {
-      g.beginPath(); g.arc(BX + x, BY + y, r, angle - 0.62, angle + 0.62); g.stroke();
-    }
+    g.beginPath(); g.arc(BX + x, BY + y, 64, angle - 0.62, angle + 0.62); g.stroke();
   }
   if (style === 'scent') {
     g.fillStyle = 'rgba(255,255,255,.9)';
-    for (let i = 1; i <= 5; i++) {
-      const d = len * i / 6, wob = Math.sin(i * 2.1) * 16;
+    for (let i = 1; i <= 3; i++) {
+      const d = len * i / 4, wob = Math.sin(i * 2.1) * 16;
       g.beginPath();
       g.arc(BX + x + Math.cos(angle) * d - Math.sin(angle) * wob,
             BY + y + Math.sin(angle) * d + Math.cos(angle) * wob, 5.5, 0, 7);
       g.fill();
     }
+  }
+  // painted state symbol mid-cone: ? searching, ! seen
+  if (state === 'SEARCHING' || state === 'SEEN') {
+    const sx = BX + x + Math.cos(angle) * len * 0.55;
+    const sy = BY + y + Math.sin(angle) * len * 0.55;
+    g.fillStyle = state === 'SEEN' ? '#c22a2a' : '#fff3d6';
+    g.beginPath(); g.arc(sx, sy, 19, 0, 7); g.fill();
+    g.strokeStyle = state === 'SEEN' ? '#ffffff' : '#a35c00'; g.lineWidth = 3.4; g.stroke();
+    text(g, state === 'SEEN' ? '!' : '?', sx, sy + 1, 27,
+      state === 'SEEN' ? '#ffffff' : '#7a4a00', 'center', 800);
   }
 }
 
@@ -82,8 +114,9 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
     for (const s of [-1, 1]) { g.beginPath(); g.arc(r * 0.16, s * r * 0.24, r * 0.2, 0, 7); g.stroke(); }
   }
   g.restore();
-  // suspicion arc around the guard
-  g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : '#ffb35c'; g.lineWidth = 5; g.lineCap = 'round';
+  // suspicion arc in the cone's state colour (r55 grammar)
+  g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
+    : state === 'WARY' ? '#ff7a00' : '#e8c46a'; g.lineWidth = 5; g.lineCap = 'round';
   g.beginPath(); g.arc(cx, cy, r + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct / 100); g.stroke();
   // name/state/timer chip under the guard, one line each
   const label = `${name} ${pct}% ${state}`;
@@ -92,7 +125,8 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   const lx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), ly = cy + r + 14;
   g.fillStyle = 'rgba(8,11,18,.92)';
   g.beginPath(); g.roundRect(lx, ly, w, 44, 7); g.fill();
-  g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : '#c9a24d'; g.lineWidth = 2.2; g.stroke();
+  g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
+    : state === 'WARY' ? '#ff7a00' : '#e8c46a'; g.lineWidth = 2.6; g.stroke();
   text(g, label, lx + w / 2, ly + 14, 18, '#ffffff', 'center', 800);
   text(g, timer, lx + w / 2, ly + 33, 16, '#ffd166', 'center', 800);
 }
