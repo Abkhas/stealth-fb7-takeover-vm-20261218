@@ -329,3 +329,13 @@ export function declutterFullLevel(){
   return ['second warden ground main frame','no balcony wardens','verbs 22px clear anchors','compact chest badge','rings smaller','depth kept four verbs'];
 }
 export function declutterFullLevelLine(){ return declutterFullLevel().join(' | '); }
+
+// r50 top-down level: side-view grammar was the binding constraint
+// (r49 INKPAW pooled 0.275 / WRONGFOOT 0.350, dense label collage
+// vs clean top-down levels). Level now seen from above - tiled
+// floor, walls, cover, cones, moving rain shade, exit in one
+// glance; systems stay in-world (prints/belief/desk/cools).
+export function topDownLevel(){
+  return ['top-down full level','tiled floor walls cover','cones die in rain shade','belief bubble main warden','prints ghost desk in room','no side-view label collage'];
+}
+export function topDownLevelLine(){ return topDownLevel().join(' | '); }

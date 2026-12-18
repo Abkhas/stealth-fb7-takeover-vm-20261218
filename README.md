@@ -6,7 +6,7 @@
 
 **Bank the ledger. Carry the risk. Read the wardens.**
 
-A side-view stealth game across four rain-swept places - the Ink Quay (gangplank route), the Customs Vault (smoke route), the Smugglers Stair (stair zigzag) and the Saltrain Gate Yard (crate arc) - watcher memory written on the body (MARA REMEMBERS: WEST ? 45%), vision beam dies in the rain curtain: 12 rounds x 32
+A top-down stealth game across four rain-swept places - the Ink Quay, the Customs Vault, the Smugglers Stair and the Saltrain Gate Yard - each level seen from above: tiled floor, walls, cover, guard cones dying in a moving rain-shade band, belief bubble on the main warden (BELIEVES WEST ? 45%), backwards prints leading her to a ghost: 12 rounds x 32
 tide charts = 384 levels, 1,536 named wardens, 1,152 medals, 20 cover
 kinds. Every warden telegraphs on the board — a guard strip on the top board edge (all four wardens: name, WARY %,
 state, next-turn timer) — one detection plate per scene (headline merged with cools 76% -> 18% meter + look-away forecast) — and a move
@@ -17,10 +17,10 @@ desk bell raises WARY +15%, CARRY $360 to the tide gate while a catch
 loses all carried value, or WAIT in drifting rain shade while WARY cools 76% -> 18% in 6s. Cork clatter draws wardens, lint smoke breaks
 the line, and decoy prints (-$40) send MARA following your backwards
 wet trail to a ghost for 3.2s while you slip the other way.
-Detection is always recoverable. Every scene shows the full causal
-loop in-world - prints lie, belief flips, the watcher burns her
-timer on the ghost, you cool in the rain - with a second warden
-patrolling the ground in the main frame of each place. No planner panel plays the room for you.
+Detection is always recoverable. Every level shows the full causal loop in-world - prints lie,
+belief flips, the watcher burns her timer on the ghost, you cool
+in the rain shade - with a second warden patrolling each place.
+No planner panel plays the room for you.
 
 Play: open `game/index.html`. WASD/arrows move, Shift tiptoe, E
 bank/take, 1-3 tools, R restart. Screenshots: `?shot=1..4`.

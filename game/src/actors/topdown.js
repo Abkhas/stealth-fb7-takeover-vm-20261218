@@ -1,0 +1,114 @@
+// r50 top-down actors: guards with vision cones, belief bubble on
+// the main warden, player ring, belief ghost + backwards prints.
+// State is read from the level itself, not from HUD plates.
+import { text } from '../hud/plates.js';
+import { BX, BY } from '../world/topdown.js';
+
+export function topCone(g, x, y, angle, len, state) {
+  const seen = state === 'SEEN';
+  const col = seen ? '255,38,38' : state === 'SEARCHING' ? '255,170,0' : '255,122,0';
+  g.beginPath(); g.moveTo(BX + x, BY + y);
+  g.arc(BX + x, BY + y, len, angle - 0.34, angle + 0.34); g.closePath();
+  g.fillStyle = `rgba(${col},.55)`; g.fill();
+  g.strokeStyle = seen ? '#ff2d2d' : '#ff9d00'; g.lineWidth = 4; g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(BX + x, BY + y);
+  g.lineTo(BX + x + Math.cos(angle) * len * 0.82, BY + y + Math.sin(angle) * len * 0.82); g.stroke();
+}
+
+export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = false) {
+  const cx = BX + x, cy = BY + y, r = main ? 30 : 25;
+  g.fillStyle = 'rgba(40,26,12,.5)'; g.beginPath(); g.ellipse(cx + 5, cy + 10, r + 4, 12, 0, 0, 7); g.fill();
+  // shoulders + coat disc, facing tick toward cone direction
+  g.fillStyle = state === 'SEEN' ? '#c22a2a' : coat;
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 4.4; g.stroke();
+  g.fillStyle = '#ffd9ae'; g.beginPath(); g.arc(cx, cy, r * 0.52, 0, 7); g.fill();
+  g.fillStyle = '#241332'; g.beginPath(); g.arc(cx, cy, r * 0.52, angle - 2.2, angle + 2.2); g.fill();
+  g.fillStyle = '#ffd166'; g.beginPath();
+  g.arc(cx + Math.cos(angle) * r * 0.72, cy + Math.sin(angle) * r * 0.72, 6, 0, 7); g.fill();
+  // suspicion arc around the guard
+  g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : '#ffb35c'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.arc(cx, cy, r + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct / 100); g.stroke();
+  // name/state/timer chip under the guard, one line each
+  const label = `${name} ${pct}% ${state}`;
+  g.font = '800 16px Georgia,serif';
+  const w = Math.max(g.measureText(label).width, g.measureText(timer).width) + 20;
+  const lx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), ly = cy + r + 14;
+  g.fillStyle = 'rgba(8,11,18,.92)';
+  g.beginPath(); g.roundRect(lx, ly, w, 40, 7); g.fill();
+  g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : '#c9a24d'; g.lineWidth = 2.2; g.stroke();
+  text(g, label, lx + w / 2, ly + 13, 16, '#ffffff', 'center', 800);
+  text(g, timer, lx + w / 2, ly + 30, 13.5, '#ffd166', 'center', 800);
+}
+
+export function beliefBubble(g, x, y, label) {
+  const cx = BX + x, cy = BY + y;
+  g.font = '800 17px Georgia,serif';
+  const w = g.measureText(label).width + 28;
+  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), by = cy - 108;
+  g.fillStyle = 'rgba(255,243,214,.97)';
+  g.beginPath(); g.roundRect(bx, by, w, 36, 16); g.fill();
+  g.strokeStyle = '#ff5a4d'; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.arc(cx - 12, by + 48, 7, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.arc(cx - 5, by + 62, 4.5, 0, 7); g.fill(); g.stroke();
+  text(g, label, bx + w / 2, by + 18, 17, '#7a1f1f', 'center', 800);
+}
+
+export function topPlayer(g, x, y, hidden, label) {
+  const cx = BX + x, cy = BY + y;
+  g.strokeStyle = hidden ? '#39e6a3' : '#ffd166'; g.lineWidth = 4.6;
+  g.beginPath(); g.arc(cx, cy, 40, 0, 7); g.stroke();
+  g.fillStyle = 'rgba(40,26,12,.5)'; g.beginPath(); g.ellipse(cx + 4, cy + 12, 30, 10, 0, 0, 7); g.fill();
+  g.fillStyle = '#20d67c'; g.beginPath(); g.arc(cx, cy, 27, 0, 7); g.fill();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 4.4; g.stroke();
+  g.fillStyle = '#ffd9ae'; g.beginPath(); g.arc(cx, cy, 14, 0, 7); g.fill();
+  g.fillStyle = '#0e2a1e'; g.beginPath(); g.arc(cx, cy, 14, Math.PI * 0.9, Math.PI * 2.1); g.fill();
+  g.strokeStyle = '#c0392b'; g.lineWidth = 8; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx - 12, cy + 14); g.quadraticCurveTo(cx - 40, cy + 26, cx - 58, cy + 12); g.stroke();
+  // ledger under arm
+  g.save(); g.translate(cx + 20, cy + 16); g.rotate(-0.2);
+  g.fillStyle = '#7a1f1f'; g.fillRect(-11, -15, 22, 30);
+  g.fillStyle = '#fff3d6'; g.fillRect(-7, -11, 14, 22); g.restore();
+  g.font = '800 16px Georgia,serif';
+  const w = g.measureText(label).width + 20;
+  g.fillStyle = 'rgba(6,42,28,.94)';
+  g.beginPath(); g.roundRect(cx - w / 2, cy + 46, w, 28, 7); g.fill();
+  g.strokeStyle = hidden ? '#39e6a3' : '#ffd166'; g.lineWidth = 2.2; g.stroke();
+  text(g, label, cx, cy + 60, 16, hidden ? '#a7ffc9' : '#ffd166', 'center', 800);
+}
+
+export function topGhost(g, x, y) {
+  const cx = BX + x, cy = BY + y;
+  g.strokeStyle = '#ff5a4d'; g.lineWidth = 4.2; g.setLineDash([9, 7]);
+  g.beginPath(); g.arc(cx, cy, 34, 0, 7); g.stroke(); g.setLineDash([]);
+  g.fillStyle = 'rgba(255,90,77,.45)'; g.beginPath(); g.arc(cx, cy, 25, 0, 7); g.fill();
+  text(g, '?', cx, cy + 2, 34, '#ff5a4d', 'center', 800);
+  text(g, 'GHOST 3.2s', cx, cy - 52, 18, '#a31f14', 'center', 800);
+}
+
+export function topPrints(g, x0, y0, x1, y1, n) {
+  // backwards wet prints: trail leads to the ghost, toes point
+  // back east at the real player - the lie MARA follows
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const fx = BX + x0 + (x1 - x0) * t, fy = BY + y0 + (y1 - y0) * t + Math.sin(t * 5.2) * 14 + (i % 2 ? 11 : -11);
+    g.fillStyle = 'rgba(240,255,253,.97)';
+    g.beginPath(); g.ellipse(fx, fy, 19, 10, 0.3, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(16,80,74,.95)'; g.lineWidth = 2.4; g.stroke();
+    g.fillStyle = 'rgba(16,80,74,.95)';
+    for (const dy of [-6, 0, 6]) { g.beginPath(); g.arc(fx + 17, fy + dy, 3.4, 0, 7); g.fill(); }
+  }
+}
+
+export function topRoute(g, pts) {
+  g.strokeStyle = 'rgba(10,110,80,.9)'; g.lineWidth = 6; g.lineCap = 'round'; g.setLineDash([15, 11]);
+  g.beginPath(); g.moveTo(BX + pts[0][0], BY + pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(BX + pts[i][0], BY + pts[i][1]);
+  g.stroke(); g.setLineDash([]);
+  pts.slice(1, -1).forEach((p, i) => {
+    g.fillStyle = '#062a1c'; g.beginPath(); g.arc(BX + p[0], BY + p[1], 14, 0, 7); g.fill();
+    g.strokeStyle = '#39e6a3'; g.lineWidth = 3; g.stroke();
+    text(g, String(i + 1), BX + p[0], BY + p[1] + 1, 14, '#a7ffc9', 'center', 800);
+  });
+}
