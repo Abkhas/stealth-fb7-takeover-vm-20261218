@@ -1,4 +1,7 @@
-// THE SALTRAIN LEDGER — r56 overlap declutter on r55 cone grammar.
+// THE SALTRAIN LEDGER — r57 restore depth on r56 positions.
+// r56 declutter clean at shrink but gate fell (avg 0.500):
+// two-line guard chip + crank wording back, trick-kit proof
+// in footer, r56 bubble/pill/YOU positions kept.
 // VM55/VM64 read dense overlapping labels at gate/bubble cluster:
 // bubble east, gate pill short+west, guard chip one line, YOU
 // label above ring. Cone grammar + gate/belief loop kept.

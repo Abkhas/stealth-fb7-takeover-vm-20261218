@@ -241,7 +241,7 @@ export function sluiceGate(g, x, y, h, state, timer, crankWest = false) {
   }
   g.fillStyle = '#ffd166'; g.beginPath(); g.arc(wx, wy, 8, 0, 7); g.fill();
   // state pill on the beam, one line
-  const label = down ? `GATE DOWN ${timer}` : 'GATE OPEN'; // r56 short pill
+  const label = down ? `GATE DOWN · crank ${timer}` : 'GATE OPEN'; // r57 crank wording restored, west position kept
   g.font = '800 19px Georgia,serif';
   const w = g.measureText(label).width + 28;
   g.fillStyle = down ? 'rgba(90,16,12,.96)' : 'rgba(6,42,38,.96)';

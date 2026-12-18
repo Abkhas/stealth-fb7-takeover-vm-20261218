@@ -118,17 +118,19 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
     : state === 'WARY' ? '#ff7a00' : '#e8c46a'; g.lineWidth = 5; g.lineCap = 'round';
   g.beginPath(); g.arc(cx, cy, r + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct / 100); g.stroke();
-  // r56: name/state/behaviour chip merged to ONE line under the
-  // guard (two-line chip overlapped cone + route at shrink)
-  const label = `${name} ${pct}% ${state} · ${timer}`;
-  g.font = '800 17px Georgia,serif';
-  const w = g.measureText(label).width + 24;
-  const lx = Math.max(BX + 16, Math.min(BX + 992 - w, cx - w / 2)), ly = cy + r + 16;
+  // r57: depth restored — two-line chip (name/%/state over
+  // behaviour timer) at r56's clamped position; r56 one-line
+  // chip read as lost depth evidence at gate (avg 0.613->0.500)
+  const label = `${name} ${pct}% ${state}`;
+  g.font = '800 18px Georgia,serif';
+  const w = Math.max(g.measureText(label).width, g.measureText(timer).width) + 24;
+  const lx = Math.max(BX + 16, Math.min(BX + 992 - w, cx - w / 2)), ly = cy + r + 14;
   g.fillStyle = 'rgba(8,11,18,.92)';
-  g.beginPath(); g.roundRect(lx, ly, w, 32, 7); g.fill();
+  g.beginPath(); g.roundRect(lx, ly, w, 46, 7); g.fill();
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
     : state === 'WARY' ? '#ff7a00' : '#e8c46a'; g.lineWidth = 2.6; g.stroke();
-  text(g, label, lx + w / 2, ly + 16, 17, '#ffffff', 'center', 800);
+  text(g, label, lx + w / 2, ly + 15, 18, '#ffffff', 'center', 800);
+  text(g, timer, lx + w / 2, ly + 35, 16, '#ffd166', 'center', 800);
 }
 
 export function beliefBubble(g, x, y, label, forgetSec = null, pct = 45) {

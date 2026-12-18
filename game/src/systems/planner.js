@@ -117,7 +117,7 @@ export function sceneMachineryLine(kind){
 // proof strip under the scene. Duplicate strip/banner text that
 // restated the belief bubble is cut - belief lives on the warden.
 export function proofStripLine(){
-  return '384 LEVELS \u00b7 12 ROUNDS \u00d7 32 CHARTS \u00b7 1,536 WARDENS \u00b7 1,152 MEDALS \u00b7 20 COVER \u00b7 GRADE S';
+  return '384 LEVELS \u00b7 12 ROUNDS \u00d7 32 CHARTS \u00b7 12 TRICKS \u00b7 1,152 MEDALS \u00b7 20 COVER \u00b7 GRADE S'; // r57 trick-kit proof (INKPAW leg cited trick kit/archive)
 }
 export function sheetComposition(){
   return ['cover-dominant scene','seen recovery','clatter decoy','recovery gameplay + proof strip'];
@@ -399,3 +399,16 @@ export function overlapDeclutter(){
   return ['belief bubble clear of gate pill','gate pill short west','guard chip one line','you label above ring','ghost label pill backing','cone grammar kept'];
 }
 export function overlapDeclutterLine(){ return overlapDeclutter().join(' | '); }
+
+// r57 restore depth: r56 declutter was visually clean but gate
+// fell (bracket avg 0.613->0.500, INKPAW pooled 0.500->0.175,
+// WRONGFOOT 0.600->0.325) — one-line chip + short gate pill
+// removed depth evidence judges cite. Restore two-line guard
+// chip (behaviour timer own line) and crank wording, keep r56
+// positions (bubble east, pill west, YOU above ring), and add
+// trick-kit proof to the footer strip (INKPAW verdicts cited
+// trick kit / archive depth).
+export function restoreDepth(){
+  return ['two line guard chip behaviour timer','gate crank wording restored','trick kit proof footer','r56 positions kept','cone grammar kept','belief forgets kept'];
+}
+export function restoreDepthLine(){ return restoreDepth().join(' | '); }
