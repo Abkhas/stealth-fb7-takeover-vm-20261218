@@ -439,12 +439,8 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0'){
   g.strokeStyle='#ffd166'; g.lineWidth=2.6; g.strokeRect(lx-13,ly-18,26,36);
   // r26: diagonal memory sash CUT (duplicated chain BELIEVES verb,
   // biggest clutter). Belief stays on body as one small chest badge.
-  g.font='800 16px Georgia,serif';
-  const mw=g.measureText(memory).width+22;
-  g.fillStyle='rgba(255,243,214,.97)';
-  g.beginPath(); g.roundRect(x-mw/2,top+112,mw,27,8); g.fill();
-  g.strokeStyle=state==='SEEN'?'#ff5a4d':'#c9a24d'; g.lineWidth=3; g.stroke();
-  text(g,memory,x,top+126,16,'#7a1f1f','center',800);
+  // r46: chest memory badge CUT (duplicated belief verb, callout
+  // mass on the coat) - ghost + sentence carry the belief
   // suspicion arc over the hat + name at feet
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
@@ -514,9 +510,8 @@ function sideRunner(x,ground,hidden,label){
   g.strokeStyle='#31456e'; g.lineWidth=1.5;
   for(let i=0;i<4;i++){ g.beginPath(); g.moveTo(-7,-8+i*7); g.lineTo(7,-8+i*7); g.stroke(); }
   g.fillStyle='#ffd166'; g.fillRect(-15,-20,30,6); g.restore();
-  g.font='800 19px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,ground+30);
-  g.fillStyle=hidden?'#a7ffc9':'#ffd166'; g.fillText(label,x,ground+28);
+  // r46: runner floor label CUT - green ring + HIDE + SAFE pill
+  // already say hidden; one less callout at shrink
   g.restore();
 }
 function sideGhost(x,ground){
@@ -636,13 +631,16 @@ function drawCausalLoop(kind, anchors){
   // r29: one duplicate verb per scene is NOT painted (chest badge /
   // cause sentence already says it) - 3 verbs, 4 rings, less label
   // mass near the cone. Rings + arrows still carry the loop order.
-  const skipVerb={cover:1,recovery:1,seen:0,clatter:1}[kind];
+  // r46 callout cut: only TWO painted verbs per scene (priced cause
+  // + payoff); belief/chase verbs cut - badge/sentence/actors say it,
+  // rings+arrows still carry order. Fewer words, same machine.
+  const skipVerb={cover:[1,2],recovery:[1,2],seen:[0,2],clatter:[1,2]}[kind];
   steps.forEach((st,i)=>{
     const [x,y,side]=anchors[i];
     g.font='800 22px Georgia,serif';
     const w=g.measureText(st.verb).width;
     const tx=side<0?x-30-w:side>0?x+30:x-w/2;
-    if(i!==skipVerb){
+    if(!skipVerb.includes(i)){
       // painted verb: ink shadow pass, cream paint pass, brush underline
       g.textAlign='left'; g.textBaseline='middle';
       g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,y+2);

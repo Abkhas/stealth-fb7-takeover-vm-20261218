@@ -98,9 +98,12 @@ export function solveCampaign(){
 // Painted solver verdict for one scene level - no box, chalk on wall.
 export function solverLine(round, variant){
   const s = solveLevel(round, variant);
-  if(!s) return 'SOLVER: no unseen route';
-  const verbs = s.plan.length > 3 ? [...s.plan.slice(0,3), '\u2026'] : s.plan;
-  return `SOLVER LV${s.level}/384 \u2713 peak${s.peak}% \u00b7 ${verbs.join('\u2192')} $${s.net} \u00b7 ${s.time}s`;
+  if(!s) return 'no unseen plan';
+  // r46 plain words: no SOLVER/peak tokens (read cryptic in r45
+  // VM64 loss) - a winning plan, its worst risk, what it earns
+  const verbs = (s.plan.length > 3 ? [...s.plan.slice(0,3), '\u2026'] : s.plan)
+    .map(v=>v.toLowerCase());
+  return `WINNING PLAN LV${s.level}/384 \u00b7 risk ${s.peak}% \u00b7 ${verbs.join(' \u2192 ')} \u00b7 earns $${s.net}`;
 }
 export function solverCampaignLine(){
   const c = solveCampaign();

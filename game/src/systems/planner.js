@@ -290,3 +290,11 @@ export function solverEvidence(){
   return ['solver 384/384 unseen','peak capped 88%','priced plan per level','painted no box','footer first verb underlined','four distinct scene plans','route time painted'];
 }
 export function solverEvidenceLine(){ return solverEvidence().join(' | '); }
+
+// r46 callout cut + plain solver: two painted verbs per scene,
+// chest badge and runner floor label removed, solver verdict in
+// plain words (winning plan / risk / earns) instead of tokens.
+export function calloutCut(){
+  return ['two painted verbs per scene','chest badge cut','runner label cut','plain winning plan line','rings arrows keep order'];
+}
+export function calloutCutLine(){ return calloutCut().join(' | '); }
