@@ -241,11 +241,11 @@ export function sluiceGate(g, x, y, h, state, timer, crankWest = false) {
   }
   g.fillStyle = '#ffd166'; g.beginPath(); g.arc(wx, wy, 8, 0, 7); g.fill();
   // state pill on the beam, one line
-  const label = down ? `GATE DOWN · crank ${timer}` : 'GATE OPEN';
+  const label = down ? `GATE DOWN ${timer}` : 'GATE OPEN'; // r56 short pill
   g.font = '800 19px Georgia,serif';
   const w = g.measureText(label).width + 28;
   g.fillStyle = down ? 'rgba(90,16,12,.96)' : 'rgba(6,42,38,.96)';
-  const px2 = cx + (down ? -82 : 82);
+  const px2 = cx + (down ? -128 : 82); // r56 west, clear of belief bubble
   g.beginPath(); g.roundRect(px2 - w / 2, top - 62, w, 36, 10); g.fill();
   g.strokeStyle = down ? '#ff5a4d' : '#39e6a3'; g.lineWidth = 3; g.stroke();
   text(g, label, px2, top - 43, 19, down ? '#ffd9d2' : '#a7ffc9', 'center', 800);

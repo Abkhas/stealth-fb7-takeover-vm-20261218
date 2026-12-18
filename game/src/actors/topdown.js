@@ -118,24 +118,24 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
     : state === 'WARY' ? '#ff7a00' : '#e8c46a'; g.lineWidth = 5; g.lineCap = 'round';
   g.beginPath(); g.arc(cx, cy, r + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct / 100); g.stroke();
-  // name/state/timer chip under the guard, one line each
-  const label = `${name} ${pct}% ${state}`;
-  g.font = '800 18px Georgia,serif';
-  const w = Math.max(g.measureText(label).width, g.measureText(timer).width) + 22;
-  const lx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), ly = cy + r + 14;
+  // r56: name/state/behaviour chip merged to ONE line under the
+  // guard (two-line chip overlapped cone + route at shrink)
+  const label = `${name} ${pct}% ${state} · ${timer}`;
+  g.font = '800 17px Georgia,serif';
+  const w = g.measureText(label).width + 24;
+  const lx = Math.max(BX + 16, Math.min(BX + 992 - w, cx - w / 2)), ly = cy + r + 16;
   g.fillStyle = 'rgba(8,11,18,.92)';
-  g.beginPath(); g.roundRect(lx, ly, w, 44, 7); g.fill();
+  g.beginPath(); g.roundRect(lx, ly, w, 32, 7); g.fill();
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
     : state === 'WARY' ? '#ff7a00' : '#e8c46a'; g.lineWidth = 2.6; g.stroke();
-  text(g, label, lx + w / 2, ly + 14, 18, '#ffffff', 'center', 800);
-  text(g, timer, lx + w / 2, ly + 33, 16, '#ffd166', 'center', 800);
+  text(g, label, lx + w / 2, ly + 16, 17, '#ffffff', 'center', 800);
 }
 
 export function beliefBubble(g, x, y, label, forgetSec = null, pct = 45) {
   const cx = BX + x, cy = BY + y;
   g.font = '800 17px Georgia,serif';
   const w = g.measureText(label).width + 28;
-  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), by = cy - 118;
+  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2 + 42)), by = cy - 132; // r56 east, clear of gate pill
   const h = forgetSec === null ? 36 : 54;
   g.fillStyle = 'rgba(255,243,214,.97)';
   g.beginPath(); g.roundRect(bx, by, w, h, 16); g.fill();
@@ -169,9 +169,9 @@ export function topPlayer(g, x, y, hidden, label) {
   g.font = '800 16px Georgia,serif';
   const w = g.measureText(label).width + 20;
   g.fillStyle = 'rgba(6,42,28,.94)';
-  g.beginPath(); g.roundRect(cx - w / 2, cy + 46, w, 28, 7); g.fill();
+  g.beginPath(); g.roundRect(cx - w / 2, cy - 78, w, 28, 7); g.fill(); // r56 above ring, clear of HIDE
   g.strokeStyle = hidden ? '#39e6a3' : '#ffd166'; g.lineWidth = 2.2; g.stroke();
-  text(g, label, cx, cy + 60, 16, hidden ? '#a7ffc9' : '#ffd166', 'center', 800);
+  text(g, label, cx, cy - 64, 16, hidden ? '#a7ffc9' : '#ffd166', 'center', 800);
 }
 
 export function topGhost(g, x, y, labelBelow = false) {
@@ -180,7 +180,10 @@ export function topGhost(g, x, y, labelBelow = false) {
   g.beginPath(); g.arc(cx, cy, 34, 0, 7); g.stroke(); g.setLineDash([]);
   g.fillStyle = 'rgba(255,90,77,.45)'; g.beginPath(); g.arc(cx, cy, 25, 0, 7); g.fill();
   text(g, '?', cx, cy + 2, 34, '#ff5a4d', 'center', 800);
-  text(g, 'GHOST 3.2s', cx, labelBelow ? cy + 54 : cy - 52, 18, '#a31f14', 'center', 800);
+  const gy = labelBelow ? cy + 54 : cy - 52;
+  g.fillStyle = 'rgba(255,243,214,.94)';
+  g.beginPath(); g.roundRect(cx - 62, gy - 15, 124, 30, 8); g.fill();
+  text(g, 'GHOST 3.2s', cx, gy, 18, '#a31f14', 'center', 800);
 }
 
 export function topPrints(g, x0, y0, x1, y1, n) {

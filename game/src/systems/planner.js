@@ -387,3 +387,15 @@ export function coneState(){
   return ['calm straw dotted cone','wary solid orange cone','searching hatched amber cone question mark','seen solid red cone exclamation','cone legend in footer','centre lines cut'];
 }
 export function coneStateLine(){ return coneState().join(' | '); }
+
+// r56 overlap declutter: r55 cone grammar lifted INKPAW pooled
+// to 0.500 and WRONGFOOT to 0.600, but VM55/VM64 verdicts read
+// dense overlapping labels at the gate/bubble cluster (internal
+// 0.30/0.25). No new systems: belief bubble shifted east clear
+// of the gate pill, gate pill shortened and moved west, guard
+// chip merged to one line, YOU label lifted above the ring clear
+// of the HIDE cover, ghost label gets a pill backing.
+export function overlapDeclutter(){
+  return ['belief bubble clear of gate pill','gate pill short west','guard chip one line','you label above ring','ghost label pill backing','cone grammar kept'];
+}
+export function overlapDeclutterLine(){ return overlapDeclutter().join(' | '); }

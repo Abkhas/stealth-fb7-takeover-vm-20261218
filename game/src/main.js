@@ -1,4 +1,7 @@
-// THE SALTRAIN LEDGER — r55 cone disambiguation on r54 identity.
+// THE SALTRAIN LEDGER — r56 overlap declutter on r55 cone grammar.
+// VM55/VM64 read dense overlapping labels at gate/bubble cluster:
+// bubble east, gate pill short+west, guard chip one line, YOU
+// label above ring. Cone grammar + gate/belief loop kept.
 // VM64 verdict read ambiguous cone colours: CALM/WARY/SEARCHING
 // were all orange. Now colour+texture+symbol per state (straw
 // dotted / solid orange / hatched amber ? / solid red !) with
@@ -184,7 +187,7 @@ function sceneRecovery() {
   topGuard(g, 850, 430, 3.8, 'TOLL', 18, 'CALM', 'scents 2.8s', '#3f6fb5');
   topRoute(g, [[725, 305], [820, 320], [890, 282], [928, 262]]);
   topPlayer(g, 725, 305, true, 'YOU · COOLING');
-  coolsBar(725, 215, 76, 18);
+  coolsBar(725, 168, 76, 18); // r56 clear of YOU label
   sentence('recovery');
   footerCover();
 }
