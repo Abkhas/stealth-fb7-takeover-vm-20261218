@@ -10,7 +10,7 @@ A top-down stealth game across four rain-swept places - the Ink Quay, the Custom
 tide charts = 384 levels, 1,536 named wardens, 1,152 medals, 20 cover
 kinds. Every warden telegraphs on the board — a guard strip on the top board edge (all four wardens: name, WARY %,
 state, next-turn timer) — one detection plate per scene (headline merged with cools 76% -> 18% meter + look-away forecast) — and a move
-priced choices live in the room itself - desk words, causal chain
+priced choices live in the footer strip - causal chain
 painted on the scene, belief badge on the coat: BANK $180
 safe, DECOY -$40, WAIT 2.4s seen 76% -> 18%, CARRY $360 at risk. At every ledger desk choose: BANK $180 safe but the
 desk bell raises WARY +15%, CARRY $360 to the tide gate while a catch

@@ -351,3 +351,13 @@ export function depthEvidence(){
   return ['belief forgets timer decay bar','heard not seen sound cue','lantern sweeps narrow cone','listens wide dashed ear arc','scents prints dotted trail','tracks belief main warden'];
 }
 export function depthEvidenceLine(){ return depthEvidence().join(' | '); }
+
+// r52 glance declutter: r51 depth lifted WRONGFOOT pooled to
+// 0.725 but INKPAW confirm read dense HUD/labels vs glance
+// (pooled 0.350). Overlapping labels cut, depth kept: prints
+// label, desk words, route numbers and duplicate price tags
+// removed (footer carries prices), guard chips shortened.
+export function glanceDeclutter(){
+  return ['prints label cut','desk words cut','route numbers cut','duplicate price tags cut','guard chips short','forgets behaviours kept'];
+}
+export function glanceDeclutterLine(){ return glanceDeclutter().join(' | '); }

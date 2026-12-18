@@ -102,17 +102,16 @@ export function rainShadeBand(g, x, w, slideLabel) {
 
 export function topDesk(g, x, y) {
   // priced choice painted on the desk in the room
-  g.fillStyle = 'rgba(40,26,12,.45)'; g.fillRect(BX + x + 7, BY + y + 9, 150, 84);
-  g.fillStyle = '#6e4a2b'; g.fillRect(BX + x, BY + y, 150, 84);
+  g.fillStyle = 'rgba(40,26,12,.45)'; g.fillRect(BX + x + 7, BY + y + 9, 150, 64);
+  g.fillStyle = '#6e4a2b'; g.fillRect(BX + x, BY + y, 150, 64);
   g.fillStyle = '#8a5a33'; g.fillRect(BX + x, BY + y, 150, 14);
-  g.strokeStyle = '#3d2a16'; g.lineWidth = 3.4; g.strokeRect(BX + x, BY + y, 150, 84);
+  g.strokeStyle = '#3d2a16'; g.lineWidth = 3.4; g.strokeRect(BX + x, BY + y, 150, 64);
   g.fillStyle = '#fff3d6'; g.fillRect(BX + x + 14, BY + y + 20, 56, 34);
   g.strokeStyle = '#31456e'; g.lineWidth = 1.6;
   for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(BX + x + 20, BY + y + 28 + i * 9); g.lineTo(BX + x + 64, BY + y + 28 + i * 9); g.stroke(); }
   g.fillStyle = '#ffd166'; g.beginPath(); g.arc(BX + x + 112, BY + y + 36, 13, Math.PI, 0); g.fill();
   g.fillRect(BX + x + 96, BY + y + 36, 32, 6);
-  text(g, 'BANK $180', BX + x + 75, BY + y + 62, 19, '#fff3d6', 'center', 800);
-  text(g, 'CARRY $360', BX + x + 75, BY + y + 80, 15, '#ffd166', 'center', 800);
+  // r52: desk words cut (footer carries BANK/CARRY prices)
 }
 
 export function topExit(g, x, y, open) {

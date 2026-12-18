@@ -58,14 +58,14 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   g.beginPath(); g.arc(cx, cy, r + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct / 100); g.stroke();
   // name/state/timer chip under the guard, one line each
   const label = `${name} ${pct}% ${state}`;
-  g.font = '800 16px Georgia,serif';
+  g.font = '800 17px Georgia,serif';
   const w = Math.max(g.measureText(label).width, g.measureText(timer).width) + 20;
   const lx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), ly = cy + r + 14;
   g.fillStyle = 'rgba(8,11,18,.92)';
   g.beginPath(); g.roundRect(lx, ly, w, 40, 7); g.fill();
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : '#c9a24d'; g.lineWidth = 2.2; g.stroke();
-  text(g, label, lx + w / 2, ly + 13, 16, '#ffffff', 'center', 800);
-  text(g, timer, lx + w / 2, ly + 30, 13.5, '#ffd166', 'center', 800);
+  text(g, label, lx + w / 2, ly + 13, 17, '#ffffff', 'center', 800);
+  text(g, timer, lx + w / 2, ly + 30, 15, '#ffd166', 'center', 800);
 }
 
 export function beliefBubble(g, x, y, label, forgetSec = null, pct = 45) {
@@ -111,13 +111,13 @@ export function topPlayer(g, x, y, hidden, label) {
   text(g, label, cx, cy + 60, 16, hidden ? '#a7ffc9' : '#ffd166', 'center', 800);
 }
 
-export function topGhost(g, x, y) {
+export function topGhost(g, x, y, labelBelow = false) {
   const cx = BX + x, cy = BY + y;
   g.strokeStyle = '#ff5a4d'; g.lineWidth = 4.2; g.setLineDash([9, 7]);
   g.beginPath(); g.arc(cx, cy, 34, 0, 7); g.stroke(); g.setLineDash([]);
   g.fillStyle = 'rgba(255,90,77,.45)'; g.beginPath(); g.arc(cx, cy, 25, 0, 7); g.fill();
   text(g, '?', cx, cy + 2, 34, '#ff5a4d', 'center', 800);
-  text(g, 'GHOST 3.2s', cx, cy - 52, 18, '#a31f14', 'center', 800);
+  text(g, 'GHOST 3.2s', cx, labelBelow ? cy + 54 : cy - 52, 18, '#a31f14', 'center', 800);
 }
 
 export function topPrints(g, x0, y0, x1, y1, n) {
@@ -139,9 +139,5 @@ export function topRoute(g, pts) {
   g.beginPath(); g.moveTo(BX + pts[0][0], BY + pts[0][1]);
   for (let i = 1; i < pts.length; i++) g.lineTo(BX + pts[i][0], BY + pts[i][1]);
   g.stroke(); g.setLineDash([]);
-  pts.slice(1, -1).forEach((p, i) => {
-    g.fillStyle = '#062a1c'; g.beginPath(); g.arc(BX + p[0], BY + p[1], 14, 0, 7); g.fill();
-    g.strokeStyle = '#39e6a3'; g.lineWidth = 3; g.stroke();
-    text(g, String(i + 1), BX + p[0], BY + p[1] + 1, 14, '#a7ffc9', 'center', 800);
-  });
+  // r52: route numbers cut, dashed route only
 }
