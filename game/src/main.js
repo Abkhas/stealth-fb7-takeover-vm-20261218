@@ -55,12 +55,12 @@ function footerCover(round=0,variant=16){
 // unseen verdict, peak suspicion and the priced plan the search chose
 function drawSolverLine(round,variant,x,y){
   const label=solverLine(round,variant);
-  g.font='800 19px Georgia,serif'; g.textAlign='left'; g.textBaseline='middle';
+  g.font='800 21px Georgia,serif'; g.textAlign='left'; g.textBaseline='middle';
   const w=g.measureText(label).width;
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,y+2);
   g.fillStyle='#ffd166'; g.fillText(label,x,y);
   g.strokeStyle='rgba(57,230,163,.85)'; g.lineWidth=3.6; g.lineCap='round';
-  g.beginPath(); g.moveTo(x+2,y+15); g.lineTo(x+w-2,y+13); g.stroke();
+  g.beginPath(); g.moveTo(x+2,y+17); g.lineTo(x+w-2,y+15); g.stroke();
 }
 function drawBackwardsPrints(x0,y0,x1,y1,n,toeDir=1){
   // wet prints trail to the ghost, but every toe points BACK east -
@@ -706,13 +706,13 @@ function sceneSideCover(){
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
   sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('cover',BX+26,BY+82);
-  drawSolverLine(0,16,BX+26,BY+116);
+  drawSolverLine(0,7,BX+26,BY+116); // r44 DECOY-first plan
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   drawGate(g,BX+902,BY+330,true,1.85);
   sideCover(BX+592,ground);
   drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+318,ground-196,1],[BX+118,ground-150,1],[BX+700,ground-252,-1]]);
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
-  footerCover(0,16);
+  footerCover(0,7);
 }
 function sceneSideSeen(){
   header(2,64,'1:01.4',540,'SEEN','#ff6b5e');
@@ -746,12 +746,12 @@ function sceneSideClatter(){
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind slides it \u2192');
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('clatter',BX+26,BY+104);
-  drawSolverLine(7,16,BX+26,BY+152);
+  drawSolverLine(7,1,BX+26,BY+152); // r44 WAIT-first plan
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
   sideCover(BX+648,BY+262);
   drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1],[BX+762,BY+96,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
-  footerCover(7,16);
+  footerCover(7,1);
 }
 function sceneSideRecovery(){
   header(12,18,'2:04.7',720,'COOLING','#39e6a3');
@@ -764,7 +764,7 @@ function sceneSideRecovery(){
   drawGate(g,BX+902,BY+330,true,1.75);
   sideRunner(BX+712,ground,true,'YOU \u00b7 COOLING');
   drawCauseSentence('recovery',BX+26,BY+118);
-  drawSolverLine(11,16,BX+26,BY+168);
+  drawSolverLine(11,7,BX+26,BY+168); // r44 short CARRY plan
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
   sideCover(BX+600,ground);
   drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+712,ground-252,-1]]);

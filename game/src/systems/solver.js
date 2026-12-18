@@ -100,7 +100,7 @@ export function solverLine(round, variant){
   const s = solveLevel(round, variant);
   if(!s) return 'SOLVER: no unseen route';
   const verbs = s.plan.length > 4 ? [...s.plan.slice(0,4), '\u2026'] : s.plan;
-  return `SOLVER LV${s.level}/384 \u2713 peak${s.peak}% \u00b7 ${verbs.join('\u2192')} $${s.net}`;
+  return `SOLVER LV${s.level}/384 \u2713 peak${s.peak}% \u00b7 ${verbs.join('\u2192')} $${s.net} \u00b7 ${s.time}s`;
 }
 export function solverCampaignLine(){
   const c = solveCampaign();

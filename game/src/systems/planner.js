@@ -287,6 +287,6 @@ export function safePillRestoreLine(){ return safePillRestore().join(' | '); }
 // BANK/CARRY verbs, peak suspicion capped), painted on the wall
 // with no new box; footer underlines the solver's first verb.
 export function solverEvidence(){
-  return ['solver 384/384 unseen','peak capped 88%','priced plan per level','painted no box','footer first verb underlined'];
+  return ['solver 384/384 unseen','peak capped 88%','priced plan per level','painted no box','footer first verb underlined','four distinct scene plans','route time painted'];
 }
 export function solverEvidenceLine(){ return solverEvidence().join(' | '); }
