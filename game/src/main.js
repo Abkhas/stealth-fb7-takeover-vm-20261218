@@ -8,7 +8,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -138,6 +138,69 @@ function paleRainBand(x,w,wind){
     text(g,`WIND \u2192 east in ${wind}`,x+w/2,ay+24,15,'#0b4a3e','center',800);
   }
 }
+// r17: belief state ON the warden's body - thought bubble with the
+// wrong belief + suspicion arc around her, not a HUD counter
+function drawBeliefBubble(x,y,label,pct,color='#ff5a4d'){
+  g.strokeStyle=color; g.lineWidth=5; g.lineCap='round';
+  g.beginPath(); g.arc(x,y,58,-Math.PI/2,-Math.PI/2+Math.PI*2*pct/100); g.stroke();
+  g.strokeStyle='rgba(255,255,255,.35)'; g.lineWidth=2;
+  g.beginPath(); g.arc(x,y,58,0,7); g.stroke();
+  g.font='800 15px Georgia,serif';
+  const w=g.measureText(label).width+26;
+  const bx=Math.max(BX+8,Math.min(BX+BW-w-8,x-w/2)), by=y-118;
+  g.fillStyle='rgba(255,243,214,.97)';
+  g.beginPath(); g.roundRect(bx,by,w,34,16); g.fill();
+  g.strokeStyle=color; g.lineWidth=3; g.stroke();
+  g.beginPath(); g.arc(x-14,y-66,7,0,7); g.fillStyle='rgba(255,243,214,.97)'; g.fill(); g.stroke();
+  g.beginPath(); g.arc(x-6,y-52,4.5,0,7); g.fill(); g.stroke();
+  text(g,label,bx+w/2,by+17,15,'#7a1f1f','center',800);
+  text(g,`${pct}%`,x+52,y-44,17,color,'left',800);
+}
+// r17: route prediction painted on the floor - fat dashed path with
+// numbered waypoints from runner through shade to the gate
+function drawRoutePrediction(pts,label,color='#39e6a3',labelDx=0){
+  g.strokeStyle=color; g.lineWidth=7; g.lineCap='round'; g.setLineDash([16,11]);
+  g.beginPath(); g.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]);
+  g.stroke(); g.setLineDash([]);
+  pts.slice(1).forEach((p,i)=>{
+    g.fillStyle='#062a1c'; g.beginPath(); g.arc(p[0],p[1],15,0,7); g.fill();
+    g.strokeStyle=color; g.lineWidth=3; g.stroke();
+    text(g,String(i+1),p[0],p[1]+1,15,color,'center',800);
+  });
+  const lx=pts[0][0]+labelDx, ly=pts[0][1]+34;
+  g.font='800 15px Georgia,serif';
+  const w=g.measureText(label).width+24;
+  g.fillStyle='rgba(6,42,28,.94)'; g.beginPath(); g.roundRect(lx-w/2,ly-15,w,30,8); g.fill();
+  g.strokeStyle=color; g.lineWidth=2.2; g.stroke();
+  text(g,label,lx,ly,15,color,'center',800);
+}
+// r17: the band visibly SWALLOWS the cone - cone segment inside the
+// rain dissolves into pale spray, hot edge where it enters the band
+function coneSwallowed(bandX,bandW,wx,wy,angle,len,label){
+  const tipX=wx+Math.cos(angle)*len, tipY=wy+Math.sin(angle)*len;
+  g.save(); g.beginPath(); g.rect(bandX,BY,bandW,BH); g.clip();
+  g.beginPath(); g.moveTo(wx,wy); g.arc(wx,wy,len,angle-0.34,angle+0.34); g.closePath();
+  g.fillStyle='rgba(243,229,195,.55)'; g.fill();
+  for(let i=0;i<70;i++){
+    const t=0.45+((i*37)%55)/100, a=angle+(((i*53)%60)-30)/100*0.55;
+    const rx=wx+Math.cos(a)*len*t, ry=wy+Math.sin(a)*len*t;
+    if(rx<bandX||rx>bandX+bandW) continue;
+    g.fillStyle=`rgba(255,255,255,${0.35+((i*29)%50)/100})`;
+    g.beginPath(); g.arc(rx,ry,2.2+((i*13)%4),0,7); g.fill();
+  }
+  g.restore();
+  // hot entry edge: where the cone hits the rain and dies
+  const ey=wy+Math.tan(angle)*(bandX-wx);
+  const spread=Math.tan(0.34)*(bandX-wx);
+  g.strokeStyle='#ff7a1a'; g.lineWidth=6; g.lineCap='round';
+  g.beginPath(); g.moveTo(bandX+3,ey-spread); g.lineTo(bandX+3,ey+spread); g.stroke();
+  g.font='800 16px Georgia,serif';
+  const w=g.measureText(label).width+26;
+  g.fillStyle='rgba(90,40,4,.95)'; g.beginPath(); g.roundRect(bandX+bandW/2-w/2,ey-spread-44,w,32,8); g.fill();
+  g.strokeStyle='#ffb35c'; g.lineWidth=2.4; g.stroke();
+  text(g,label,bandX+bandW/2,ey-spread-28,16,'#ffd9a8','center',800);
+}
 function forecastPlate(kind){
   // r16: same floor-banner grammar as cover - one integrated band
   const d=detectionPlate(kind);
@@ -152,10 +215,14 @@ function sceneCover(){
   boardBase(1,true,0);
   // ONE giant glowing exit, right edge: the goal reads before anything else
   drawGate(g,BX+880,BY+250,true,1.7);
-  // ONE giant cone only (MARA): spears into the pale band, band slices it
-  drawCone(g,BX+336,BY+250,0.42,290,0.30,'WARY');
-  paleRainBand(BX+560,220,'2.4s');
-  drawWarden(g,BX+336,BY+250,0.42,'WARY','MARA');
+  // r17: ONE giant cone only (MARA) at cover scale - it spears deep
+  // into a wide rain band and visibly DIES inside it (spray + hot edge)
+  const mach=sceneMachinery('cover');
+  drawCone(g,BX+300,BY+235,0.38,480,0.34,'WARY');
+  paleRainBand(BX+520,300,'2.4s');
+  coneSwallowed(BX+520,300,BX+300,BY+235,0.38,480,mach.cone);
+  drawWarden(g,BX+300,BY+235,0.38,'WARY','MARA');
+  drawBeliefBubble(BX+300,BY+235,mach.belief,45);
   // backwards wet prints: trail leads west to the ghost, toes point
   // east at the real runner - MARA follows the lie on a 3.2s timer
   drawBackwardsPrints(BX+560,BY+462,BX+300,BY+436,7);
@@ -165,6 +232,8 @@ function sceneCover(){
   g.strokeStyle='#ff5a4d'; g.fillStyle='#ff5a4d'; g.lineWidth=8; g.lineCap='round';
   g.beginPath(); g.moveTo(BX+330,BY+306); g.quadraticCurveTo(BX+310,BY+356,BX+238,BY+390); g.stroke();
   g.beginPath(); g.moveTo(BX+222,BY+400); g.lineTo(BX+226,BY+364); g.lineTo(BX+258,BY+382); g.closePath(); g.fill();
+  // r17: your predicted route painted on the floor, shade -> gate
+  drawRoutePrediction([[px+10,py+6],[BX+762,BY+424],[BX+842,BY+352],[BX+876,BY+300]],mach.route,'#39e6a3',-215);
   drawRunner(g,px,py,true);
   drawGuardStrip([['MARA',45,'WARY','away 1.4s'],['TOLL',22,'CALM','turns 3.1s'],
     ['VESK',31,'SEARCHING','away 1.8s'],['ODILE',9,'CALM','turns 4.0s']]);
@@ -181,9 +250,9 @@ function sceneSeen(){
   paleRainBand(BX+700,220,'1.1s');
   drawWarden(g,BX+520,BY+190,0.95,'SEEN','TOLL');
   drawWarden(g,BX+190,BY+170,0.35,'SEARCHING','VESK');
+  drawBeliefBubble(BX+520,BY+190,sceneMachinery('seen').belief,100);
+  drawRoutePrediction([[BX+800,BY+336],[BX+770,BY+428],[BX+852,BY+300],[BX+896,BY+196]],sceneMachinery('seen').route,'#39e6d0',-150);
   drawRunner(g,BX+800,BY+330,false);
-  g.strokeStyle='#39e6d0'; g.lineWidth=5; g.setLineDash([12,8]);
-  g.beginPath(); g.moveTo(BX+785,BY+345); g.lineTo(BX+770,BY+430); g.stroke(); g.setLineDash([]);
   forecastPlate('seen');
   drawGuardStrip([['TOLL',100,'SEEN','break line!'],['VESK',31,'SEARCHING','away 1.8s'],
     ['MARA',58,'WARY','turns 2.2s'],['HESK',12,'CALM','turns 3.6s']]);
@@ -207,6 +276,8 @@ function sceneClatter(){
   // decoy prints laid backwards from the runner to a ghost she will chase
   drawBackwardsPrints(BX+150,BY+392,BX+300,BY+420,6,-1);
   drawBeliefGhost(g,BX+348,BY+372);
+  drawBeliefBubble(BX+500,BY+180,sceneMachinery('clatter').belief,62,'#ffd166');
+  drawRoutePrediction([[BX+185,BY+336],[BX+430,BY+452],[BX+700,BY+440],[BX+884,BY+240]],sceneMachinery('clatter').route);
   forecastPlate('clatter');
   drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
     ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);

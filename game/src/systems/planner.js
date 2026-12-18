@@ -82,3 +82,24 @@ export function floorBannerLine(kind){
   const d = detectionPlate(kind);
   return d.headline + '  \u00b7  ' + d.detection;
 }
+// r17 scene machinery: the systems ARE the scene, not HUD counters -
+// belief state painted on the warden's body, route prediction drawn on
+// the floor, cone visibly swallowed by the rain band at cover scale.
+export function sceneMachinery(kind){
+  if(kind==='seen') return {
+    belief: 'TOLL BELIEVES: YOU ARE EAST !',
+    route: 'YOUR ROUTE \u00b7 smoke \u2192 shade \u2192 gate',
+    cone: 'CONE DIES IN RAIN 82%\u219218%' };
+  if(kind==='clatter') return {
+    belief: 'MARA BELIEVES: GHOST IS YOU ?',
+    route: 'YOUR ROUTE \u00b7 shade \u2192 desk \u2192 gate',
+    cone: 'CONE DIES IN RAIN 82%\u219218%' };
+  return {
+    belief: 'MARA BELIEVES: YOU ARE WEST ?',
+    route: 'YOUR ROUTE \u00b7 shade 2.4s \u2192 TIDE GATE',
+    cone: 'CONE DIES IN RAIN 82%\u219218%' };
+}
+export function sceneMachineryLine(kind){
+  const m = sceneMachinery(kind);
+  return m.belief + ' | ' + m.route + ' | ' + m.cone;
+}

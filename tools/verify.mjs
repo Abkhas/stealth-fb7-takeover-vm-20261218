@@ -4,7 +4,7 @@ import { coolSuspicion, stateFor, suspicionRate } from '../game/src/systems/dete
 import { lookAwayIn, turnsIn, forecastLine } from '../game/src/systems/patrol.js';
 import { bankOutcome, carryOutcome, waitOutcome } from '../game/src/systems/economy.js';
 import { DECOY_PRICE, MARA_FOLLOW_SEC, backwardsPrints, maraFollowGhostIn, decoyOutcome, printToeAngle } from '../game/src/systems/belief.js';
-import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine, detectionPlate, detectionPlateLine, thinPlannerLine, floorBannerLine } from '../game/src/systems/planner.js';
+import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine, detectionPlate, detectionPlateLine, thinPlannerLine, floorBannerLine, sceneMachinery, sceneMachineryLine } from '../game/src/systems/planner.js';
 import { inRainShade, shadeArrivesIn, windShoveIn, bandXAfterWind, bandCutsCone, seenInsideBandSlice, WIND_STEP } from '../game/src/systems/weather.js';
 let passed = 0, worstPeak = 0;
 for (let r = 0; r < ROUNDS.length; r++) for (let v = 0; v < VARIANTS; v++) {
@@ -50,4 +50,9 @@ for (const k of ['cover','seen','clatter']) {
 if (!detectionPlateLine('cover').includes('looks away 1.4s')) throw new Error('cover forecast');
 if (!thinPlannerLine(45).startsWith('NEXT MOVE') || !thinPlannerLine(45).includes('CARRY $360')) throw new Error('thin planner line');
 for (const k of ['cover','seen','clatter']) if (!floorBannerLine(k).includes('18%')) throw new Error('floor banner '+k);
+for (const k of ['cover','seen','clatter']) {
+  const m = sceneMachinery(k);
+  if (!m.belief.includes('BELIEVES') || !m.route.startsWith('YOUR ROUTE') || !m.cone.includes('82%')) throw new Error('scene machinery '+k);
+}
+if (!sceneMachineryLine('cover').includes('YOU ARE WEST')) throw new Error('cover belief west');
 console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer, almanac 6 mechanics, detection floor banner + thin merged planner/strip single-frame`);
