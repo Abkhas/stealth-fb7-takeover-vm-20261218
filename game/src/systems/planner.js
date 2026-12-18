@@ -1,6 +1,6 @@
 // Move planner: the priced options for the next move, stated before you
 // commit - bank safe, decoy the belief, or wait for the shade to cool you.
-// Per-warden timer chips pair with it: look-away and turn, at board scale.
+// One per-warden forecast chip pairs with it, at board scale.
 import { bankOutcome, carryOutcome, waitOutcome } from './economy.js';
 import { decoyOutcome } from './belief.js';
 
@@ -18,10 +18,7 @@ export function movePlannerLine(waryPct = 45){
   return 'MOVE PLANNER \u00b7 ' + movePlan(waryPct)
     .map(o => `${o.key} ${o.label} ${o.note}`).join(' \u00b7 ');
 }
-// Two fat chips per warden: when she looks away, when she turns back.
+// ONE forecast chip: look-away moment + the seen% it buys you.
 export function timerChips(name, pct, lookAwaySec, turnSec, seenAfter = 18){
-  return [
-    `${name} ${pct}% \u00b7 LOOKS AWAY ${lookAwaySec.toFixed(1)}s`,
-    `TURNS EAST ${turnSec.toFixed(1)}s \u2192 seen ${seenAfter}%`,
-  ];
+  return [`${name} ${pct}% \u00b7 LOOKS AWAY ${lookAwaySec.toFixed(1)}s \u2192 seen ${seenAfter}%`];
 }

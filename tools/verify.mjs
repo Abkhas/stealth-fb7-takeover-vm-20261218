@@ -38,5 +38,5 @@ if (!decoyOutcome(45).line.includes('-$40')) throw new Error('decoy priced');
 if (movePlan(45).length !== 4 || movePlan(45)[1].label !== 'DECOY -$40') throw new Error('planner options');
 if (!movePlannerLine(45).includes('BANK $180') || !movePlannerLine(45).includes('76%')) throw new Error('planner line');
 if (!timerChips('MARA',45,1.4,2.0)[0].includes('LOOKS AWAY 1.4s')) throw new Error('look-away chip');
-if (!timerChips('MARA',45,1.4,2.0)[1].includes('TURNS EAST 2.0s')) throw new Error('turn chip');
-console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, timers LOOKS AWAY/TURNS EAST`);
+if (timerChips('MARA',45,1.4,2.0).length !== 1 || !timerChips('MARA',45,1.4,2.0)[0].includes('seen 18%')) throw new Error('one forecast chip');
+console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip`);

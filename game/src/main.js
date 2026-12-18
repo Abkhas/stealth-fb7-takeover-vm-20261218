@@ -1,20 +1,19 @@
 // THE SALTRAIN LEDGER — VM takeover of the FB7 tidewatch grammar, re-authored.
-// Fixes from gate verdicts: per-warden look-away/turn timers + WARY cools on
+// Fixes from gate verdicts: one look-away forecast chip + WARY cools on
 // the board, bigger wardens/cones, no label wallpaper, rain shade readable.
 import { ROUNDS, LEVELS, TOTAL_WARDENS, MEDALS, COVER_KINDS, TOOLS } from './data.js';
 import { drawFloor, drawInhabited, drawCover } from './world/floor.js';
 import { drawCone, drawRainShade } from './fx/cones.js';
 import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './actors/figures.js';
 import { plate, text, chip, meter } from './hud/plates.js';
-import { bankOutcome, carryOutcome, waitOutcome } from './systems/economy.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
 import { movePlan, timerChips } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
-const BX=8, BY=46, BW=796, BH=500, RX=812, RW=204; // r11: rail shrinks, board grows
-let px=478, py=402, keys={}, t0=performance.now();
+const BX=8, BY=46, BW=1008, BH=500; // r12: NEXT MOVE rail cut, playfield full width
+let px=668, py=402, keys={}, t0=performance.now();
 addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
@@ -27,37 +26,6 @@ function header(round, alarm, time, loot, state, stateColor){
   if(loot!==null) text(g,`LOOT $${loot}`,878,23,16,'#ffd166','center',800); else text(g,'EXIT \u2192',878,23,18,'#39e6d0','center',800);
   g.font='800 13px Georgia,serif';
   chip(g,state,1016-(g.measureText(state).width+22),9,stateColor,'#10131c',13);
-}
-function railBankCarry(){
-  plate(g,RX,BY,RW,196,'#101827','#ffd166',7);
-  text(g,'NEXT MOVE',RX+RW/2,BY+22,16,'#ffd166','center',800);
-  const b=bankOutcome(45), c=carryOutcome(), w=waitOutcome(45,18,2.4);
-  plate(g,RX+12,BY+38,RW-24,46,'#123524','#39e6a3',6);
-  text(g,'1  BANK $180',RX+RW/2,BY+61,20,'#a7ffc9','center',800);
-  plate(g,RX+12,BY+90,RW-24,46,'#3d2410','#ffb35c',6);
-  text(g,'2  CARRY $360',RX+RW/2,BY+113,20,'#ffd9a0','center',800);
-  plate(g,RX+12,BY+142,RW-24,46,'#0b3230','#39e6d0',6);
-  text(g,'3  WAIT 2.4s',RX+RW/2,BY+165,20,'#a7fff2','center',800);
-  return [b,c,w];
-}
-function railProof(y){
-  plate(g,RX,y,RW,64,'#0d1420','#c9a24d',7);
-  text(g,`${LEVELS} LEVELS`,RX+RW/2,y+32,21,'#ffffff','center',800);
-}
-function railCodex(y){
-  // codex evidence instead of a roster: what each warden kind does to you
-  plate(g,RX,y,RW,196,'#171008','#c9a24d',7);
-  text(g,'WARDEN CODEX 16/16',RX+RW/2,y+24,15,'#ffd166','center',800);
-  const rows=[['MARA','chases print lies','#ff8a7a'],
-    ['TOLL','hears clatter -$25','#ffb35c'],
-    ['VESK','watches lamp pools','#a7fff2']];
-  rows.forEach((r,i)=>{ const ry=y+58+i*40;
-    g.fillStyle=r[2]; g.globalAlpha=.75;
-    g.beginPath(); g.moveTo(RX+18,ry); g.lineTo(RX+52,ry-13); g.lineTo(RX+52,ry+13); g.closePath(); g.fill();
-    g.globalAlpha=1;
-    text(g,r[0],RX+58,ry-8,18,'#fff3d6','left',800);
-    text(g,r[1],RX+58,ry+12,13,'#aebbd2','left',700); });
-  text(g,'12 rounds \u00b7 20 cover \u00b7 3 tools',RX+RW/2,y+182,13,'#a7ffc9','center',800);
 }
 function coolsPlate(x,y){
   // near-miss recovery at board scale: the number IS the headline
@@ -91,7 +59,7 @@ function footerCover(){
   });
 }
 function wardenTimers(x,y,name,pct,lookAway,turn,color){
-  // per-warden timers at board scale: two fat chips, look-away + turn,
+  // per-warden timer at board scale: ONE fat forecast chip,
   // readable at shrink - the detection sim stated on the board itself
   timerChips(name,pct,lookAway,turn).forEach((label,i)=>{
     g.font='800 19px Georgia,serif'; const w=g.measureText(label).width+28;
@@ -130,8 +98,8 @@ function footer(activeTool){
 function boardBase(seed,sparse=false){
   drawFloor(g,BX,BY,BW,BH,seed);
   drawInhabited(g,BX,BY,BW,BH,seed,sparse);
-  const covers=sparse?[[90,150,110,44],[120,330,130,46]]
-    :[[90,150,110,44],[560,150,120,42],[120,330,130,46],[540,360,110,64]];
+  const covers=sparse?[[90,150,110,44],[120,330,130,46],[760,330,130,46]]
+    :[[90,150,110,44],[560,150,120,42],[120,330,130,46],[760,360,130,64]];
   covers.forEach((c,i)=>drawCover(g,BX+c[0],BY+c[1],c[2],c[3],i));
 }
 function wardenLabel(x,y,s,color){
@@ -170,23 +138,23 @@ function timerChip(x,y,s,color){
   text(g,s,x+w/2,y+12,14,color,'center',800);
 }
 function forecastPlate(s){
-  plate(g,BX+54,BY+BH-58,640,46,'rgba(8,11,18,.94)','#ffd166',7);
+  plate(g,BX+184,BY+BH-58,640,46,'rgba(8,11,18,.94)','#ffd166',7);
   text(g,s,BX+BW/2,BY+BH-35,18,'#fff3d6','center',800);
 }
 function sceneCover(){
   header(6,22,'0:12.0',null,'NEAR MISS','#ffb35c');
   boardBase(1,true);
   // ONE giant glowing exit, right edge: the goal reads before anything else
-  drawGate(g,BX+692,BY+218,true,1.7);
+  drawGate(g,BX+880,BY+218,true,1.7);
   // ONE giant cone only (MARA): spears into the pale band, band slices it
-  drawCone(g,BX+336,BY+214,0.42,400,0.46,'WARY');
-  paleRainBand(BX+420,196,'2.4s');
+  drawCone(g,BX+336,BY+214,0.42,300,0.34,'WARY');
+  paleRainBand(BX+560,220,'2.4s');
   coolsPlate(BX+14,BY+12);
   drawWarden(g,BX+336,BY+214,0.42,'WARY','MARA');
   wardenTimers(BX+14,BY+106,'MARA',45,1.4,2.0,'#ffb35c');
   // backwards wet prints: trail leads west to the ghost, toes point
   // east at the real runner - MARA follows the lie on a 3.2s timer
-  drawBackwardsPrints(BX+398,BY+428,BX+252,BY+402,7);
+  drawBackwardsPrints(BX+560,BY+428,BX+300,BY+402,7);
   drawBeliefGhost(g,BX+196,BY+396);
   decoyPlate(BX+18,BY+282);
   // fat red follow arrow: MARA down the print trail to the ghost
@@ -194,39 +162,36 @@ function sceneCover(){
   g.beginPath(); g.moveTo(BX+330,BY+286); g.quadraticCurveTo(BX+310,BY+330,BX+238,BY+356); g.stroke();
   g.beginPath(); g.moveTo(BX+222,BY+366); g.lineTo(BX+226,BY+330); g.lineTo(BX+258,BY+348); g.closePath(); g.fill();
   drawRunner(g,px,py,true);
-  railBankCarry(); railProof(BY+208); railCodex(BY+284);
   footerCover();
 }
 function sceneSeen(){
   header(8,64,'1:01.4',540,'SEEN','#ff6b5e');
   boardBase(2);
-  drawDesk(g,BX+180,BY+350); drawGate(g,BX+724,BY+150,false);
-  drawCone(g,BX+470,BY+170,0.95,215,0.38,'SEEN');
-  drawCone(g,BX+190,BY+150,0.35,185,0.36,'SEARCHING');
-  paleRainBand(BX+548,196,'1.1s');
-  drawWarden(g,BX+470,BY+170,0.95,'SEEN','TOLL');
+  drawDesk(g,BX+180,BY+350); drawGate(g,BX+900,BY+150,false);
+  drawCone(g,BX+520,BY+170,0.95,190,0.32,'SEEN');
+  drawCone(g,BX+190,BY+150,0.35,165,0.30,'SEARCHING');
+  paleRainBand(BX+700,220,'1.1s');
+  drawWarden(g,BX+520,BY+170,0.95,'SEEN','TOLL');
   drawWarden(g,BX+190,BY+150,0.35,'SEARCHING','VESK');
   coolsPlate(BX+14,BY+12);
-  drawRunner(g,BX+630,BY+330,false);
+  drawRunner(g,BX+800,BY+330,false);
   wardenTimers(BX+14,BY+106,'VESK',31,1.8,2.6,'#a7fff2');
-  timerChip(BX+452,BY+392,'TOLL SEEN 100% · BREAK THE LINE →','#ff8a7a');
+  timerChip(BX+620,BY+392,'TOLL SEEN 100% · BREAK THE LINE →','#ff8a7a');
   g.strokeStyle='#39e6d0'; g.lineWidth=5; g.setLineDash([12,8]);
-  g.beginPath(); g.moveTo(BX+615,BY+345); g.lineTo(BX+600,BY+430); g.stroke(); g.setLineDash([]);
+  g.beginPath(); g.moveTo(BX+785,BY+345); g.lineTo(BX+770,BY+430); g.stroke(); g.setLineDash([]);
   forecastPlate('lint smoke breaks the line 3.0s \u2192 seen 18% \u00b7 alarm cools');
-  railBankCarry(); railProof(BY+208); railCodex(BY+284);
   footer(1);
 }
 function sceneClatter(){
   header(7,8,'0:58.4',0,'CLATTER','#ffd166');
   boardBase(3);
-  drawDesk(g,BX+610,BY+390); drawGate(g,BX+724,BY+190,true);
-  drawCone(g,BX+430,BY+150,2.45,190,0.36,'SEARCHING');
-  drawCone(g,BX+610,BY+300,3.45,180,0.36,'WARY');
+  drawDesk(g,BX+800,BY+390); drawGate(g,BX+900,BY+190,true);
+  drawCone(g,BX+500,BY+150,2.45,170,0.30,'SEARCHING');
+  drawCone(g,BX+780,BY+300,3.45,160,0.30,'WARY');
   paleRainBand(BX+96,196,'3.8s');
-  drawWarden(g,BX+430,BY+150,2.45,'SEARCHING','MARA');
-  drawWarden(g,BX+610,BY+300,3.45,'WARY','VESK');
-  wardenTimers(BX+330,BY+14,'MARA',62,2.1,3.0,'#ffb35c');
-  wardenTimers(BX+470,BY+322,'VESK',31,1.8,2.6,'#a7fff2');
+  drawWarden(g,BX+500,BY+150,2.45,'SEARCHING','MARA');
+  drawWarden(g,BX+780,BY+300,3.45,'WARY','VESK');
+  wardenTimers(BX+400,BY+14,'MARA',62,2.1,3.0,'#ffb35c');
   // cork clatter ring
   g.strokeStyle='#ffd166'; g.lineWidth=4;
   for(const r of [26,48,72]){g.beginPath();g.arc(BX+330,BY+300,r,0,7);g.stroke();}
@@ -236,7 +201,6 @@ function sceneClatter(){
   drawBackwardsPrints(BX+150,BY+392,BX+300,BY+420,6,-1);
   drawBeliefGhost(g,BX+348,BY+408);
   forecastPlate('decoy prints -$40 \u2192 MARA follows the ghost 3.2s \u2192 seen 9%');
-  railBankCarry(); railProof(BY+208); railCodex(BY+284);
   footer(2);
 }
 function sceneGrade(){
