@@ -111,7 +111,13 @@ export function drawDesk(g,x,y){
   g.fillStyle='#ffd166'; g.beginPath(); g.arc(x-44,y-20,9,Math.PI,0); g.fill();
   g.fillRect(x-53,y-20,18,4);
 }
-export function drawGate(g,x,y,open){
+export function drawGate(g,x,y,open,scale=1){
+  g.save(); g.translate(x,y); g.scale(scale,scale); x=0; y=0;
+  if(scale>1.2){ const gl=g.createRadialGradient(0,0,10,0,0,150);
+    gl.addColorStop(0,'rgba(90,255,230,.55)'); gl.addColorStop(1,'rgba(90,255,230,0)');
+    g.fillStyle=gl; g.beginPath(); g.arc(0,0,150,0,7); g.fill();
+    g.fillStyle='rgba(120,255,235,.28)';
+    g.beginPath(); g.moveTo(-34,72); g.lineTo(-120,120); g.lineTo(120,120); g.lineTo(34,72); g.closePath(); g.fill(); }
   // arched tide gate with harbour water beyond
   g.fillStyle='#2e2114'; g.fillRect(x-42,y-78,84,156);
   const wg=g.createLinearGradient(x,y-70,x,y+70);
@@ -129,6 +135,7 @@ export function drawGate(g,x,y,open){
   g.closePath(); g.fill();
   g.fillRect(x-2,y+8,4,26);
   g.beginPath(); g.moveTo(x+2,y+10); g.lineTo(x+18,y+32); g.lineTo(x+2,y+32); g.fill();
-  g.fillStyle=open?'#a7fff2':'#c7d3e6'; g.font='800 16px Georgia,serif'; g.textAlign='center';
-  g.fillText('TIDE GATE',x,y+94);
+  g.fillStyle=open?'#a7fff2':'#c7d3e6'; g.font=`800 ${(scale>1.2?20:16)/scale}px Georgia,serif`; g.textAlign='center';
+  g.fillText(scale>1.2?'EXIT \u2192 TIDE GATE':'TIDE GATE',x,y+94);
+  g.restore();
 }

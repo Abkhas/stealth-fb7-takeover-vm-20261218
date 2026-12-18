@@ -22,7 +22,7 @@ function header(round, alarm, time, loot, state, stateColor){
   text(g,'THE SALTRAIN LEDGER',512,23,17,'#e8c46a','center',800);
   text(g,`ALARM ${alarm}%`,700,23,16,alarm>30?'#ff8a7a':'#a7e8c3','center',800);
   text(g,time,790,23,20,'#ffffff','center',800);
-  text(g,`LOOT $${loot}`,878,23,16,'#ffd166','center',800);
+  if(loot!==null) text(g,`LOOT $${loot}`,878,23,16,'#ffd166','center',800); else text(g,'EXIT \u2192',878,23,18,'#39e6d0','center',800);
   g.font='800 13px Georgia,serif';
   chip(g,state,1016-(g.measureText(state).width+22),9,stateColor,'#10131c',13);
 }
@@ -44,11 +44,15 @@ function railProof(y){
 }
 function railRoster(y){
   plate(g,RX,y,RW,196,'#171008','#c9a24d',7);
-  text(g,'TONIGHT\'S WARDENS',RX+RW/2,y+24,15,'#ffd166','center',800);
+  text(g,'TONIGHT\'S WARDENS',RX+RW/2+34,y+24,15,'#ffd166','center',800);
   const rows=[['MARA',0.55],['TOLL',2.85],['VESK',-0.55]];
-  rows.forEach((r,i)=>{ const ry=y+58+i*44;
+  rows.forEach((r,i)=>{ const ry=y+66+i*42;
     drawWarden(g,RX+66,ry-8,r[1],'ON ROUNDS',r[0]);
     text(g,r[0],RX+128,ry,24,'#fff3d6','left',800); });
+}
+function footerCover(){
+  plate(g,8,554,1016,78,'#0d1420','#39e6d0',6);
+  text(g,'WASD move  \u00b7  SHIFT tiptoe  \u00b7  pale rain hides you  \u00b7  reach the glowing TIDE GATE',512,594,22,'#a7fff2','center',800);
 }
 function footer(activeTool){
   plate(g,8,554,1016,78,'#0d1420','#c9a24d',6);
@@ -59,10 +63,11 @@ function footer(activeTool){
   });
   text(g,'WASD move · SHIFT tiptoe',890,594,15,'#aebbd2','center',800);
 }
-function boardBase(seed){
+function boardBase(seed,sparse=false){
   drawFloor(g,BX,BY,BW,BH,seed);
-  drawInhabited(g,BX,BY,BW,BH,seed);
-  const covers=[[90,150,110,44],[560,150,120,42],[120,330,130,46],[540,360,110,64]];
+  drawInhabited(g,BX,BY,BW,BH,seed,sparse);
+  const covers=sparse?[[90,150,110,44],[120,330,130,46]]
+    :[[90,150,110,44],[560,150,120,42],[120,330,130,46],[540,360,110,64]];
   covers.forEach((c,i)=>drawCover(g,BX+c[0],BY+c[1],c[2],c[3],i));
 }
 function wardenLabel(x,y,s,color){
@@ -105,38 +110,31 @@ function forecastPlate(s){
   text(g,s,BX+BW/2,BY+BH-35,18,'#fff3d6','center',800);
 }
 function sceneCover(){
-  header(6,22,'0:12.0',540,'NEAR MISS','#ffb35c');
-  boardBase(1);
-  drawDesk(g,BX+300,BY+292); drawGate(g,BX+690,BY+300,true);
-  // cones FIRST: MARA's cone spears into the pale band and the band edge
-  // visibly slices it — inside the slice seen% drops 82% -> 18%
-  drawCone(g,BX+250,BY+150,0.55,345,0.43,'WARY');
-  drawCone(g,BX+620,BY+120,2.85,175,0.36,'ON ROUNDS');
-  drawCone(g,BX+150,BY+400,-0.55,175,0.36,'WARY');
+  header(6,22,'0:12.0',null,'NEAR MISS','#ffb35c');
+  boardBase(1,true);
+  // ONE giant glowing exit, right edge: the goal reads before anything else
+  drawGate(g,BX+638,BY+218,true,1.7);
+  // ONE giant cone only (MARA): spears into the pale band, band slices it
+  drawCone(g,BX+250,BY+150,0.55,430,0.48,'WARY');
   paleRainBand(BX+372,196,'2.4s');
   drawWarden(g,BX+250,BY+150,0.55,'WARY','MARA');
-  drawWarden(g,BX+620,BY+120,2.85,'ON ROUNDS','TOLL');
-  drawWarden(g,BX+150,BY+400,-0.55,'WARY','VESK');
-  timerChip(BX+196,BY+96,'MARA 45% · 1.4s','#ffb35c');
-  timerChip(BX+596,BY+66,'TOLL · 2.0s','#aebbd2');
-  timerChip(BX+96,BY+346,'VESK 23%→9%','#ffb35c');
-  // BELIEF IS THE HEADLINE VISUAL: your wet prints march across the hall
-  // to a dashed red ghost - where MARA thinks you are. You are not there.
+  timerChip(BX+196,BY+96,'MARA 45% \u00b7 1.4s','#ffb35c');
+  // wet prints march to the dashed ghost - where MARA thinks you are
   g.strokeStyle='rgba(255,90,77,.9)'; g.lineWidth=4; g.setLineDash([10,8]);
   g.beginPath(); g.moveTo(BX+252,BY+178); g.quadraticCurveTo(BX+268,BY+300,BX+240,BY+372); g.stroke();
   g.setLineDash([]);
   for(let i=0;i<8;i++){const fx=BX+404-i*30, fy=BY+412+Math.sin(i*0.9)*14+(i%2)*16;
     g.fillStyle='rgba(190,240,238,.95)';
-    g.beginPath(); g.ellipse(fx,fy,17,9,0.5,0,7); g.fill();
+    g.beginPath(); g.ellipse(fx,fy,19,10,0.5,0,7); g.fill();
     g.strokeStyle='rgba(20,90,84,.9)'; g.lineWidth=2; g.stroke();}
   drawBeliefGhost(g,BX+238,BY+396);
   plate(g,BX+140,BY+318,196,32,'rgba(60,10,8,.94)','#ff5a4d',6);
   text(g,'MARA thinks: HERE',BX+238,BY+334,16,'#ffd9d2','center',800);
   drawRunner(g,px,py,true);
-  forecastPlate('PALE RAIN HIDES YOU · SHE HUNTS PRINTS · BANK $180');
-  timerChip(BX+470,BY+292,'YOU · seen 18%','#39e6a3');
+  forecastPlate('PALE RAIN HIDES YOU \u00b7 SHE HUNTS PRINTS \u00b7 BANK $180');
+  timerChip(BX+470,BY+292,'YOU \u00b7 seen 18%','#39e6a3');
   railBankCarry(); railProof(BY+208); railRoster(BY+284);
-  footer(0);
+  footerCover();
 }
 function sceneSeen(){
   header(8,64,'1:01.4',540,'SEEN','#ff6b5e');

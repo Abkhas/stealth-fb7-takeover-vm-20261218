@@ -106,18 +106,16 @@ function clerk(g,x,y){
   g.beginPath(); g.moveTo(x+14,y+8); g.lineTo(x+30,y+18); g.stroke();
   g.fillStyle='#8e3b2f'; g.fillRect(x+26,y+14,11,8);
 }
-export function drawInhabited(g,x,y,w,h,seed=0){
+export function drawInhabited(g,x,y,w,h,seed=0,sparse=false){
   g.fillStyle='#5a4630'; g.fillRect(x,y,w,66);
   g.fillStyle='#43331f'; g.fillRect(x,y+62,w,5);
   shelf(g,x+14,y+6,238); shelf(g,x+470,y+6,250);
   windowRain(g,x+272,y+4); windowRain(g,x+356,y+4);
-  crateStack(g,x+22,y+250); barrel(g,x+52,y+428); barrel(g,x+96,y+446);
-  crateStack(g,x+w-128,y+96);
-  lamp(g,x+210,y+150); lamp(g,x+540,y+140); lamp(g,x+380,y+330);
-  cat(g,x+150,y+452);
-  clerk(g,x+330,y+318);
+  if(!sparse){ crateStack(g,x+22,y+250); barrel(g,x+52,y+428); barrel(g,x+96,y+446);
+  crateStack(g,x+w-128,y+96); cat(g,x+150,y+452); clerk(g,x+330,y+318); }
+  lamp(g,x+210,y+150); if(!sparse){ lamp(g,x+540,y+140); lamp(g,x+380,y+330); }
   g.fillStyle='rgba(243,229,195,.85)';
-  for(const [px,py,r] of [[250,380,.4],[610,250,-.3],[470,440,.2],[130,210,-.5]]){
+  for(const [px,py,r] of (sparse?[]:[[250,380,.4],[610,250,-.3],[470,440,.2],[130,210,-.5]])){
     g.save(); g.translate(x+px,y+py); g.rotate(r); g.fillRect(-14,-9,28,18);
     g.strokeStyle='rgba(49,69,110,.7)'; g.lineWidth=1.2;
     for(let i=0;i<3;i++){ g.beginPath(); g.moveTo(-10,-4+i*5); g.lineTo(10,-4+i*5); g.stroke(); }
