@@ -9,12 +9,11 @@
 A top-down stealth game in a rain-swept customs house: 12 rounds x 32
 tide charts = 384 levels, 1,536 named wardens, 1,152 medals, 20 cover
 kinds. Every warden telegraphs on the board — a guard strip on the top board edge (all four wardens: name, WARY %,
-state, next-turn timer) plus one LOOKS AWAY forecast chip — and a move
+state, next-turn timer) — one headline plate per scene, no duplicate counters — and a move
 planner on the cover prices every option before you commit: BANK $180
 safe, DECOY -$40, WAIT 2.4s seen 76% -> 18%, CARRY $360 at risk. At every ledger desk choose: BANK $180 safe but the
 desk bell raises WARY +15%, CARRY $360 to the tide gate while a catch
-loses all carried value, or WAIT in drifting rain shade while WARY
-cools 76% -> 18% in 6s. Cork clatter draws wardens, lint smoke breaks
+loses all carried value, or WAIT in drifting rain shade while WARY cools 76% -> 18% in 6s. Cork clatter draws wardens, lint smoke breaks
 the line, and decoy prints (-$40) send MARA following your backwards
 wet trail to a ghost for 3.2s while you slip the other way.
 Detection is always recoverable.

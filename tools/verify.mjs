@@ -4,7 +4,7 @@ import { coolSuspicion, stateFor, suspicionRate } from '../game/src/systems/dete
 import { lookAwayIn, turnsIn, forecastLine } from '../game/src/systems/patrol.js';
 import { bankOutcome, carryOutcome, waitOutcome } from '../game/src/systems/economy.js';
 import { DECOY_PRICE, MARA_FOLLOW_SEC, backwardsPrints, maraFollowGhostIn, decoyOutcome, printToeAngle } from '../game/src/systems/belief.js';
-import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine } from '../game/src/systems/planner.js';
+import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine } from '../game/src/systems/planner.js';
 import { inRainShade, shadeArrivesIn, windShoveIn, bandXAfterWind, bandCutsCone, seenInsideBandSlice, WIND_STEP } from '../game/src/systems/weather.js';
 let passed = 0, worstPeak = 0;
 for (let r = 0; r < ROUNDS.length; r++) for (let v = 0; v < VARIANTS; v++) {
@@ -42,4 +42,5 @@ if (timerChips('MARA',45,1.4,2.0).length !== 1 || !timerChips('MARA',45,1.4,2.0)
 const strip = guardStrip([['MARA',45,'WARY','away 1.4s'],['TOLL',22,'CALM','turns 3.1s'],['VESK',31,'SEARCHING','away 1.8s'],['ODILE',9,'CALM','turns 4.0s']]);
 if (strip.length !== 4 || strip[0].label !== 'MARA 45% WARY \u00b7 away 1.4s') throw new Error('guard strip 4 wardens');
 if (!guardStripLine([['MARA',45,'WARY','away 1.4s'],['TOLL',100,'SEEN','break line!']]).includes('TOLL 100% SEEN')) throw new Error('guard strip line');
-console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer`);
+if (almanacMechanics().length !== 6 || !almanacLine().includes('76%')) throw new Error('almanac mechanics');
+console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer, almanac 6 mechanics`);

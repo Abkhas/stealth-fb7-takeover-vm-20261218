@@ -8,7 +8,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, timerChips, guardStrip } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -27,24 +27,6 @@ function header(round, alarm, time, loot, state, stateColor){
   g.font='800 13px Georgia,serif';
   chip(g,state,1016-(g.measureText(state).width+22),9,stateColor,'#10131c',13);
 }
-function coolsPlate(x,y){
-  // near-miss recovery at board scale: the number IS the headline
-  plate(g,x,y,300,86,'rgba(6,26,24,.96)','#39e6a3',8);
-  text(g,'NEAR MISS \u00b7 WARY \u00b7 6.0s in pale rain',x+16,y+17,14,'#ffb35c','left',800);
-  text(g,'cools 76% \u2192 18%',x+16,y+46,30,'#ffffff','left',800);
-  g.fillStyle='#3d2410'; g.fillRect(x+16,y+64,268,9);
-  g.fillStyle='#ffb35c'; g.fillRect(x+16,y+64,268*0.76,9);
-  g.fillStyle='#39e6a3'; g.fillRect(x+16,y+64,268*0.18,9);
-}
-function lookAwayArrow(x,y,label){
-  // fat arc over the warden's head: facing cone -> looks away west
-  g.strokeStyle='#ffffff'; g.lineWidth=7; g.lineCap='round';
-  g.beginPath(); g.arc(x,y,80,0.55,Math.PI,true); g.stroke();
-  g.fillStyle='#ffffff';
-  g.beginPath(); g.moveTo(x-80,y+20); g.lineTo(x-98,y-10); g.lineTo(x-62,y-10); g.closePath(); g.fill();
-  plate(g,x+38,y-46,256,36,'rgba(8,11,18,.94)','#39e6d0',7);
-  text(g,label,x+166,y-28,17,'#a7fff2','center',800);
-}
 function footerCover(){
   // move planner at cover scale: every priced option + its outcome,
   // stated before you commit - bank, decoy the belief, wait, or carry
@@ -56,15 +38,6 @@ function footerCover(){
     plate(g,x,566,216,54,'#141d2e',o.color,6);
     text(g,`${o.key}  ${o.label}`,x+108,585,21,'#ffffff','center',800);
     text(g,o.note,x+108,608,14,o.color,'center',800);
-  });
-}
-function wardenTimers(x,y,name,pct,lookAway,turn,color){
-  // per-warden timer at board scale: ONE fat forecast chip,
-  // readable at shrink - the detection sim stated on the board itself
-  timerChips(name,pct,lookAway,turn).forEach((label,i)=>{
-    g.font='800 19px Georgia,serif'; const w=g.measureText(label).width+28;
-    plate(g,x,y+i*46,w,40,'rgba(8,11,18,.95)',color,8);
-    text(g,label,x+w/2,y+i*46+20,19,i?'#a7fff2':'#ffffff','center',800);
   });
 }
 function drawBackwardsPrints(x0,y0,x1,y1,n,toeDir=1){
@@ -152,11 +125,6 @@ function paleRainBand(x,w,wind){
     text(g,`WIND \u2192 east in ${wind}`,x+w/2,ay+31,16,'#a7ffc9','center',800);
   }
 }
-function timerChip(x,y,s,color){
-  g.font='800 14px Georgia,serif'; const w=g.measureText(s).width+18;
-  plate(g,x,y,w,24,'rgba(8,11,18,.88)',color,12);
-  text(g,s,x+w/2,y+12,14,color,'center',800);
-}
 function forecastPlate(s){
   plate(g,BX+184,BY+BH-58,640,46,'rgba(8,11,18,.94)','#ffd166',7);
   text(g,s,BX+BW/2,BY+BH-35,18,'#fff3d6','center',800);
@@ -171,9 +139,7 @@ function sceneCover(){
   drawCone(g,BX+880,BY+440,2.75,120,0.26,'CALM');
   drawWarden(g,BX+880,BY+440,2.75,'CALM','ODILE');
   paleRainBand(BX+560,220,'2.4s');
-  coolsPlate(BX+14,BY+52);
   drawWarden(g,BX+336,BY+230,0.42,'WARY','MARA');
-  wardenTimers(BX+14,BY+146,'MARA',45,1.4,2.0,'#ffb35c');
   // backwards wet prints: trail leads west to the ghost, toes point
   // east at the real runner - MARA follows the lie on a 3.2s timer
   drawBackwardsPrints(BX+560,BY+428,BX+300,BY+402,7);
@@ -199,10 +165,7 @@ function sceneSeen(){
   paleRainBand(BX+700,220,'1.1s');
   drawWarden(g,BX+520,BY+190,0.95,'SEEN','TOLL');
   drawWarden(g,BX+190,BY+170,0.35,'SEARCHING','VESK');
-  coolsPlate(BX+14,BY+52);
   drawRunner(g,BX+800,BY+330,false);
-  wardenTimers(BX+14,BY+146,'VESK',31,1.8,2.6,'#a7fff2');
-  timerChip(BX+620,BY+392,'TOLL SEEN 100% · BREAK THE LINE →','#ff8a7a');
   g.strokeStyle='#39e6d0'; g.lineWidth=5; g.setLineDash([12,8]);
   g.beginPath(); g.moveTo(BX+785,BY+345); g.lineTo(BX+770,BY+430); g.stroke(); g.setLineDash([]);
   forecastPlate('lint smoke breaks the line 3.0s \u2192 seen 18% \u00b7 alarm cools');
@@ -221,11 +184,9 @@ function sceneClatter(){
   paleRainBand(BX+96,196,'3.8s');
   drawWarden(g,BX+500,BY+180,2.45,'SEARCHING','MARA');
   drawWarden(g,BX+780,BY+300,3.45,'WARY','VESK');
-  wardenTimers(BX+400,BY+52,'MARA',62,2.1,3.0,'#ffb35c');
   // cork clatter ring
   g.strokeStyle='#ffd166'; g.lineWidth=4;
   for(const r of [26,48,72]){g.beginPath();g.arc(BX+330,BY+300,r,0,7);g.stroke();}
-  timerChip(BX+282,BY+392,'CLATTER -$25','#ffd166');
   drawRunner(g,BX+185,BY+330,true);
   // decoy prints laid backwards from the runner to a ghost she will chase
   drawBackwardsPrints(BX+150,BY+392,BX+300,BY+420,6,-1);
@@ -237,22 +198,29 @@ function sceneClatter(){
 }
 function sceneGrade(){
   g.fillStyle='#0a0f1a'; g.fillRect(0,0,1024,640);
-  text(g,'THE SALTRAIN LEDGER',512,64,52,'#e8c46a','center',800);
-  text(g,'Bank the ledger. Carry the risk. Read the wardens.',512,104,19,'#f3e5c3','center',400);
-  chip(g,'UNSEEN GRADE S',392,126,'#39e6a3','#062a1c',20);
+  text(g,'THE SALTRAIN LEDGER',512,48,46,'#e8c46a','center',800);
+  text(g,'Bank the ledger. Carry the risk. Read the wardens.',512,82,18,'#f3e5c3','center',400);
+  chip(g,'UNSEEN GRADE S',400,100,'#39e6a3','#062a1c',19);
   const stats=[[`${LEVELS}`,'LEVELS','12 x 32 charts'],[`${TOTAL_WARDENS.toLocaleString()}`,'WARDENS','4 per level'],
     [`${MEDALS.toLocaleString()}`,'MEDALS','3 per level'],[`${COVER_KINDS.length}`,'COVER KINDS','rain shade first']];
-  stats.forEach((s,i)=>{const x=52+i*238; plate(g,x,190,214,112,'#101827','#c9a24d',8);
-    text(g,s[0],x+107,232,38,'#ffffff','center',800); text(g,s[1],x+107,266,16,'#ffd166','center',800);
-    text(g,s[2],x+107,288,13,'#aebbd2','center');});
-  text(g,'ROUNDS ATLAS - every round, real par, real wardens',512,338,18,'#f3e5c3','center',800);
-  ROUNDS.forEach((r,i)=>{
-    const x=52+(i%4)*238, y=362+Math.floor(i/4)*74;
-    plate(g,x,y,214,62,'#141d2e',r[1]==='HEIST'?'#ff8a7a':'#5b6b86',6);
-    text(g,`${i+1}. ${r[0]}`,x+12,y+20,14,'#f3e5c3','left',800);
-    text(g,`${r[1]} - par ${r[2]}s - 128 wardens`,x+12,y+42,12,'#aebbd2');
+  stats.forEach((s,i)=>{const x=52+i*238; plate(g,x,150,214,86,'#101827','#c9a24d',8);
+    text(g,s[0],x+107,188,36,'#ffffff','center',800); text(g,s[1],x+107,216,15,'#ffd166','center',800);});
+  // r14 almanac mechanics: depth stated once here, not counters per scene
+  text(g,'ALMANAC - every system, priced',512,262,19,'#f3e5c3','center',800);
+  plate(g,52,276,920,104,'#0d1420','#39e6d0',7);
+  almanacMechanics().forEach((m,i)=>{
+    const x=76+(i%2)*460, y=302+Math.floor(i/2)*34;
+    text(g,m[0],x,y,16,'#ffd166','left',800);
+    text(g,m[1],x+170,y,15,'#e8eef7','left',700);
   });
-  text(g,'384 levels \u00b7 1,536 wardens \u00b7 1,152 medals \u00b7 codex 16/16 \u00b7 decoy prints -$40 \u00b7 bot 384/384 unseen',512,612,17,'#a7ffc9','center',800);
+  text(g,'ROUNDS ATLAS - every round, real par, real wardens',512,404,17,'#f3e5c3','center',800);
+  ROUNDS.forEach((r,i)=>{
+    const x=52+(i%4)*238, y=418+Math.floor(i/4)*54;
+    plate(g,x,y,214,46,'#141d2e',r[1]==='HEIST'?'#ff8a7a':'#5b6b86',6);
+    text(g,`${i+1}. ${r[0]}`,x+12,y+16,13,'#f3e5c3','left',800);
+    text(g,`${r[1]} - par ${r[2]}s - 128 wardens`,x+12,y+34,11.5,'#aebbd2');
+  });
+  text(g,'384 levels \u00b7 1,536 wardens \u00b7 1,152 medals \u00b7 codex 16/16 \u00b7 bot 384/384 unseen',512,606,17,'#a7ffc9','center',800);
 }
 function frame(){
   const sp=keys['shift']?1.4:2.6;

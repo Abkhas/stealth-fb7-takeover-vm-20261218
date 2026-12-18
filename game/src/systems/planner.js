@@ -36,3 +36,16 @@ export function guardStrip(wardens){
 export function guardStripLine(wardens){
   return guardStrip(wardens).map(w => w.label).join('  |  ');
 }
+// r14 almanac: mechanics stated once, on the grade shot - the depth
+// list VM55/INKPAW separators carry, instead of counters per scene.
+export function almanacMechanics(){
+  return [
+    ['GUARD STRIP','4 wardens: % \u00b7 state \u00b7 turn timer'],
+    ['RAIN SHADE','wind shoves band east \u00b7 seen 82%\u219218%'],
+    ['NEAR MISS','WARY cools 76%\u219218% in 6s pale rain'],
+    ['DECOY PRINTS','-$40 \u00b7 MARA follows ghost 3.2s'],
+    ['BANK / CARRY','$180 safe, bell +15% \u00b7 $360 at risk'],
+    ['RECOVERY','lint smoke breaks line 3.0s \u00b7 clatter -$25'],
+  ];
+}
+export function almanacLine(){ return almanacMechanics().map(m=>m[0]+' '+m[1]).join(' | '); }
