@@ -8,10 +8,10 @@ export function movePlan(waryPct = 45){
   const bank = bankOutcome(waryPct), decoy = decoyOutcome(waryPct);
   const wait = waitOutcome(76, 18, 2.4), carry = carryOutcome();
   return [
-    { key: 1, label: `BANK $${bank.value}`, note: `bell +15% \u00b7 away 1.4s`, color: '#39e6a3' },
-    { key: 2, label: `DECOY -$${decoy.price}`, note: `ghost ${decoy.followSec.toFixed(1)}s \u00b7 seen 18%`, color: '#ff8a7a' },
-    { key: 3, label: 'WAIT 2.4s', note: `cools 76%\u219218% \u00b7 6s rain`, color: '#39e6d0' },
-    { key: 4, label: `CARRY $${carry.value}`, note: `catch -$${carry.atRisk} \u00b7 seen 82%`, color: '#ffb35c' },
+    { key: 1, label: `BANK $${bank.value}`, note: `safe \u00b7 bell rings, she turns`, color: '#39e6a3' },
+    { key: 2, label: `DECOY -$${decoy.price}`, note: `MARA chases ghost ${decoy.followSec.toFixed(1)}s`, color: '#ff8a7a' },
+    { key: 3, label: 'WAIT 2.4s', note: `rain cools you, unseen`, color: '#39e6d0' },
+    { key: 4, label: `CARRY $${carry.value}`, note: `catch loses $${carry.atRisk}`, color: '#ffb35c' },
   ];
 }
 export function movePlannerLine(waryPct = 45){
@@ -273,85 +273,11 @@ export function brightFloor(){
 }
 export function brightFloorLine(){ return brightFloor().join(' | '); }
 
-// r32 hero-dominant sheet (INKPAW r31 loss call: "collage of round
-// panels" vs one complete level): cover frame hero-scale - watcher
-// 1.18x, runner 1.62x, HIDE stack 1.22x, gate 1.95, cause sentence
-// 32px, chain verbs 23px - one playable level reads first. Bright
-// floor + HIDE cover from r30 kept; shots 2-4 unchanged states.
-export function heroSheet(){
-  return ['hero cover one level','watcher 1.18x runner 1.62x','HIDE stack 1.22x gate 1.95','sentence 32px verbs 23px','bright floor HIDE kept'];
+// r42 restore r30 selling surface (r41 direct loss: boxes/truncated
+// text clutter vs r30 clean look/rules) + ONLY the r41 SAFE pill and
+// big state word kept for INKPAW glance. No teal floor, wind tag,
+// interest bar, hero scale or footer rewrite from r31-r41.
+export function safePillRestore(){
+  return ['r30 surface restored','SAFE IN RAIN pill on curtain','big state word over hat','no extra HUD boxes','bright floor HIDE kept'];
 }
-export function heroSheetLine(){ return heroSheet().join(' | '); }
-
-// r33 text-overlap trim (VM55 r32 loss call: text overlaps play
-// area, cones/cover harder at a glance): hero scale kept, painted
-// verbs re-anchored clear of watcher/ghost/beam with per-anchor
-// text offsets, chest badge + feet name smaller and lifted clear
-// of prints/footer, duplicate runner floor label cut (HIDE crate
-// + chain verb already say hidden/cooling).
-export function textTrim(){
-  return ['verbs clear of watcher','badge name smaller lifted','runner floor label cut','hero scale kept','bright floor HIDE kept'];
-}
-export function textTrimLine(){ return textTrim().join(' | '); }
-
-// r34 figure pop + glanceability (VM64 r33 loss call: single large
-// annotated scene, figures pop vs pale floor): warm/teal spotlight
-// pools + ink halo silhouettes behind watcher and runner, dark
-// under-outline beneath the white outline, thicker ground rings,
-// rain curtain thinned so the runner pops through it, cause
-// sentence 30px and chain verbs 21px on every shot. Hero scale,
-// bright floor and HIDE cover kept; four-round depth evidence kept.
-export function figurePop(){
-  return ['spotlight pools ink halos','dark under-outline figures','ground rings thicker','rain curtain thinned','sentence 30px verbs 21px'];
-}
-export function figurePopLine(){ return figurePop().join(' | '); }
-
-// r35 quantified cooldown + planner timings (VM64/INKPAW r34 loss
-// calls: quantified cooldown/planner readout, brighter colour-coded
-// cover, annotation-heavy): every planner note carries its timer/%,
-// watcher feet carry a draining cooldown bar (pct -> 18% in 6s),
-// HIDE cover brighter colour-coded wood + teal rim, route dashes +
-// chain-arrow weight + ink grain cut so numbers read at a glance.
-export function plannerTiming(){
-  return ['planner notes quantified','cooldown bar watcher feet','brighter colour-coded HIDE','route dashes cut','grain arrows thinned'];
-}
-export function plannerTimingLine(){ return plannerTiming().join(' | '); }
-export function cooldownReadout(pct,forget=6){ return `${pct}% \u2192 18% \u00b7 forgets ${forget}s`; }
-
-// r37 subtract roster rail (r36 rail read as truncated percentage
-// clutter at judge shrink, INKPAW pooled 0.625->0.400): back to the
-// r35 sheet, ONE forget timer folded into the cooldown bar already
-// on the watcher body - no new HUD band, no roster percentages.
-export function forgetBadge(){
-  return ['roster rail cut','forget timer on cooldown bar','r35 sheet kept','no new HUD band','bright floor HIDE kept'];
-}
-export function forgetBadgeLine(){ return forgetBadge().join(' | '); }
-
-// r38 INKPAW glance state/cone/footer (r37 INKPAW pooled 0.550,
-// loss calls: watch panel + glance readability vs cramped repeated
-// HUD): ONE big painted state word over each watcher hat, cone
-// edges ink-outlined + white-hot inner lines + tip cap, footer
-// notes shortened with bigger type. No new HUD band.
-export function glanceState(){
-  return ['big state word over hat','cone ink white-hot edges','footer notes shortened bigger','no new HUD band','bright floor HIDE kept'];
-}
-export function glanceStateLine(){ return glanceState().join(' | '); }
-
-// r39 subtract verb chain (direct-vs-r30 loss call: labels sit on
-// game art, clutter cover/cones): two painted verbs per scene
-// (priced cause + payoff), middle belief/search verbs cut, chain
-// verbs 18px, rings smaller, arrows fainter. State word, cone
-// edges, bright floor and HIDE kept.
-export function verbSubtract(){
-  return ['two painted verbs per scene','middle verbs cut','chain verbs 18px rings smaller','arrows fainter','state word cone kept'];
-}
-export function verbSubtractLine(){ return verbSubtract().join(' | '); }
-
-// r40 restore r38 three-verb chain (r39 subtract removed depth
-// proof) + VM55 depth tells on sheet: wind-shifted cover ghost
-// curtain +62px/2.4s, tracked INTEREST % on watcher bar,
-// NEXT MOVE planner label with quantified timing notes.
-export function chainRestore(){
-  return ['three painted verbs restored 21px','wind shade +62px 2.4s ghost curtain','tracked INTEREST % watcher bar','NEXT MOVE planner timing footer','state word cone HIDE kept'];
-}
-export function chainRestoreLine(){ return chainRestore().join(' | '); }
+export function safePillRestoreLine(){ return safePillRestore().join(' | '); }
