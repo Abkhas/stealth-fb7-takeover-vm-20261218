@@ -9,7 +9,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence, coverHiding } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence, coverHiding, heroSheet } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -367,9 +367,9 @@ function rainCurtain(x,w,label){
   grad.addColorStop(0,'rgba(243,229,195,0)'); grad.addColorStop(.16,'rgba(243,229,195,.9)');
   grad.addColorStop(.84,'rgba(243,229,195,.9)'); grad.addColorStop(1,'rgba(243,229,195,0)');
   g.fillStyle=grad; g.fillRect(x,BY,w,BH-6);
-  g.strokeStyle='rgba(255,255,255,.45)'; g.lineWidth=1.6;
-  for(let i=0;i<44;i++){ const rx=x+16+((i*47)%(w-32)), ry=BY+14+((i*83)%(BH-70));
-    g.beginPath(); g.moveTo(rx,ry); g.lineTo(rx-6,ry+20); g.stroke(); }
+  g.strokeStyle='rgba(255,255,255,.65)'; g.lineWidth=1.7;
+  for(let i=0;i<90;i++){ const rx=x+16+((i*47)%(w-32)), ry=BY+14+((i*83)%(BH-70));
+    g.beginPath(); g.moveTo(rx,ry); g.lineTo(rx-7,ry+26); g.stroke(); }
   // wind arrow over the curtain: it slides east in 2.4s
   const ay=BY+34;
   g.strokeStyle='#0b6e5d'; g.fillStyle='#0b6e5d'; g.lineWidth=7; g.lineCap='round';
@@ -378,7 +378,8 @@ function rainCurtain(x,w,label){
   // r26: curtain label pill cut - sentence + wind arrow say it
 }
 // profile watcher: tall coat, hat, lantern arm, memory sash ON the body
-function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0'){
+function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
+  g.save(); g.translate(x,ground); g.scale(scale,scale); g.translate(-x,-ground);
   const H=218, top=ground-H;
   g.fillStyle='rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(x,ground+8,58,12,0,0,7); g.fill();
   // long coat profile, hem trailing behind facing dir
@@ -423,37 +424,28 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0'){
   // r26: state word above hat cut - cause sentence carries it
   // r27: name painted on the floorboards, no plate
   g.font='800 17px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+30);
-  g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+28);
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+30/scale);
+  g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+28/scale);
+  g.restore();
   return {lx,ly};
 }
 // horizontal vision beam that dies where it enters the rain curtain
-// r31 crisp cone (INKPAW loss call: side-on cones fuzzier, screen
-// busier): narrower beam, dark ink under-outline + hot edge rays so
-// both edges read as hard lines at shrink, spray trimmed to the
-// entry slice only instead of fogging the whole curtain width.
 function sideBeam(x,y,dir,len,state,curtainX){
   const seen=state==='SEEN';
   const col=seen?'255,38,38':'255,122,0';
-  const top=y-76, bot=y+88;
   g.beginPath(); g.moveTo(x,y);
-  g.lineTo(x+dir*len,top); g.lineTo(x+dir*len,bot); g.closePath();
-  g.fillStyle=`rgba(${col},.86)`; g.fill();
-  g.strokeStyle='rgba(20,8,4,.92)'; g.lineWidth=11; g.lineJoin='round'; g.stroke();
-  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=5.5; g.stroke();
-  // crisp white-hot edge rays along both beam edges
-  g.strokeStyle='rgba(255,255,255,.95)'; g.lineWidth=2.6; g.lineCap='round';
-  g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,top); g.stroke();
-  g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,bot); g.stroke();
+  g.lineTo(x+dir*len,y-84); g.lineTo(x+dir*len,y+96); g.closePath();
+  g.fillStyle=`rgba(${col},.80)`; g.fill();
+  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=7; g.stroke();
   g.strokeStyle='rgba(255,255,255,.98)'; g.lineWidth=5;
   g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len*0.8,y+6); g.stroke();
   if(curtainX){ // spray dissolve inside curtain + hot entry edge
     g.save(); g.beginPath(); g.rect(curtainX,BY,300,BH); g.clip();
-    g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,top); g.lineTo(x+dir*len,bot); g.closePath();
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,y-84); g.lineTo(x+dir*len,y+96); g.closePath();
     g.fillStyle='rgba(243,229,195,.55)'; g.fill();
-    for(let i=0;i<34;i++){ const rx=curtainX+8+((i*41)%118), ry=y-46+((i*67)%104);
-      g.fillStyle=`rgba(255,255,255,${0.3+((i*29)%40)/100})`;
-      g.beginPath(); g.arc(rx,ry,2+((i*13)%3),0,7); g.fill(); }
+    for(let i=0;i<80;i++){ const rx=curtainX+8+((i*41)%280), ry=y-52+((i*67)%118);
+      g.fillStyle=`rgba(255,255,255,${0.35+((i*29)%50)/100})`;
+      g.beginPath(); g.arc(rx,ry,2.4+((i*13)%4),0,7); g.fill(); }
     g.restore();
     g.strokeStyle='#ff7a1a'; g.lineWidth=7; g.lineCap='round';
     g.beginPath(); g.moveTo(curtainX+3,y-46); g.lineTo(curtainX+3,y+58); g.stroke();
@@ -468,9 +460,10 @@ function beamLabel(cx,y){
   g.strokeStyle='#ffb35c'; g.lineWidth=2.4; g.stroke();
   text(g,label,cx,y+16,16,'#ffd9a8','center',800);
 }
-function sideRunner(x,ground,hidden,label){
+function sideRunner(x,ground,hidden,label,scale=1.38){
   // r26: player figure 1.38x - was 'small blob' in INKPAW verdicts
-  g.save(); g.translate(x,ground); g.scale(1.38,1.38); g.translate(-x,-ground);
+  // r32: cover hero runner 1.62x
+  g.save(); g.translate(x,ground); g.scale(scale,scale); g.translate(-x,-ground);
   g.fillStyle='rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(x,ground+8,52,11,0,0,7); g.fill();
   g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=4.4;
   g.beginPath(); g.ellipse(x,ground-52,58,72,0,0,7); g.stroke();
@@ -493,8 +486,8 @@ function sideRunner(x,ground,hidden,label){
   for(let i=0;i<4;i++){ g.beginPath(); g.moveTo(-7,-8+i*7); g.lineTo(7,-8+i*7); g.stroke(); }
   g.fillStyle='#ffd166'; g.fillRect(-15,-20,30,6); g.restore();
   g.font='800 16px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,ground+30);
-  g.fillStyle=hidden?'#a7ffc9':'#ffd166'; g.fillText(label,x,ground+28);
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,ground+30/scale);
+  g.fillStyle=hidden?'#a7ffc9':'#ffd166'; g.fillText(label,x,ground+28/scale);
   g.restore();
 }
 function sideGhost(x,ground){
@@ -549,7 +542,8 @@ function sideDesk(x,ground){
 // r29 explicit hiding spot: foreground crate stack + barrels the
 // runner crouches BEHIND (legs occluded), teal safe rim on top edge,
 // HIDE painted on the wood - cover you can point at, not implied.
-function sideCover(x,ground,label='HIDE'){
+function sideCover(x,ground,label='HIDE',scale=1){
+  g.save(); g.translate(x+100,ground); g.scale(scale,scale); g.translate(-(x+100),-ground);
   const crate=(cx,cy,w,h)=>{
     g.fillStyle='#8a5a33'; g.fillRect(cx,cy,w,h);
     g.fillStyle='#a06a3c'; g.fillRect(cx,cy,w,10);
@@ -583,13 +577,14 @@ function sideCover(x,ground,label='HIDE'){
   g.strokeStyle='#39e6a3'; g.lineWidth=3.6;
   g.beginPath(); g.ellipse(x+58,ground-62,17,9,0,0,7); g.stroke();
   g.beginPath(); g.moveTo(x+44,ground-72); g.lineTo(x+72,ground-52); g.stroke();
+  g.restore();
 }
 
 // r23 interlock verbs: numbered causal chain pinned ON the objects -
 // prints lie -> belief flips -> watcher burns her timer on the ghost
 // -> you cool. Fat gold arrows connect badge to badge so the loop
 // reads as one machine at shrink, not four isolated counters.
-function drawCausalLoop(kind, anchors){
+function drawCausalLoop(kind, anchors, verbPx=20){
   // r27 in-world chain: chalk-dashed painted arrows + verbs painted
   // straight on the scene (cream paint, ink shadow, brush underline),
   // numbered chalk rings on the objects. No floating verb plates,
@@ -617,7 +612,7 @@ function drawCausalLoop(kind, anchors){
   const skipVerb={cover:1,recovery:1,seen:0,clatter:1}[kind];
   steps.forEach((st,i)=>{
     const [x,y,side]=anchors[i];
-    g.font='800 20px Georgia,serif';
+    g.font=`800 ${verbPx}px Georgia,serif`;
     const w=g.measureText(st.verb).width;
     const tx=side<0?x-30-w:side>0?x+30:x-w/2;
     if(i!==skipVerb){
@@ -660,11 +655,11 @@ function forecastSign(x,y,kind){
   text(g,f.forecast,w/2,45,21,'#fff6df','center',800);
   g.restore();
 }
-function drawCauseSentence(kind,x,y,align='left'){
+function drawCauseSentence(kind,x,y,align='left',px=27){
   // r27: sentence painted on the wall - ink shadow + cream paint +
   // brush underline, no HUD plate behind it
   const label=causeSentence(kind);
-  g.font='italic 800 27px Georgia,serif';
+  g.font=`italic 800 ${px}px Georgia,serif`;
   const w=g.measureText(label).width;
   const tx=align==='left'?x:x-w;
   g.textAlign='left'; g.textBaseline='middle';
@@ -679,15 +674,19 @@ function sceneSideCover(){
   sideDesk(BX+452,ground);
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+430,ground+34,6,-56,-72,0,false);
-  sideBeam(BX+392,ground-122,1,430,'WARY',BX+560);
-  sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s','REMEMBERS: WEST ?',45,'WARY');
+  // r32 hero-dominant cover: one complete level frame - watcher,
+  // runner, HIDE stack and gate all hero-scale, sentence + verbs
+  // larger, so the sheet reads as one playable level, not a collage
+  // of round panels (INKPAW r31 loss call). Bright floor/HIDE kept.
+  sideBeam(BX+392,ground-144,1,430,'WARY',BX+560);
+  sideWatcher(BX+308,ground,1,'MARA \u00b7 looks away 1.4s','REMEMBERS: WEST ?',45,'WARY','#b44bf0',1.18);
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
-  sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN');
-  drawCauseSentence('cover',BX+26,BY+82);
-  sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
-  drawGate(g,BX+902,BY+330,true,1.85);
-  sideCover(BX+592,ground);
-  drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+318,ground-196,1],[BX+118,ground-150,1],[BX+700,ground-252,-1]]);
+  sideRunner(BX+712,ground,true,'YOU \u00b7 HIDDEN',1.62);
+  drawCauseSentence('cover',BX+26,BY+86,'left',32);
+  sideRoute([[BX+754,ground+30],[BX+812,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
+  drawGate(g,BX+888,BY+312,true,1.95);
+  sideCover(BX+580,ground,'HIDE',1.22);
+  drawCausalLoop('cover',[[BX+295,ground-24,-1],[BX+308,ground-232,1],[BX+118,ground-150,1],[BX+712,ground-286,-1]],23);
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
 }
@@ -699,8 +698,8 @@ function sceneSideSeen(){
   sideBeam(BX+504,ground-122,1,360,'SEEN',null);
   sideWatcher(BX+430,ground,1,'TOLL \u00b7 break line!','REMEMBERS: EAST !',100,'SEEN','#3f6fb5');
   // lint smoke cloud swallowing the beam end
-  for(let i=0;i<14;i++){ const cx=BX+800+((i*53)%130)-65, cy=ground-150+((i*71)%150);
-    g.fillStyle=`rgba(230,238,245,${0.13+((i*29)%24)/100})`;
+  for(let i=0;i<26;i++){ const cx=BX+800+((i*53)%130)-65, cy=ground-150+((i*71)%150);
+    g.fillStyle=`rgba(230,238,245,${0.16+((i*29)%30)/100})`;
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN \u2014 RUN');
   drawCauseSentence('seen',BX+26,BY+118);
@@ -714,8 +713,8 @@ function sceneSideClatter(){
   stairBackdrop(g,BX,BY,BW,BH);
   drawGate(g,BX+934,BY+128,true,1.15);
   sideGhost(BX+128,BY+492);
-  g.strokeStyle='rgba(255,209,102,.55)'; g.lineWidth=3.6;
-  for(const r of [30,58]){ g.beginPath(); g.arc(BX+252,BY+424,r,0,7); g.stroke(); }
+  g.strokeStyle='#ffd166'; g.lineWidth=4.4;
+  for(const r of [30,56,84]){ g.beginPath(); g.arc(BX+252,BY+424,r,0,7); g.stroke(); }
   sidePrints(BX+196,BX+420,BY+452,5,30,-96,-0.33,false);
   sideBeam(BX+452,BY+218,-1,290,'SEARCHING',null);
   sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
@@ -758,9 +757,9 @@ function inkCohesion(){
   g.fillStyle=wg; g.fillRect(0,0,1024,640);
   let seed=1234567;
   const rnd=()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; };
-  for(let i=0;i<450;i++){
+  for(let i=0;i<1100;i++){
     const x=rnd()*1024, y=rnd()*640;
-    g.fillStyle=rnd()>0.5?'rgba(255,246,220,.04)':'rgba(6,8,14,.05)';
+    g.fillStyle=rnd()>0.5?'rgba(255,246,220,.05)':'rgba(6,8,14,.07)';
     g.fillRect(x,y,1.6,1.6);
   }
 }

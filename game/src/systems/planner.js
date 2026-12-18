@@ -273,12 +273,12 @@ export function brightFloor(){
 }
 export function brightFloorLine(){ return brightFloor().join(' | '); }
 
-// r31 crisp cone + crowd trim near cone (INKPAW loss call: side-on
-// cones fuzzier, screen busier): narrower beam with dark ink
-// under-outline and white-hot edge rays, spray only at curtain
-// entry slice, rain streaks halved, smoke puffs and clatter rings
-// cut, ink grain halved. Bright floor + HIDE kept from r29/r30.
-export function crispCone(){
-  return ['narrower beam ink outline','white-hot edge rays','spray entry slice only','rain streaks halved','smoke rings grain trimmed','bright floor HIDE kept'];
+// r32 hero-dominant sheet (INKPAW r31 loss call: "collage of round
+// panels" vs one complete level): cover frame hero-scale - watcher
+// 1.18x, runner 1.62x, HIDE stack 1.22x, gate 1.95, cause sentence
+// 32px, chain verbs 23px - one playable level reads first. Bright
+// floor + HIDE cover from r30 kept; shots 2-4 unchanged states.
+export function heroSheet(){
+  return ['hero cover one level','watcher 1.18x runner 1.62x','HIDE stack 1.22x gate 1.95','sentence 32px verbs 23px','bright floor HIDE kept'];
 }
-export function crispConeLine(){ return crispCone().join(' | '); }
+export function heroSheetLine(){ return heroSheet().join(' | '); }
