@@ -6,7 +6,7 @@
 
 **Bank the ledger. Carry the risk. Read the wardens.**
 
-A side-view stealth game in a rain-swept customs house: one huge profile scene, watcher memory written on the body (MARA REMEMBERS: WEST ? 45%), vision beam dies in the rain curtain: 12 rounds x 32
+A side-view stealth game across four rain-swept places - the Ink Quay (gangplank route), the Customs Vault (smoke route), the Smugglers Stair (stair zigzag) and the Saltrain Gate Yard (crate arc) - watcher memory written on the body (MARA REMEMBERS: WEST ? 45%), vision beam dies in the rain curtain: 12 rounds x 32
 tide charts = 384 levels, 1,536 named wardens, 1,152 medals, 20 cover
 kinds. Every warden telegraphs on the board — a guard strip on the top board edge (all four wardens: name, WARY %,
 state, next-turn timer) — one detection plate per scene (headline merged with cools 76% -> 18% meter + look-away forecast) — and a move

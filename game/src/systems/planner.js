@@ -138,3 +138,18 @@ export function sideViewScene(){
 export function sideViewLine(){
   return sideViewMemory('MARA','WEST ?','45') + ' | ' + sideViewScene()[0];
 }
+
+// r20 four places: each shot is a DIFFERENT side-view place with its
+// own route geometry - quay gangplank, vault floor, stair zigzag,
+// gate-yard crate arc. Kills the r19 'same room repainted' verdict.
+export function sidePlaces(){
+  return [
+    ['THE INK QUAY','pier run -> gangplank up to the ferry gate'],
+    ['THE CUSTOMS VAULT','vault floor -> smoke -> iron gate'],
+    ['THE SMUGGLERS STAIR','stair zigzag up through the skylight rain'],
+    ['THE SALTRAIN GATE YARD','crate arc -> tide gate'],
+  ];
+}
+export function sidePlacesLine(){
+  return sidePlaces().map(p=>p[0]+': '+p[1]).join(' | ');
+}

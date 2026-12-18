@@ -3,6 +3,7 @@
 // the board, bigger wardens/cones, no label wallpaper, rain shade readable.
 import { ROUNDS, LEVELS, TOTAL_WARDENS, MEDALS, COVER_KINDS, TOOLS } from './data.js';
 import { drawFloor, drawInhabited, drawCover } from './world/floor.js';
+import { quayBackdrop, vaultBackdrop, stairBackdrop, gateYardBackdrop } from './world/places.js';
 import { drawCone, drawRainShade } from './fx/cones.js';
 import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './actors/figures.js';
 import { plate, text, chip, meter } from './hud/plates.js';
@@ -506,8 +507,8 @@ function sideGhost(x,ground){
   g.fillText('?',x,ground-44);
   text(g,'GHOST \u00b7 3.2s',x,ground+28,15,'#ff8a7a','center',800);
 }
-function sidePrints(x0,x1,y,n){
-  for(let i=0;i<n;i++){ const fx=x0+(x1-x0)*i/(n-1), fy=y+(i%2?7:-7);
+function sidePrints(x0,x1,y,n,labelDx=-110,labelDy=-72,slope=0){
+  for(let i=0;i<n;i++){ const fx=x0+(x1-x0)*i/(n-1), fy=y+(fx-x0)*slope+(i%2?7:-7);
     g.fillStyle='rgba(205,245,242,.97)';
     g.beginPath(); g.ellipse(fx,fy,20,9,0,0,7); g.fill();
     g.strokeStyle='rgba(16,80,74,.95)'; g.lineWidth=2.4; g.stroke();
@@ -516,11 +517,11 @@ function sidePrints(x0,x1,y,n){
   const label='BACKWARDS PRINTS -$40';
   g.font='800 16px Georgia,serif';
   const w=g.measureText(label).width+28;
-  g.fillStyle='rgba(40,8,6,.92)'; g.beginPath(); g.roundRect((x0+x1)/2-w/2-110,y-72,w,32,8); g.fill();
+  g.fillStyle='rgba(40,8,6,.92)'; g.beginPath(); g.roundRect((x0+x1)/2-w/2+labelDx,y+labelDy,w,32,8); g.fill();
   g.strokeStyle='#ff5a4d'; g.lineWidth=2.4; g.stroke();
-  text(g,label,(x0+x1)/2-110,y-56,16,'#ffd9d2','center',800);
+  text(g,label,(x0+x1)/2+labelDx,y+labelDy+16,16,'#ffd9d2','center',800);
 }
-function sideRoute(pts,label){
+function sideRoute(pts,label,labelDx=-90){
   g.strokeStyle='#39e6a3'; g.lineWidth=7; g.lineCap='round'; g.setLineDash([16,11]);
   g.beginPath(); g.moveTo(pts[0][0],pts[0][1]);
   for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]);
@@ -532,9 +533,9 @@ function sideRoute(pts,label){
   });
   g.font='800 15px Georgia,serif';
   const w=g.measureText(label).width+24;
-  g.fillStyle='rgba(6,42,28,.94)'; g.beginPath(); g.roundRect(pts[0][0]-w/2-90,pts[0][1]+22,w,30,8); g.fill();
+  g.fillStyle='rgba(6,42,28,.94)'; g.beginPath(); g.roundRect(pts[0][0]-w/2+labelDx,pts[0][1]+22,w,30,8); g.fill();
   g.strokeStyle='#39e6a3'; g.lineWidth=2.2; g.stroke();
-  text(g,label,pts[0][0]-90,pts[0][1]+37,15,'#39e6a3','center',800);
+  text(g,label,pts[0][0]+labelDx,pts[0][1]+37,15,'#39e6a3','center',800);
 }
 function sideDesk(x,ground){
   g.fillStyle='#8a5a33'; g.fillRect(x-64,ground-74,128,74);
@@ -549,22 +550,22 @@ function sideDesk(x,ground){
   text(g,'CARRY $360 at risk',x,ground-18,15,'#ffb35c','center',800);
 }
 function sceneSideCover(){
-  header(6,22,'0:12.0',null,'NEAR MISS','#ffb35c');
-  const FY=sideBackdrop(1), ground=FY+64;
+  header(1,22,'0:12.0',null,'NEAR MISS','#ffb35c');
+  const FY=quayBackdrop(g,BX,BY,BW,BH), ground=FY+64;
   drawGate(g,BX+902,BY+330,true,1.85);
   sideDesk(BX+452,ground);
   sideGhost(BX+118,ground);
-  sidePrints(BX+180,BX+430,ground+34,6);
+  sidePrints(BX+180,BX+430,ground+34,6,-56);
   sideBeam(BX+392,ground-122,1,430,'WARY',BX+560);
   sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s',sideViewMemory('MARA','WEST ?','45').slice(5),45,'WARY');
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind 2.4s \u2192'); beamLabel(BX+710,ground-218);
   sideRunner(BX+712,ground,true,'YOU \u00b7 HIDDEN 18%');
-  sideRoute([[BX+742,ground+30],[BX+812,ground+18],[BX+884,ground-6]],'ROUTE \u00b7 shade 2.4s \u2192 GATE');
+  sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   footerCover();
 }
 function sceneSideSeen(){
-  header(8,64,'1:01.4',540,'SEEN','#ff6b5e');
-  const FY=sideBackdrop(2), ground=FY+64;
+  header(2,64,'1:01.4',540,'SEEN','#ff6b5e');
+  const FY=vaultBackdrop(g,BX,BY,BW,BH), ground=FY+64;
   drawGate(g,BX+902,BY+330,false,1.6);
   sideDesk(BX+150,ground);
   sideBeam(BX+504,ground-122,1,360,'SEEN',null);
@@ -581,19 +582,19 @@ function sceneSideSeen(){
   footer(1);
 }
 function sceneSideClatter(){
-  header(7,8,'0:58.4',0,'CLATTER','#ffd166');
-  const FY=sideBackdrop(3), ground=FY+64;
-  drawGate(g,BX+902,BY+330,true,1.6);
-  sideGhost(BX+128,ground);
+  header(8,8,'0:58.4',0,'CLATTER','#ffd166');
+  stairBackdrop(g,BX,BY,BW,BH);
+  drawGate(g,BX+934,BY+128,true,1.15);
+  sideGhost(BX+128,BY+492);
   g.strokeStyle='#ffd166'; g.lineWidth=4.4;
-  for(const r of [30,56,84]){ g.beginPath(); g.arc(BX+238,ground-60,r,0,7); g.stroke(); }
-  text(g,'CORK CLATTER -$25',BX+238,ground-172,17,'#ffd166','center',800);
-  sidePrints(BX+190,BX+400,ground+34,5);
-  sideBeam(BX+446,ground-122,-1,300,'SEARCHING',null);
-  sideWatcher(BX+520,ground,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
-  rainCurtain(BX+640,250,'RAIN SHADE \u00b7 wind 3.8s \u2192');
-  sideRunner(BX+748,ground,true,'YOU \u00b7 HIDDEN 9%');
-  sideRoute([[BX+778,ground+30],[BX+846,ground+14],[BX+898,ground-8]],'ROUTE \u00b7 shade \u2192 GATE');
+  for(const r of [30,56,84]){ g.beginPath(); g.arc(BX+252,BY+424,r,0,7); g.stroke(); }
+  text(g,'CORK CLATTER -$25',BX+252,BY+322,17,'#ffd166','center',800);
+  sidePrints(BX+196,BX+420,BY+452,5,30,-96,-0.33);
+  sideBeam(BX+452,BY+218,-1,290,'SEARCHING',null);
+  sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
+  rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind 3.8s \u2192');
+  sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN 9%');
+  sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
   forecastPlate('clatter');
   drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
     ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
@@ -601,7 +602,7 @@ function sceneSideClatter(){
 }
 function sceneSideRecovery(){
   header(12,18,'2:04.7',720,'COOLING','#39e6a3');
-  const FY=sideBackdrop(4), ground=FY+64;
+  const FY=gateYardBackdrop(g,BX,BY,BW,BH), ground=FY+64;
   drawGate(g,BX+902,BY+330,true,1.75);
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+410,ground+34,6);
@@ -609,7 +610,7 @@ function sceneSideRecovery(){
   sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','REMEMBERS: WEST ?',38,'SEARCHING');
   rainCurtain(BX+570,290,'RAIN SHADE \u00b7 cools 76%\u219218%'); beamLabel(BX+715,ground-218);
   sideRunner(BX+724,ground,true,'YOU \u00b7 COOLING 18%');
-  sideRoute([[BX+754,ground+30],[BX+824,ground+16],[BX+892,ground-8]],'ROUTE \u00b7 rain 6s \u2192 GATE');
+  sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
   forecastPlate('recovery');
   drawGuardStrip([['MARA',38,'SEARCHING','away 2.6s'],['TOLL',24,'CALM','turns 3.4s'],
     ['VESK',16,'CALM','away 4.1s'],['ODILE',6,'CALM','turns 4.8s']]);
