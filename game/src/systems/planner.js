@@ -282,3 +282,14 @@ export function heroSheet(){
   return ['hero cover one level','watcher 1.18x runner 1.62x','HIDE stack 1.22x gate 1.95','sentence 32px verbs 23px','bright floor HIDE kept'];
 }
 export function heroSheetLine(){ return heroSheet().join(' | '); }
+
+// r33 text-overlap trim (VM55 r32 loss call: text overlaps play
+// area, cones/cover harder at a glance): hero scale kept, painted
+// verbs re-anchored clear of watcher/ghost/beam with per-anchor
+// text offsets, chest badge + feet name smaller and lifted clear
+// of prints/footer, duplicate runner floor label cut (HIDE crate
+// + chain verb already say hidden/cooling).
+export function textTrim(){
+  return ['verbs clear of watcher','badge name smaller lifted','runner floor label cut','hero scale kept','bright floor HIDE kept'];
+}
+export function textTrimLine(){ return textTrim().join(' | '); }

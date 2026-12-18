@@ -412,20 +412,21 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.strokeStyle='#ffd166'; g.lineWidth=2.6; g.strokeRect(lx-13,ly-18,26,36);
   // r26: diagonal memory sash CUT (duplicated chain BELIEVES verb,
   // biggest clutter). Belief stays on body as one small chest badge.
-  g.font='800 15px Georgia,serif';
-  const mw=g.measureText(memory).width+22;
+  g.font='800 14px Georgia,serif';
+  const mw=g.measureText(memory).width+18;
   g.fillStyle='rgba(255,243,214,.97)';
   g.beginPath(); g.roundRect(x-mw/2,top+112,mw,27,8); g.fill();
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#c9a24d'; g.lineWidth=3; g.stroke();
-  text(g,memory,x,top+126,15,'#7a1f1f','center',800);
+  text(g,memory,x,top+126,14,'#7a1f1f','center',800);
   // suspicion arc over the hat + name at feet
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
   // r26: state word above hat cut - cause sentence carries it
   // r27: name painted on the floorboards, no plate
-  g.font='800 17px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+30/scale);
-  g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+28/scale);
+  // r33: name lifted to ground+14, clear of prints row + footer
+  g.font='800 15px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+16/scale);
+  g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+14/scale);
   g.restore();
   return {lx,ly};
 }
@@ -485,9 +486,11 @@ function sideRunner(x,ground,hidden,label,scale=1.38){
   g.strokeStyle='#31456e'; g.lineWidth=1.5;
   for(let i=0;i<4;i++){ g.beginPath(); g.moveTo(-7,-8+i*7); g.lineTo(7,-8+i*7); g.stroke(); }
   g.fillStyle='#ffd166'; g.fillRect(-15,-20,30,6); g.restore();
-  g.font='800 16px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,ground+30/scale);
-  g.fillStyle=hidden?'#a7ffc9':'#ffd166'; g.fillText(label,x,ground+28/scale);
+  // r33: duplicate floor label cut on hidden/cooling shots (HIDE
+  // crate + chain verb say it); kept only where state is the news
+  if(label){ g.font='800 15px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,ground+16/scale);
+  g.fillStyle=hidden?'#a7ffc9':'#ffd166'; g.fillText(label,x,ground+14/scale); }
   g.restore();
 }
 function sideGhost(x,ground){
@@ -611,17 +614,17 @@ function drawCausalLoop(kind, anchors, verbPx=20){
   // mass near the cone. Rings + arrows still carry the loop order.
   const skipVerb={cover:1,recovery:1,seen:0,clatter:1}[kind];
   steps.forEach((st,i)=>{
-    const [x,y,side]=anchors[i];
+    const [x,y,side,dx=0,dy=0]=anchors[i]; // r33 per-anchor text offset
     g.font=`800 ${verbPx}px Georgia,serif`;
     const w=g.measureText(st.verb).width;
-    const tx=side<0?x-30-w:side>0?x+30:x-w/2;
+    const tx=(side<0?x-30-w:side>0?x+30:x-w/2)+dx, ty=y+dy;
     if(i!==skipVerb){
       // painted verb: ink shadow pass, cream paint pass, brush underline
       g.textAlign='left'; g.textBaseline='middle';
-      g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,y+2);
-      g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,y);
+      g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,ty+2);
+      g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,ty);
       g.strokeStyle='rgba(255,209,102,.85)'; g.lineWidth=4; g.lineCap='round';
-      g.beginPath(); g.moveTo(tx+2,y+15); g.lineTo(tx+w-2,y+13); g.stroke();
+      g.beginPath(); g.moveTo(tx+2,ty+15); g.lineTo(tx+w-2,ty+13); g.stroke();
     }
     // numbered chalk ring pinned on the object
     g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,21,0,7); g.fill();
@@ -681,12 +684,12 @@ function sceneSideCover(){
   sideBeam(BX+392,ground-144,1,430,'WARY',BX+560);
   sideWatcher(BX+308,ground,1,'MARA \u00b7 looks away 1.4s','REMEMBERS: WEST ?',45,'WARY','#b44bf0',1.18);
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
-  sideRunner(BX+712,ground,true,'YOU \u00b7 HIDDEN',1.62);
+  sideRunner(BX+712,ground,true,'',1.62);
   drawCauseSentence('cover',BX+26,BY+86,'left',32);
   sideRoute([[BX+754,ground+30],[BX+812,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   drawGate(g,BX+888,BY+312,true,1.95);
   sideCover(BX+580,ground,'HIDE',1.22);
-  drawCausalLoop('cover',[[BX+295,ground-24,-1],[BX+308,ground-232,1],[BX+118,ground-150,1],[BX+712,ground-286,-1]],23);
+  drawCausalLoop('cover',[[BX+295,ground-24,-1,0,-8],[BX+308,ground-232,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-286,-1,0,-18]],21);
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
 }
@@ -704,7 +707,7 @@ function sceneSideSeen(){
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN \u2014 RUN');
   drawCauseSentence('seen',BX+26,BY+118);
   sideCover(BX+700,ground,'HIDE');
-  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+900,ground-300,-1],[BX+620,ground-252,-1],[BX+830,ground-252,-1]]);
+  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+900,ground-300,-1,0,-52],[BX+620,ground-252,-1,0,-44],[BX+830,ground-252,-1,0,-44]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -719,11 +722,11 @@ function sceneSideClatter(){
   sideBeam(BX+452,BY+218,-1,290,'SEARCHING',null);
   sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind slides it \u2192');
-  sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN');
+  sideRunner(BX+762,BY+262,true,'');
   drawCauseSentence('clatter',BX+26,BY+104);
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
   sideCover(BX+648,BY+262);
-  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1],[BX+762,BY+96,-1]]);
+  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1,0,64],[BX+762,BY+96,-1,0,-10]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -736,11 +739,11 @@ function sceneSideRecovery(){
   sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','REMEMBERS: WEST ?',38,'SEARCHING');
   rainCurtain(BX+570,290,'RAIN SHADE \u00b7 it cools you');
   drawGate(g,BX+902,BY+330,true,1.75);
-  sideRunner(BX+712,ground,true,'YOU \u00b7 COOLING');
+  sideRunner(BX+712,ground,true,'');
   drawCauseSentence('recovery',BX+26,BY+118);
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
   sideCover(BX+600,ground);
-  drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+712,ground-252,-1]]);
+  drawCausalLoop('recovery',[[BX+295,ground-24,-1,0,-8],[BX+330,ground-196,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-252,-1,0,-18]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
   text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);
