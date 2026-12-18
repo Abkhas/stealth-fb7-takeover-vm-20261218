@@ -21,13 +21,13 @@ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 function header(round, alarm, time, loot, state, stateColor){
   plate(g,8,6,1016,30,'#0d1420','#c9a24d',5);
-  text(g,`ROUND ${round}/12  ${ROUNDS[round-1][0]}`,20,21,17,'#f3e5c3');
-  text(g,'THE SALTRAIN LEDGER',512,21,17,'#e8c46a','center',800);
-  text(g,`ALARM ${alarm}%`,700,21,16,alarm>30?'#ff8a7a':'#a7e8c3','center',800);
+  text(g,`ROUND ${round}/12`,20,21,19,'#f3e5c3','left',800);
+  text(g,'THE SALTRAIN LEDGER',512,21,19,'#e8c46a','center',800);
+  text(g,`ALARM ${alarm}%`,700,21,18,alarm>30?'#ff8a7a':'#a7e8c3','center',800);
   text(g,time,790,21,20,'#ffffff','center',800);
   if(loot!==null) text(g,`LOOT $${loot}`,878,21,16,'#ffd166','center',800); else text(g,'EXIT \u2192',878,21,18,'#39e6d0','center',800);
-  g.font='800 13px Georgia,serif';
-  chip(g,state,1016-(g.measureText(state).width+22),8,stateColor,'#10131c',13);
+  g.font='800 15px Georgia,serif';
+  chip(g,state,1016-(g.measureText(state).width+24),7,stateColor,'#10131c',15);
 }
 function footerCover(round=0,variant=16){
   // r16: planner merged into ONE thin line - priced options + outcome
@@ -37,8 +37,8 @@ function footerCover(round=0,variant=16){
   text(g,'MOVE',52,620,15,'#ffd166','center',800);
   movePlan(45).forEach((o,i)=>{
     const x=104+i*232;
-    text(g,`${o.key}  ${o.label}`,x+112,603,20,'#ffffff','center',800);
-    text(g,o.note,x+112,622,13,o.color,'center',800);
+    text(g,`${o.key}  ${o.label}`,x+112,602,22,'#ffffff','center',800);
+    text(g,o.note,x+112,622,14.5,o.color,'center',800);
     if(i<3){ g.strokeStyle='rgba(57,230,208,.4)'; g.lineWidth=1.4;
       g.beginPath(); g.moveTo(x+228,596); g.lineTo(x+228,624); g.stroke(); }
   });
@@ -55,7 +55,7 @@ function footerCover(round=0,variant=16){
 // unseen verdict, peak suspicion and the priced plan the search chose
 function drawSolverLine(round,variant,x,y){
   const label=solverLine(round,variant);
-  g.font='800 21px Georgia,serif'; g.textAlign='left'; g.textBaseline='middle';
+  g.font='800 23px Georgia,serif'; g.textAlign='left'; g.textBaseline='middle';
   const w=g.measureText(label).width;
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,y+2);
   g.fillStyle='#ffd166'; g.fillText(label,x,y);
@@ -398,9 +398,9 @@ function rainCurtain(x,w,label){
   // r42: SAFE pill kept from r41 on the restored r30 curtain - one
   // glance word for where safety is, nothing else added
   if(safePillRestore().length){
-    g.font='800 21px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
-    const st='SAFE IN RAIN', sw=g.measureText(st).width+30;
-    g.fillStyle='rgba(6,42,38,.96)'; g.beginPath(); g.roundRect(x+w/2-sw/2,BY+132,sw,36,10); g.fill();
+    g.font='800 25px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+    const st='SAFE IN RAIN', sw=g.measureText(st).width+34;
+    g.fillStyle='rgba(6,42,38,.96)'; g.beginPath(); g.roundRect(x+w/2-sw/2,BY+128,sw,42,11); g.fill();
     g.strokeStyle='#39e6a3'; g.lineWidth=3; g.stroke();
     g.fillStyle='#a7ffc9'; g.fillText(st,x+w/2,BY+150);
   }
@@ -439,22 +439,22 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0'){
   g.strokeStyle='#ffd166'; g.lineWidth=2.6; g.strokeRect(lx-13,ly-18,26,36);
   // r26: diagonal memory sash CUT (duplicated chain BELIEVES verb,
   // biggest clutter). Belief stays on body as one small chest badge.
-  g.font='800 15px Georgia,serif';
+  g.font='800 16px Georgia,serif';
   const mw=g.measureText(memory).width+22;
   g.fillStyle='rgba(255,243,214,.97)';
   g.beginPath(); g.roundRect(x-mw/2,top+112,mw,27,8); g.fill();
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#c9a24d'; g.lineWidth=3; g.stroke();
-  text(g,memory,x,top+126,15,'#7a1f1f','center',800);
+  text(g,memory,x,top+126,16,'#7a1f1f','center',800);
   // suspicion arc over the hat + name at feet
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
   // r42: big painted state word kept from r38/r41 glance fix
-  g.font='800 31px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.font='800 37px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillStyle='rgba(6,8,14,.92)'; g.fillText(state,x+2,top-70);
   g.fillStyle=state==='SEEN'?'#ff6b5e':state==='WARY'?'#ffb35c':'#ffd166';
   g.fillText(state,x,top-72);
   // r27: name painted on the floorboards, no plate
-  g.font='800 17px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.font='800 19px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+30);
   g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+28);
   return {lx,ly};
@@ -514,7 +514,7 @@ function sideRunner(x,ground,hidden,label){
   g.strokeStyle='#31456e'; g.lineWidth=1.5;
   for(let i=0;i<4;i++){ g.beginPath(); g.moveTo(-7,-8+i*7); g.lineTo(7,-8+i*7); g.stroke(); }
   g.fillStyle='#ffd166'; g.fillRect(-15,-20,30,6); g.restore();
-  g.font='800 16px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.font='800 19px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,ground+30);
   g.fillStyle=hidden?'#a7ffc9':'#ffd166'; g.fillText(label,x,ground+28);
   g.restore();
@@ -598,7 +598,7 @@ function sideCover(x,ground,label='HIDE'){
   g.beginPath(); g.moveTo(x+14,ground-140); g.lineTo(x+102,ground-140); g.stroke();
   g.beginPath(); g.moveTo(x+116,ground-80); g.lineTo(x+198,ground-80); g.stroke();
   // HIDE painted on the big crate, cream paint + ink shadow
-  g.font='800 24px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.font='800 29px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+60,ground-37);
   g.fillStyle='#fff3d6'; g.fillText(label,x+58,ground-39);
   // eye-slash mark over the word: unseen here
@@ -639,7 +639,7 @@ function drawCausalLoop(kind, anchors){
   const skipVerb={cover:1,recovery:1,seen:0,clatter:1}[kind];
   steps.forEach((st,i)=>{
     const [x,y,side]=anchors[i];
-    g.font='800 20px Georgia,serif';
+    g.font='800 22px Georgia,serif';
     const w=g.measureText(st.verb).width;
     const tx=side<0?x-30-w:side>0?x+30:x-w/2;
     if(i!==skipVerb){
@@ -686,7 +686,7 @@ function drawCauseSentence(kind,x,y,align='left'){
   // r27: sentence painted on the wall - ink shadow + cream paint +
   // brush underline, no HUD plate behind it
   const label=causeSentence(kind);
-  g.font='italic 800 27px Georgia,serif';
+  g.font='italic 800 30px Georgia,serif';
   const w=g.measureText(label).width;
   const tx=align==='left'?x:x-w;
   g.textAlign='left'; g.textBaseline='middle';
@@ -702,7 +702,7 @@ function sceneSideCover(){
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+430,ground+34,6,-56,-72,0,false);
   sideBeam(BX+392,ground-122,1,430,'WARY',BX+560);
-  sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s','REMEMBERS: WEST ?',45,'WARY');
+  sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s','BELIEVES WEST',45,'WARY');
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
   sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('cover',BX+26,BY+82);
@@ -720,7 +720,7 @@ function sceneSideSeen(){
   drawGate(g,BX+902,BY+330,false,1.6);
   sideDesk(BX+150,ground);
   sideBeam(BX+504,ground-122,1,360,'SEEN',null);
-  sideWatcher(BX+430,ground,1,'TOLL \u00b7 break line!','REMEMBERS: EAST !',100,'SEEN','#3f6fb5');
+  sideWatcher(BX+430,ground,1,'TOLL \u00b7 break line!','BELIEVES EAST',100,'SEEN','#3f6fb5');
   // lint smoke cloud swallowing the beam end
   for(let i=0;i<26;i++){ const cx=BX+800+((i*53)%130)-65, cy=ground-150+((i*71)%150);
     g.fillStyle=`rgba(230,238,245,${0.16+((i*29)%30)/100})`;
@@ -742,7 +742,7 @@ function sceneSideClatter(){
   for(const r of [30,56,84]){ g.beginPath(); g.arc(BX+252,BY+424,r,0,7); g.stroke(); }
   sidePrints(BX+196,BX+420,BY+452,5,30,-96,-0.33,false);
   sideBeam(BX+452,BY+218,-1,290,'SEARCHING',null);
-  sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
+  sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','BELIEVES GHOST',62,'SEARCHING');
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind slides it \u2192');
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('clatter',BX+26,BY+104);
@@ -759,7 +759,7 @@ function sceneSideRecovery(){
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+410,ground+34,6,-110,-72,0,false);
   sideBeam(BX+404,ground-122,1,420,'SEARCHING',BX+570);
-  sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','REMEMBERS: WEST ?',38,'SEARCHING');
+  sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','BELIEVES WEST',38,'SEARCHING');
   rainCurtain(BX+570,290,'RAIN SHADE \u00b7 it cools you');
   drawGate(g,BX+902,BY+330,true,1.75);
   sideRunner(BX+712,ground,true,'YOU \u00b7 COOLING');
