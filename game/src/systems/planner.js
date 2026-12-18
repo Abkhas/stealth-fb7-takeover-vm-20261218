@@ -8,9 +8,9 @@ export function movePlan(waryPct = 45){
   const bank = bankOutcome(waryPct), decoy = decoyOutcome(waryPct);
   const wait = waitOutcome(76, 18, 2.4), carry = carryOutcome();
   return [
-    { key: 1, label: `BANK $${bank.value}`, note: `safe \u00b7 bell WARY +15%`, color: '#39e6a3' },
+    { key: 1, label: `BANK $${bank.value}`, note: `safe \u00b7 bell rings, she turns`, color: '#39e6a3' },
     { key: 2, label: `DECOY -$${decoy.price}`, note: `MARA chases ghost ${decoy.followSec.toFixed(1)}s`, color: '#ff8a7a' },
-    { key: 3, label: 'WAIT 2.4s', note: `seen ${wait.seenNow}% \u2192 ${wait.seenAfter}%`, color: '#39e6d0' },
+    { key: 3, label: 'WAIT 2.4s', note: `rain cools you, unseen`, color: '#39e6d0' },
     { key: 4, label: `CARRY $${carry.value}`, note: `catch loses $${carry.atRisk}`, color: '#ffb35c' },
   ];
 }
@@ -191,25 +191,25 @@ export function pricedFooterLine(waryPct=45){
 // bought, % cooled), drawn as numbered badges ON the scene objects.
 export function causalLoop(kind){
   if(kind==='seen') return [
-    { verb:'SEEN 100%', feeds:'smoke' },
+    { verb:'SHE SEES YOU', feeds:'smoke' },
     { verb:'SMOKE -$150', feeds:'line broken' },
     { verb:'LINE BROKEN 3.0s', feeds:'cools' },
-    { verb:'COOLS 76%\u219218%', feeds:'gate' } ];
+    { verb:'YOU COOL IN RAIN', feeds:'gate' } ];
   if(kind==='clatter') return [
     { verb:'CORK -$25', feeds:'turns' },
     { verb:'MARA TURNS', feeds:'ghost' },
     { verb:'PRINTS -$40 \u2192 GHOST', feeds:'hidden' },
-    { verb:'HIDDEN 9%', feeds:'gate' } ];
+    { verb:'YOU STAY HIDDEN', feeds:'gate' } ];
   if(kind==='recovery') return [
     { verb:'PRINTS -$40', feeds:'believes west' },
     { verb:'BELIEVES WEST ?', feeds:'searches wrong' },
     { verb:'SEARCHES WRONG 3.2s', feeds:'cools' },
-    { verb:'COOLS 76%\u219218%', feeds:'gate' } ];
+    { verb:'YOU COOL IN RAIN', feeds:'gate' } ];
   return [
     { verb:'PRINTS -$40', feeds:'believes west' },
     { verb:'BELIEVES WEST ?', feeds:'chases ghost' },
     { verb:'CHASES GHOST 3.2s', feeds:'cools' },
-    { verb:'COOLS 76%\u219218%', feeds:'gate' } ];
+    { verb:'YOU COOL IN RAIN', feeds:'gate' } ];
 }
 export function causalLoopLine(kind){
   return causalLoop(kind).map((s,i)=>`${i+1} ${s.verb}`).join(' \u2192 ');
@@ -223,3 +223,16 @@ export function sheetDeclutter(){
   return ['forecast board cut','guard strip cut','timer on name plate','chain badges enlarged','beam alpha .66'];
 }
 export function sheetDeclutterLine(){ return sheetDeclutter().join(' | '); }
+
+// r25 cause sentences: feedback as an in-shot sentence a player
+// reads as story, not a numeric plate - INKPAW grammar ("NEAR MISS
+// - shade saved you"). One sentence per place, painted in scene.
+export function causeSentence(kind){
+  if(kind==='seen') return 'SEEN \u2014 smoke breaks her line, run';
+  if(kind==='clatter') return 'cork heard, not seen \u2014 MARA turns wrong';
+  if(kind==='recovery') return 'she searches west \u2014 the rain cools you';
+  return 'NEAR MISS \u2014 rain saved you \u2014 MARA WARY';
+}
+export function causeSentenceLine(){
+  return ['cover','seen','clatter','recovery'].map(causeSentence).join(' | ');
+}

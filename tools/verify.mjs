@@ -4,7 +4,7 @@ import { coolSuspicion, stateFor, suspicionRate } from '../game/src/systems/dete
 import { lookAwayIn, turnsIn, forecastLine } from '../game/src/systems/patrol.js';
 import { bankOutcome, carryOutcome, waitOutcome } from '../game/src/systems/economy.js';
 import { DECOY_PRICE, MARA_FOLLOW_SEC, backwardsPrints, maraFollowGhostIn, decoyOutcome, printToeAngle } from '../game/src/systems/belief.js';
-import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine, detectionPlate, detectionPlateLine, thinPlannerLine, floorBannerLine, sceneMachinery, sceneMachineryLine, proofStripLine, sheetComposition, sideViewMemory, sideViewScene, sideViewLine, sidePlaces, sidePlacesLine, nextMoveForecast, nextMoveForecastLine, paintedForecast, paintedForecastLine, pricedFooterLine, causalLoop, causalLoopLine, sheetDeclutter, sheetDeclutterLine } from '../game/src/systems/planner.js';
+import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine, detectionPlate, detectionPlateLine, thinPlannerLine, floorBannerLine, sceneMachinery, sceneMachineryLine, proofStripLine, sheetComposition, sideViewMemory, sideViewScene, sideViewLine, sidePlaces, sidePlacesLine, nextMoveForecast, nextMoveForecastLine, paintedForecast, paintedForecastLine, pricedFooterLine, causalLoop, causalLoopLine, sheetDeclutter, sheetDeclutterLine, causeSentence, causeSentenceLine } from '../game/src/systems/planner.js';
 import { inRainShade, shadeArrivesIn, windShoveIn, bandXAfterWind, bandCutsCone, seenInsideBandSlice, WIND_STEP } from '../game/src/systems/weather.js';
 let passed = 0, worstPeak = 0;
 for (let r = 0; r < ROUNDS.length; r++) for (let v = 0; v < VARIANTS; v++) {
@@ -36,7 +36,7 @@ if (Math.abs(printToeAngle(0) - Math.PI) > 1e-9) throw new Error('toes point bac
 if (maraFollowGhostIn(0) !== 3.2 || maraFollowGhostIn(9) !== 0) throw new Error('follow timer');
 if (!decoyOutcome(45).line.includes('-$40')) throw new Error('decoy priced');
 if (movePlan(45).length !== 4 || movePlan(45)[1].label !== 'DECOY -$40') throw new Error('planner options');
-if (!movePlannerLine(45).includes('BANK $180') || !movePlannerLine(45).includes('76%')) throw new Error('planner line');
+if (!movePlannerLine(45).includes('BANK $180') || !movePlannerLine(45).includes('rain cools you')) throw new Error('planner line');
 if (!timerChips('MARA',45,1.4,2.0)[0].includes('LOOKS AWAY 1.4s')) throw new Error('look-away chip');
 if (timerChips('MARA',45,1.4,2.0).length !== 1 || !timerChips('MARA',45,1.4,2.0)[0].includes('seen 18%')) throw new Error('one forecast chip');
 const strip = guardStrip([['MARA',45,'WARY','away 1.4s'],['TOLL',22,'CALM','turns 3.1s'],['VESK',31,'SEARCHING','away 1.8s'],['ODILE',9,'CALM','turns 4.0s']]);
@@ -75,9 +75,14 @@ if (!paintedForecastLine('cover').includes('looks away 1.4s')) throw new Error('
 if (!pricedFooterLine(45).includes('BANK $180') || !pricedFooterLine(45).includes('CARRY $360')) throw new Error('priced footer');
 for (const k of ['cover','seen','clatter','recovery']) {
   const loop = causalLoop(k);
-  if (loop.length !== 4 || !loop[3].verb.includes('76%') && k!=='clatter') throw new Error('causal loop '+k);
+  if (loop.length !== 4 || loop.some(x=>x.verb.includes('%'))) throw new Error('causal loop words '+k);
   if (!loop.some(s=>s.verb.includes('-$'))) throw new Error('loop priced first verb '+k);
 }
-if (!causalLoopLine('cover').includes('PRINTS -$40') || !causalLoopLine('cover').includes('CHASES GHOST 3.2s') || !causalLoopLine('cover').includes('COOLS 76%')) throw new Error('cover causal chain');
+if (!causalLoopLine('cover').includes('PRINTS -$40') || !causalLoopLine('cover').includes('CHASES GHOST 3.2s') || !causalLoopLine('cover').includes('YOU COOL IN RAIN')) throw new Error('cover causal chain');
 if (sheetDeclutter().length !== 5 || !sheetDeclutterLine().includes('guard strip cut')) throw new Error('r24 declutter');
-console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer, almanac 6 mechanics, detection floor banner + thin merged planner/strip, r19 side-view single cover scene, memory sash on watcher body, beam dies in rain curtain, r20 four side places quay/vault/stair/gate-yard route geometry per shot, r22 painted forecast board words only, priced options in footer, r23 interlock causal loop prints->belief->ghost->cools, r24 declutter forecast/guard-strip cut chain+beam contrast`);
+for (const k of ['cover','seen','clatter','recovery']) {
+  const c = causeSentence(k);
+  if (c.includes('%') || c.length < 20) throw new Error('cause sentence '+k);
+}
+if (!causeSentenceLine().includes('rain saved you') || !causeSentenceLine().includes('cork heard, not seen')) throw new Error('cause lines');
+console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer, almanac 6 mechanics, detection floor banner + thin merged planner/strip, r19 side-view single cover scene, memory sash on watcher body, beam dies in rain curtain, r20 four side places quay/vault/stair/gate-yard route geometry per shot, r22 painted forecast board words only, priced options in footer, r23 interlock causal loop prints->belief->ghost->cools, r24 declutter forecast/guard-strip cut chain+beam contrast, r25 cause sentences replace numeric plates gate after curtain`);

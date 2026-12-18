@@ -9,7 +9,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -420,7 +420,7 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#9333d6'){
   // suspicion arc over the hat + name at feet
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
-  text(g,`${pct}%`,x,top-56,27,state==='SEEN'?'#ff8a7a':'#ffb35c','center',800);
+  text(g,state,x,top-56,21,state==='SEEN'?'#ff8a7a':'#ffb35c','center',800);
   g.font='800 17px Georgia,serif';
   const nw=g.measureText(name).width+26;
   g.fillStyle='rgba(8,11,18,.92)'; g.beginPath(); g.roundRect(x-nw/2,ground+14,nw,28,7); g.fill();
@@ -448,7 +448,7 @@ function sideBeam(x,y,dir,len,state,curtainX){
     g.restore();
     g.strokeStyle='#ff7a1a'; g.lineWidth=7; g.lineCap='round';
     g.beginPath(); g.moveTo(curtainX+3,y-46); g.lineTo(curtainX+3,y+58); g.stroke();
-    const label='BEAM DIES IN RAIN 82%\u219218%';
+    const label='the rain swallows her beam';
     g.font='800 16px Georgia,serif';
     const w=g.measureText(label).width+28;
     g.fillStyle='rgba(90,40,4,.95)'; g.beginPath(); g.roundRect(curtainX+150-w/2,y-96,w,32,8); g.fill();
@@ -457,7 +457,7 @@ function sideBeam(x,y,dir,len,state,curtainX){
   }
 }
 function beamLabel(cx,y){
-  const label='BEAM DIES IN RAIN 82%\u219218%';
+  const label='the rain swallows her beam';
   g.font='800 16px Georgia,serif';
   const w=g.measureText(label).width+28;
   g.fillStyle='rgba(90,40,4,.97)'; g.beginPath(); g.roundRect(cx-w/2,y,w,32,8); g.fill();
@@ -544,7 +544,7 @@ function sideDesk(x,ground){
   for(let i=0;i<3;i++){ g.beginPath(); g.moveTo(x-36,ground-89+i*7); g.lineTo(x+20,ground-89+i*7); g.stroke(); }
   g.fillStyle='#ffd166'; g.beginPath(); g.arc(x+46,ground-84,12,Math.PI,0); g.fill();
   g.fillRect(x+32,ground-84,28,5);
-  text(g,'BANK $180 \u00b7 bell +15%',x,ground-40,16,'#ffd166','center',800);
+  text(g,'BANK $180 \u00b7 bell rings',x,ground-40,16,'#ffd166','center',800);
   text(g,'CARRY $360 at risk',x,ground-18,15,'#ffb35c','center',800);
 }
 
@@ -605,18 +605,30 @@ function forecastSign(x,y,kind){
   text(g,f.forecast,w/2,45,21,'#fff6df','center',800);
   g.restore();
 }
+function drawCauseSentence(kind,x,y,align='left'){
+  const label=causeSentence(kind);
+  g.font='italic 800 24px Georgia,serif';
+  const w=g.measureText(label).width;
+  const tx=align==='left'?x:x-w;
+  g.fillStyle='rgba(6,10,18,.72)';
+  g.beginPath(); g.roundRect(tx-14,y-19,w+28,38,10); g.fill();
+  g.strokeStyle='rgba(255,209,102,.85)'; g.lineWidth=2; g.stroke();
+  g.fillStyle='#fff3d6'; g.textAlign='left'; g.textBaseline='middle';
+  g.fillText(label,tx,y+1);
+}
 function sceneSideCover(){
   header(1,22,'0:12.0',null,'NEAR MISS','#ffb35c');
   const FY=quayBackdrop(g,BX,BY,BW,BH), ground=FY+64;
-  drawGate(g,BX+902,BY+330,true,1.85);
   sideDesk(BX+452,ground);
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+430,ground+34,6,-56,-72,0,false);
   sideBeam(BX+392,ground-122,1,430,'WARY',BX+560);
-  sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s',sideViewMemory('MARA','WEST ?','45').slice(5),45,'WARY');
-  rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind 2.4s \u2192'); beamLabel(BX+710,ground-218);
-  sideRunner(BX+712,ground,true,'YOU \u00b7 HIDDEN 18%');
+  sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s','REMEMBERS: WEST ?',45,'WARY');
+  rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192'); beamLabel(BX+710,ground-218);
+  sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN');
+  drawCauseSentence('cover',BX+26,BY+82);
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
+  drawGate(g,BX+902,BY+330,true,1.85);
   drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+318,ground-196,1],[BX+118,ground-150,1],[BX+712,ground-162,-1]]);
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
@@ -632,7 +644,8 @@ function sceneSideSeen(){
   for(let i=0;i<26;i++){ const cx=BX+800+((i*53)%130)-65, cy=ground-150+((i*71)%150);
     g.fillStyle=`rgba(230,238,245,${0.16+((i*29)%30)/100})`;
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
-  sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN 100%');
+  sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN \u2014 RUN');
+  drawCauseSentence('seen',BX+26,BY+118);
   drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+800,ground-252,0],[BX+688,ground-122,-1],[BX+812,ground-162,1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
@@ -647,8 +660,9 @@ function sceneSideClatter(){
   sidePrints(BX+196,BX+420,BY+452,5,30,-96,-0.33,false);
   sideBeam(BX+452,BY+218,-1,290,'SEARCHING',null);
   sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
-  rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind 3.8s \u2192');
-  sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN 9%');
+  rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind slides it \u2192');
+  sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN');
+  drawCauseSentence('clatter',BX+26,BY+104);
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
   drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,1],[BX+128,BY+392,1],[BX+762,BY+160,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
@@ -657,13 +671,14 @@ function sceneSideClatter(){
 function sceneSideRecovery(){
   header(12,18,'2:04.7',720,'COOLING','#39e6a3');
   const FY=gateYardBackdrop(g,BX,BY,BW,BH), ground=FY+64;
-  drawGate(g,BX+902,BY+330,true,1.75);
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+410,ground+34,6,-110,-72,0,false);
   sideBeam(BX+404,ground-122,1,420,'SEARCHING',BX+570);
   sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','REMEMBERS: WEST ?',38,'SEARCHING');
-  rainCurtain(BX+570,290,'RAIN SHADE \u00b7 cools 76%\u219218%'); beamLabel(BX+715,ground-218);
-  sideRunner(BX+724,ground,true,'YOU \u00b7 COOLING 18%');
+  rainCurtain(BX+570,290,'RAIN SHADE \u00b7 it cools you'); beamLabel(BX+715,ground-218);
+  drawGate(g,BX+902,BY+330,true,1.75);
+  sideRunner(BX+712,ground,true,'YOU \u00b7 COOLING');
+  drawCauseSentence('recovery',BX+26,BY+118);
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
   drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+724,ground-162,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
