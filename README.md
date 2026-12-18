@@ -20,7 +20,7 @@ wet trail to a ghost for 3.2s while you slip the other way.
 Detection is always recoverable. Every level shows the full causal loop in-world - prints lie,
 belief flips, the watcher burns her timer on the ghost, you cool
 in the rain shade - with a second warden patrolling each place.
-Every level ends in a priced Next Move slate — three numbered options priced in seconds (SLIP 2.6s in rain, WAIT 2.4s shade slides, DECOY -$40 ghost 3.2s), a watch column naming both wardens with % and next-move timers, and a tricks row (cork -$25, prints -$40, chain -$30) — over a campaign rail of twelve round nodes, stars on cleared rounds, BOT 384/384, GRADE S.
+Every level ends in a priced Next Move slate — three numbered options priced in seconds (SLIP 2.6s in rain, WAIT 2.4s shade slides, DECOY -$40 ghost 3.2s), a watch column naming both wardens with % and next-move timers, and a tricks row (cork -$25, prints -$40, chain -$30) — over a campaign rail of twelve round nodes, stars on cleared rounds, BOT 384/384, GRADE S. The rain cover itself slides east on a timer (RAIN SLIDES pill, ghost trail of where the band was) — safe inside it, exposed when it leaves you; scene labels stay glance-clean because the slate carries the timers.
 
 Play: open `game/index.html`. WASD/arrows move, Shift tiptoe, E
 bank/take, 1-3 tools, R restart. Screenshots: `?shot=1..4`.

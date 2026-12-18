@@ -231,7 +231,7 @@ export function causeSentence(kind){
   if(kind==='seen') return 'SEEN \u2014 gate open, smoke breaks her line';
   if(kind==='clatter') return 'cork heard, not seen \u2014 gate bars her way';
   if(kind==='recovery') return 'she cranks the gate \u2014 the rain cools you';
-  return 'NEAR MISS \u2014 gate down, her route broken';
+  return 'NEAR MISS \u2014 rain cover slides, gate down';
 }
 export function causeSentenceLine(){
   return ['cover','seen','clatter','recovery'].map(causeSentence).join(' | ');
@@ -497,3 +497,16 @@ export function nextMoveBoardLine(kind){
     + ' | WATCH ' + b.watch.map(w => `${w[0]} ${w[1]}% ${w[2]}`).join(' · ')
     + ' | TRICKS ' + b.tricks;
 }
+
+// r61 declutter moving cover: INKPAW leg (pooled 0.400) cited
+// moving sun/shade originality + glance readability vs HUD
+// density. The rain band now states itself as moving cover in
+// one pill (RAIN SLIDES -> timer, ghost trail of where it was),
+// and scene labels the slate already carries are cut: guard
+// chips one line (timers live in the slate WATCH column),
+// belief bubble one row, GHOST/HIDE words cut, guards/player
+// bigger. Priced slate + campaign rail + footer kept.
+export function movingCover(){
+  return ['rain cover slides pill with timer','ghost trail prior band west','guard chip one line timers in watch slate','belief bubble one row decay bar','ghost hide words cut','guards player bigger'];
+}
+export function movingCoverLine(){ return movingCover().join(' | '); }

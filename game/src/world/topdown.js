@@ -132,20 +132,28 @@ export function topCover(g, x, y, w, h, kind, label) {
     g.moveTo(BX + x, BY + y); g.lineTo(BX + x + w, BY + y + h);
     g.moveTo(BX + x + w, BY + y); g.lineTo(BX + x, BY + y + h); g.stroke();
   }
-  if (label) {
-    // teal safe rim + HIDE painted on the cover itself
+  if (label !== undefined) {
+    // teal safe rim on the cover itself (r61 HIDE word cut)
     g.strokeStyle = '#39e6a3'; g.lineWidth = 5; g.lineCap = 'round';
     g.beginPath(); g.moveTo(BX + x + 4, BY + y - 4); g.lineTo(BX + x + w - 4, BY + y - 4); g.stroke();
-    // r58 dark backing so cone/route never muddles the word
-    g.fillStyle = 'rgba(8,11,18,.82)';
-    g.beginPath(); g.roundRect(BX + x + w / 2 - 52, BY + y + h / 2 - 19, 104, 38, 9); g.fill();
-    text(g, label, BX + x + w / 2, BY + y + h / 2, 26, '#fff3d6', 'center', 800);
+    if (label) text(g, label, BX + x + w / 2, BY + y + h / 2, 26, '#fff3d6', 'center', 800);
   }
 }
 
 export function rainShadeBand(g, x, w, slideLabel) {
   // moving shade: translucent teal band, rain streaks, SAFE pill,
   // wind arrow + slide timer - cover that moves, read at a glance
+  // r61 ghost trail: where the band was, fading west, chevrons
+  // pointing east - the cover visibly moves, no sentence needed
+  for (let i = 1; i <= 2; i++) {
+    g.fillStyle = `rgba(20,140,128,${0.20 - i * 0.07})`;
+    g.fillRect(BX + x - i * 74, BY + 18, 58, BH - 36);
+    g.strokeStyle = `rgba(11,110,93,${0.75 - i * 0.25})`; g.lineWidth = 6; g.lineCap = 'round';
+    const cx2 = BX + x - i * 74 + 29;
+    for (const cy2 of [150, 300, 450]) {
+      g.beginPath(); g.moveTo(cx2 - 13, cy2 - 20); g.lineTo(cx2 + 13, cy2); g.lineTo(cx2 - 13, cy2 + 20); g.stroke();
+    }
+  }
   const grad = g.createLinearGradient(BX + x, 0, BX + x + w, 0);
   grad.addColorStop(0, 'rgba(20,120,110,0)');
   grad.addColorStop(.16, 'rgba(20,140,128,.52)');
@@ -161,13 +169,14 @@ export function rainShadeBand(g, x, w, slideLabel) {
   const ay = BY + 48;
   g.beginPath(); g.moveTo(BX + x - 54, ay); g.lineTo(BX + x + w - 36, ay); g.stroke();
   g.beginPath(); g.moveTo(BX + x + w - 6, ay); g.lineTo(BX + x + w - 48, ay - 17); g.lineTo(BX + x + w - 48, ay + 17); g.closePath(); g.fill();
-  // r54: slide-timer label cut — arrow + SAFE pill say it bigger
-  g.font = '800 26px Georgia,serif';
-  const sw = g.measureText('SAFE IN RAIN').width + 32;
+  // r61 one pill states the moving-cover hook + its timer
+  const pill = `RAIN \u2192 ${slideLabel} \u00b7 SAFE`; // short: clears belief bubble + EXIT
+  g.font = '800 25px Georgia,serif';
+  const sw = g.measureText(pill).width + 32;
   g.fillStyle = 'rgba(6,42,38,.96)';
   g.beginPath(); g.roundRect(BX + x + w / 2 - sw / 2, BY + 92, sw, 44, 11); g.fill();
   g.strokeStyle = '#39e6a3'; g.lineWidth = 3; g.stroke();
-  text(g, 'SAFE IN RAIN', BX + x + w / 2, BY + 115, 26, '#a7ffc9', 'center', 800);
+  text(g, pill, BX + x + w / 2, BY + 115, 25, '#a7ffc9', 'center', 800);
 }
 
 export function topDesk(g, x, y) {

@@ -1,4 +1,7 @@
-// THE SALTRAIN LEDGER — r60 priced Next Move slate + watch + tricks.
+// THE SALTRAIN LEDGER — r61 declutter moving cover: rain slides
+// pill + ghost trail, one-line guard chips (timers in slate
+// WATCH), belief bubble one row, GHOST/HIDE words cut, bigger
+// guards/player. r60 priced Next Move slate + watch + tricks.
 // r59 campaign proof rail, footer full frame.
 // r58 label spacing, depth words kept.
 // r57 restore depth on r56 positions.
@@ -138,12 +141,12 @@ function sceneCover() {
   topCover(g, 90, 120, 150, 62, 'shelf');
   topCover(g, 110, 330, 140, 66, 'crates');
   topCover(g, 420, 90, 150, 60, 'barrels');
-  topCover(g, 580, 360, 150, 74, 'crates', 'HIDE');
+  topCover(g, 580, 360, 150, 74, 'crates', '');
   topDesk(g, 340, 385);
   // MARA's cone spears east and dies in the moving rain shade
   topCone(g, 470, 250, 0.12, 330, 'WARY');
   topCone(g, 180, 240, 1.35, 205, 'CALM', 'lantern');
-  rainShadeBand(g, 600, 240, 'slides → 2.4s');
+  rainShadeBand(g, 600, 240, '2.4s');
   sluiceGate(g, 340, 208, 92, 'DOWN', '3.2s');
   topExit(g, 928, 270, true);
   topGhost(g, 265, 385, true);
@@ -164,7 +167,7 @@ function sceneSeen() {
   topCover(g, 90, 110, 160, 62, 'shelf');
   topCover(g, 420, 380, 150, 66, 'crates');
   topCover(g, 700, 110, 140, 60, 'barrels');
-  topCover(g, 740, 360, 150, 74, 'crates', 'HIDE');
+  topCover(g, 740, 360, 150, 74, 'crates', '');
   topDesk(g, 90, 385); // r60 clear of slate
   
   topCone(g, 520, 230, 0.45, 300, 'SEEN', 'scent');
@@ -193,7 +196,7 @@ function sceneClatter() {
   topCover(g, 100, 380, 150, 66, 'crates');
   topCover(g, 560, 100, 150, 60, 'shelf');
   topCover(g, 130, 110, 140, 60, 'barrels');
-  topCover(g, 640, 350, 150, 74, 'crates', 'HIDE');
+  topCover(g, 640, 350, 150, 74, 'crates', '');
   topDesk(g, 455, 390); // r60 clear of slate + ODILE chip
   
   // cork clatter rings west; MARA turns wrong toward the ghost
@@ -203,7 +206,7 @@ function sceneClatter() {
   topPrints(g, 700, 470, 230, 340, 7);
   topCone(g, 520, 270, 2.75, 280, 'SEARCHING');
   topCone(g, 905, 355, 3.6, 155, 'CALM', 'listen');
-  rainShadeBand(g, 640, 220, 'slides → 3.8s');
+  rainShadeBand(g, 640, 220, '3.8s');
   sluiceGate(g, 480, 198, 132, 'DOWN', '2.1s', true);
   topExit(g, 928, 150, true);
   beliefBubble(g, 520, 270, 'BELIEVES GHOST ? 62%', 6.8, 62);
@@ -226,12 +229,12 @@ function sceneRecovery() {
   topCover(g, 90, 120, 150, 62, 'shelf');
   topCover(g, 430, 90, 150, 60, 'barrels');
   topCover(g, 110, 350, 140, 66, 'crates');
-  topCover(g, 610, 340, 150, 74, 'crates', 'HIDE');
+  topCover(g, 610, 340, 150, 74, 'crates', '');
   topDesk(g, 385, 380); // r60 clear of slate
   
   topCone(g, 480, 240, 0.1, 320, 'SEARCHING');
   topCone(g, 850, 395, 3.8, 185, 'CALM', 'scent'); // r60 chip clear of slate
-  rainShadeBand(g, 610, 240, 'slides → 2.4s');
+  rainShadeBand(g, 610, 240, '2.4s');
   sluiceGate(g, 360, 218, 122, 'DOWN', '2.6s');
   topExit(g, 928, 260, true);
   topGhost(g, 230, 385, true); // r60 clear of slate

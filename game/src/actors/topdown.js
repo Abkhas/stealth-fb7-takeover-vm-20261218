@@ -75,7 +75,7 @@ export function topCone(g, x, y, angle, len, state, style = 'watch') {
 }
 
 export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = false) {
-  const cx = BX + x, cy = BY + y, r = main ? 30 : 25;
+  const cx = BX + x, cy = BY + y, r = main ? 34 : 28; // r61 bigger guards
   g.fillStyle = 'rgba(40,26,12,.5)'; g.beginPath(); g.ellipse(cx + 5, cy + 10, r + 4, 12, 0, 0, 7); g.fill();
   // shoulders + coat disc, facing tick toward cone direction
   g.fillStyle = state === 'SEEN' ? '#c22a2a' : coat;
@@ -118,47 +118,44 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
     : state === 'WARY' ? '#ff7a00' : '#e8c46a'; g.lineWidth = 5; g.lineCap = 'round';
   g.beginPath(); g.arc(cx, cy, r + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct / 100); g.stroke();
-  // r57: depth restored — two-line chip (name/%/state over
-  // behaviour timer) at r56's clamped position; r56 one-line
-  // chip read as lost depth evidence at gate (avg 0.613->0.500)
+  // r61 one-line chip: behaviour timer now lives in the slate
+  // WATCH column, so the scene chip is name/%/state only
   const label = `${name} ${pct}% ${state}`;
-  g.font = '800 18px Georgia,serif';
-  const w = Math.max(g.measureText(label).width, g.measureText(timer).width) + 24;
-  const lx = Math.max(BX + 16, Math.min(BX + 992 - w, cx - w / 2)), ly = cy + r + 21; // r58 gap under suspicion arc
+  g.font = '800 19px Georgia,serif';
+  const w = g.measureText(label).width + 24;
+  const lx = Math.max(BX + 16, Math.min(BX + 992 - w, cx - w / 2)), ly = Math.min(cy + r + 20, BY + 428); // clear of slate
   g.fillStyle = 'rgba(8,11,18,.92)';
-  g.beginPath(); g.roundRect(lx, ly, w, 46, 7); g.fill();
+  g.beginPath(); g.roundRect(lx, ly, w, 30, 7); g.fill();
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
     : state === 'WARY' ? '#ff7a00' : '#e8c46a'; g.lineWidth = 2.6; g.stroke();
-  text(g, label, lx + w / 2, ly + 15, 18, '#ffffff', 'center', 800);
-  text(g, timer, lx + w / 2, ly + 35, 16, '#ffd166', 'center', 800);
+  text(g, label, lx + w / 2, ly + 16, 19, '#ffffff', 'center', 800);
 }
 
 export function beliefBubble(g, x, y, label, forgetSec = null, pct = 45) {
   const cx = BX + x, cy = BY + y;
   g.font = '800 17px Georgia,serif';
   const w = g.measureText(label).width + 28;
-  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2 + 42)), by = cy - 146; // r58 lifted, gap over guard chip/cone
-  const h = forgetSec === null ? 36 : 54;
+  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2 - 10)), by = cy - 146; // r58 lifted, gap over guard chip/cone
+  const h = 38; // r61 one row: label + forgets + decay bar inline
   g.fillStyle = 'rgba(255,243,214,.97)';
   g.beginPath(); g.roundRect(bx, by, w, h, 16); g.fill();
   g.strokeStyle = '#ff5a4d'; g.lineWidth = 3; g.stroke();
   g.beginPath(); g.arc(cx - 12, by + h + 12, 7, 0, 7); g.fill(); g.stroke();
   g.beginPath(); g.arc(cx - 5, by + h + 26, 4.5, 0, 7); g.fill(); g.stroke();
-  text(g, label, bx + w / 2, by + 17, 17, '#7a1f1f', 'center', 800);
+  text(g, label, bx + w / 2, by + 14, 17, '#7a1f1f', 'center', 800);
   if (forgetSec !== null) {
-    // memory decay: belief % drains to zero over forgetSec
-    text(g, `forgets in ${forgetSec.toFixed(1)}s`, bx + w / 2 - 34, by + 40, 14.5, '#a31f14', 'center', 800);
-    g.fillStyle = '#e8d9b8'; g.fillRect(bx + w / 2 + 22, by + 34, 62, 10);
-    g.fillStyle = '#ff5a4d'; g.fillRect(bx + w / 2 + 22, by + 34, 62 * pct / 100, 10);
+    text(g, `forgets ${forgetSec.toFixed(1)}s`, bx + w / 2 - 40, by + 30, 13.5, '#a31f14', 'center', 800);
+    g.fillStyle = '#e8d9b8'; g.fillRect(bx + w / 2 + 8, by + 25, 66, 9);
+    g.fillStyle = '#ff5a4d'; g.fillRect(bx + w / 2 + 8, by + 25, 66 * pct / 100, 9);
   }
 }
 
 export function topPlayer(g, x, y, hidden, label) {
   const cx = BX + x, cy = BY + y;
   g.strokeStyle = hidden ? '#39e6a3' : '#ffd166'; g.lineWidth = 4.6;
-  g.beginPath(); g.arc(cx, cy, 40, 0, 7); g.stroke();
+  g.beginPath(); g.arc(cx, cy, 44, 0, 7); g.stroke(); // r61 bigger player ring
   g.fillStyle = 'rgba(40,26,12,.5)'; g.beginPath(); g.ellipse(cx + 4, cy + 12, 30, 10, 0, 0, 7); g.fill();
-  g.fillStyle = '#20d67c'; g.beginPath(); g.arc(cx, cy, 27, 0, 7); g.fill();
+  g.fillStyle = '#20d67c'; g.beginPath(); g.arc(cx, cy, 30, 0, 7); g.fill();
   g.strokeStyle = '#ffffff'; g.lineWidth = 4.4; g.stroke();
   g.fillStyle = '#ffd9ae'; g.beginPath(); g.arc(cx, cy, 14, 0, 7); g.fill();
   g.fillStyle = '#0e2a1e'; g.beginPath(); g.arc(cx, cy, 14, Math.PI * 0.9, Math.PI * 2.1); g.fill();
@@ -182,10 +179,7 @@ export function topGhost(g, x, y, labelBelow = false) {
   g.beginPath(); g.arc(cx, cy, 34, 0, 7); g.stroke(); g.setLineDash([]);
   g.fillStyle = 'rgba(255,90,77,.45)'; g.beginPath(); g.arc(cx, cy, 25, 0, 7); g.fill();
   text(g, '?', cx, cy + 2, 34, '#ff5a4d', 'center', 800);
-  const gy = labelBelow ? cy + 54 : cy - 52;
-  g.fillStyle = 'rgba(255,243,214,.94)';
-  g.beginPath(); g.roundRect(cx - 62, gy - 15, 124, 30, 8); g.fill();
-  text(g, 'GHOST 3.2s', cx, gy, 18, '#a31f14', 'center', 800);
+  // r61 GHOST word cut: slate DECOY card carries ghost 3.2s
 }
 
 export function topPrints(g, x0, y0, x1, y1, n) {
