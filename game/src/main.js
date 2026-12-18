@@ -8,7 +8,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -66,11 +66,12 @@ function decoyPlate(){
   // r16: detection feedback painted as a floor banner along the board's
   // bottom edge - integrated into the scene, not a plate overlaid on it
   const d=detectionPlate('cover');
-  g.fillStyle='rgba(40,8,6,.88)'; g.fillRect(BX+14,BY+BH-56,660,46);
-  g.strokeStyle='#ff5a4d'; g.lineWidth=2.4; g.strokeRect(BX+14,BY+BH-56,660,46);
-  text(g,`${d.headline}  \u00b7  MARA chases ghost ${maraFollowGhostIn(0).toFixed(1)}s`,BX+30,BY+BH-40,19,'#ffd9d2','left',800);
-  text(g,d.detection,BX+30,BY+BH-19,14.5,'#fff3d6','left',800);
-  coolsBar(BX+470,BY+BH-26,188,d.from,d.to,d.color);
+  // r18: ONE line only - belief bubble already says who chases what;
+  // banner keeps price + cools meter, no duplicate detection sentence
+  g.fillStyle='rgba(40,8,6,.88)'; g.fillRect(BX+14,BY+BH-44,560,34);
+  g.strokeStyle='#ff5a4d'; g.lineWidth=2.4; g.strokeRect(BX+14,BY+BH-44,560,34);
+  text(g,`${d.headline}  \u00b7  ghost ${maraFollowGhostIn(0).toFixed(1)}s`,BX+30,BY+BH-27,18,'#ffd9d2','left',800);
+  coolsBar(BX+400,BY+BH-33,158,d.from,d.to,d.color);
 }
 function footer(activeTool){
   plate(g,8,588,1016,44,'#0d1420','#c9a24d',6);
@@ -119,7 +120,6 @@ function paleRainBand(x,w,wind){
   if(wind){
     g.strokeStyle='rgba(243,229,195,.75)'; g.lineWidth=2.5; g.setLineDash([9,7]);
     g.strokeRect(x-62,BY+4,w,BH-8); g.setLineDash([]);
-    text(g,'band was here',x-62+w/2,BY+BH-16,13,'rgba(243,229,195,.9)','center',800);
   }
   const grad=g.createLinearGradient(x,0,x+w,0);
   grad.addColorStop(0,'rgba(243,229,195,0)'); grad.addColorStop(.18,'rgba(243,229,195,.88)');
@@ -128,14 +128,13 @@ function paleRainBand(x,w,wind){
   g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=1.4;
   for(let i=0;i<34;i++){const rx=x+24+((i*47)%(w-48)), ry=BY+18+((i*83)%(BH-60));
     g.beginPath();g.moveTo(rx,ry);g.lineTo(rx-6,ry+18);g.stroke();}
-  text(g,'PALE RAIN = SAFE',x+w/2,BY+18,14,'#5a4a22','center',800);
   if(wind){
     // fat wind arrow + timer: the band itself is about to slide east again
     const ay=BY+52;
     g.strokeStyle='#0b6e5d'; g.fillStyle='#0b6e5d'; g.lineWidth=6; g.lineCap='round';
     g.beginPath(); g.moveTo(x-88,ay); g.lineTo(x+w-34,ay); g.stroke();
     g.beginPath(); g.moveTo(x+w-6,ay); g.lineTo(x+w-44,ay-17); g.lineTo(x+w-44,ay+17); g.closePath(); g.fill();
-    text(g,`WIND \u2192 east in ${wind}`,x+w/2,ay+24,15,'#0b4a3e','center',800);
+    text(g,wind,x+w-70,ay+24,15,'#0b4a3e','center',800);
   }
 }
 // r17: belief state ON the warden's body - thought bubble with the
@@ -204,11 +203,11 @@ function coneSwallowed(bandX,bandW,wx,wy,angle,len,label){
 function forecastPlate(kind){
   // r16: same floor-banner grammar as cover - one integrated band
   const d=detectionPlate(kind);
-  g.fillStyle='rgba(8,11,18,.90)'; g.fillRect(BX+14,BY+BH-56,760,46);
-  g.strokeStyle=d.color; g.lineWidth=2.4; g.strokeRect(BX+14,BY+BH-56,760,46);
-  text(g,d.headline,BX+30,BY+BH-40,18,'#fff3d6','left',800);
-  text(g,d.detection,BX+30,BY+BH-19,14.5,d.color,'left',800);
-  coolsBar(BX+560,BY+BH-26,196,d.from,d.to,d.color);
+  // r18: one line headline + cools meter; bubble/route carry the rest
+  g.fillStyle='rgba(8,11,18,.90)'; g.fillRect(BX+14,BY+BH-44,760,34);
+  g.strokeStyle=d.color; g.lineWidth=2.4; g.strokeRect(BX+14,BY+BH-44,760,34);
+  text(g,d.headline,BX+30,BY+BH-27,17,'#fff3d6','left',800);
+  coolsBar(BX+560,BY+BH-33,196,d.from,d.to,d.color);
 }
 function sceneCover(){
   header(6,22,'0:12.0',null,'NEAR MISS','#ffb35c');
@@ -235,8 +234,8 @@ function sceneCover(){
   // r17: your predicted route painted on the floor, shade -> gate
   drawRoutePrediction([[px+10,py+6],[BX+762,BY+424],[BX+842,BY+352],[BX+876,BY+300]],mach.route,'#39e6a3',-215);
   drawRunner(g,px,py,true);
-  drawGuardStrip([['MARA',45,'WARY','away 1.4s'],['TOLL',22,'CALM','turns 3.1s'],
-    ['VESK',31,'SEARCHING','away 1.8s'],['ODILE',9,'CALM','turns 4.0s']]);
+  // r18: NO guard strip on cover - one huge scene, belief on MARA,
+  // priced planner below. Strip breadth lives on shots 2-4.
   footerCover();
 }
 function sceneSeen(){
@@ -283,31 +282,31 @@ function sceneClatter(){
     ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
   footer(2);
 }
-function sceneGrade(){
-  g.fillStyle='#0a0f1a'; g.fillRect(0,0,1024,640);
-  text(g,'THE SALTRAIN LEDGER',512,48,46,'#e8c46a','center',800);
-  text(g,'Bank the ledger. Carry the risk. Read the wardens.',512,82,18,'#f3e5c3','center',400);
-  chip(g,'UNSEEN GRADE S',400,100,'#39e6a3','#062a1c',19);
-  const stats=[[`${LEVELS}`,'LEVELS','12 x 32 charts'],[`${TOTAL_WARDENS.toLocaleString()}`,'WARDENS','4 per level'],
-    [`${MEDALS.toLocaleString()}`,'MEDALS','3 per level'],[`${COVER_KINDS.length}`,'COVER KINDS','rain shade first']];
-  stats.forEach((s,i)=>{const x=52+i*238; plate(g,x,150,214,86,'#101827','#c9a24d',8);
-    text(g,s[0],x+107,188,36,'#ffffff','center',800); text(g,s[1],x+107,216,15,'#ffd166','center',800);});
-  // r14 almanac mechanics: depth stated once here, not counters per scene
-  text(g,'ALMANAC - every system, priced',512,262,19,'#f3e5c3','center',800);
-  plate(g,52,276,920,104,'#0d1420','#39e6d0',7);
-  almanacMechanics().forEach((m,i)=>{
-    const x=76+(i%2)*460, y=302+Math.floor(i/2)*34;
-    text(g,m[0],x,y,16,'#ffd166','left',800);
-    text(g,m[1],x+170,y,15,'#e8eef7','left',700);
-  });
-  text(g,'ROUNDS ATLAS - every round, real par, real wardens',512,404,17,'#f3e5c3','center',800);
-  ROUNDS.forEach((r,i)=>{
-    const x=52+(i%4)*238, y=418+Math.floor(i/4)*54;
-    plate(g,x,y,214,46,'#141d2e',r[1]==='HEIST'?'#ff8a7a':'#5b6b86',6);
-    text(g,`${i+1}. ${r[0]}`,x+12,y+16,13,'#f3e5c3','left',800);
-    text(g,`${r[1]} - par ${r[2]}s - 128 wardens`,x+12,y+34,11.5,'#aebbd2');
-  });
-  text(g,'384 levels \u00b7 1,536 wardens \u00b7 1,152 medals \u00b7 codex 16/16 \u00b7 bot 384/384 unseen',512,606,17,'#a7ffc9','center',800);
+function sceneRecovery(){
+  // r18: shot 4 = SECOND GAMEPLAY STATE (near-miss recovery), not a
+  // meta/grade panel. Scale proof = one strip under the scene.
+  header(12,18,'2:04.7',720,'COOLING','#39e6a3');
+  boardBase(4,false,1);
+  drawGate(g,BX+884,BY+238,true,1.55);
+  const mach=sceneMachinery('recovery');
+  // MARA searches west, cone dies in the wide rain band runner hides in
+  drawCone(g,BX+286,BY+218,0.30,500,0.32,'SEARCHING');
+  paleRainBand(BX+540,290,'2.4s');
+  coneSwallowed(BX+540,290,BX+286,BY+218,0.30,500,mach.cone);
+  drawWarden(g,BX+286,BY+218,0.30,'SEARCHING','MARA');
+  drawBeliefBubble(BX+286,BY+218,mach.belief,38,'#ffd166');
+  drawCone(g,BX+150,BY+430,-0.5,135,0.25,'CALM');
+  drawWarden(g,BX+150,BY+430,-0.5,'CALM','ODILE');
+  drawBackwardsPrints(BX+520,BY+468,BX+310,BY+442,6);
+  drawBeliefGhost(g,BX+214,BY+438);
+  drawRoutePrediction([[BX+688,BY+392],[BX+772,BY+360],[BX+838,BY+306],[BX+880,BY+262]],mach.route,'#39e6a3',-120);
+  drawRunner(g,BX+688,BY+386,true);
+  forecastPlate('recovery');
+  drawGuardStrip([['MARA',38,'SEARCHING','away 2.6s'],['TOLL',24,'CALM','turns 3.4s'],
+    ['VESK',16,'CALM','away 4.1s'],['ODILE',6,'CALM','turns 4.8s']]);
+  // proof strip: scale + bot + grade in ONE line, scene stays dominant
+  plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
+  text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);
 }
 function frame(){
   const sp=keys['shift']?1.4:2.6;
@@ -315,7 +314,7 @@ function frame(){
   if(keys['w']||keys['arrowup'])py-=sp; if(keys['s']||keys['arrowdown'])py+=sp;
   px=Math.max(BX+30,Math.min(BX+BW-30,px)); py=Math.max(BY+30,Math.min(BY+BH-70,py));
   g.fillStyle='#060a12'; g.fillRect(0,0,1024,640);
-  if(shot===2)sceneSeen(); else if(shot===3)sceneClatter(); else if(shot===4)sceneGrade(); else sceneCover();
+  if(shot===2)sceneSeen(); else if(shot===3)sceneClatter(); else if(shot===4)sceneRecovery(); else sceneCover();
   requestAnimationFrame(frame);
 }
 frame();

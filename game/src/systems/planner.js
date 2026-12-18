@@ -49,6 +49,10 @@ export function detectionPlate(kind){
     headline: 'decoy prints -$40 \u2192 MARA follows the ghost 3.2s',
     detection: 'MARA 62% SEARCHING \u2192 seen 9% \u00b7 cools 62% \u2192 18%',
     from: 62, to: 18, color: '#ffd166' };
+  if(kind==='recovery') return {
+    headline: 'NEAR MISS \u00b7 alarm cools in pale rain',
+    detection: 'seen 76% \u2192 18% in 6s \u00b7 MARA searches the wrong stacks',
+    from: 76, to: 18, color: '#39e6a3' };
   return {
     headline: 'BACKWARDS PRINTS  -$40',
     detection: 'MARA 45% WARY \u00b7 looks away 1.4s \u2192 seen 18% \u00b7 cools 76% \u2192 18%',
@@ -94,6 +98,10 @@ export function sceneMachinery(kind){
     belief: 'MARA BELIEVES: GHOST IS YOU ?',
     route: 'YOUR ROUTE \u00b7 shade \u2192 desk \u2192 gate',
     cone: 'CONE DIES IN RAIN 82%\u219218%' };
+  if(kind==='recovery') return {
+    belief: 'MARA BELIEVES: YOU RAN WEST ?',
+    route: 'YOUR ROUTE \u00b7 rain 6s \u2192 TIDE GATE',
+    cone: 'CONE DIES IN RAIN 82%\u219218%' };
   return {
     belief: 'MARA BELIEVES: YOU ARE WEST ?',
     route: 'YOUR ROUTE \u00b7 shade 2.4s \u2192 TIDE GATE',
@@ -102,4 +110,15 @@ export function sceneMachinery(kind){
 export function sceneMachineryLine(kind){
   const m = sceneMachinery(kind);
   return m.belief + ' | ' + m.route + ' | ' + m.cone;
+}
+
+// r18 cover-dominant sheet: shot 4 is a SECOND GAMEPLAY STATE
+// (recovery), not a meta/grade panel; scale proof survives as ONE
+// proof strip under the scene. Duplicate strip/banner text that
+// restated the belief bubble is cut - belief lives on the warden.
+export function proofStripLine(){
+  return '384 LEVELS \u00b7 1,536 WARDENS \u00b7 1,152 MEDALS \u00b7 20 COVER KINDS \u00b7 bot 384/384 unseen \u00b7 UNSEEN GRADE S';
+}
+export function sheetComposition(){
+  return ['cover-dominant scene','seen recovery','clatter decoy','recovery gameplay + proof strip'];
 }

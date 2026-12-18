@@ -4,7 +4,7 @@ import { coolSuspicion, stateFor, suspicionRate } from '../game/src/systems/dete
 import { lookAwayIn, turnsIn, forecastLine } from '../game/src/systems/patrol.js';
 import { bankOutcome, carryOutcome, waitOutcome } from '../game/src/systems/economy.js';
 import { DECOY_PRICE, MARA_FOLLOW_SEC, backwardsPrints, maraFollowGhostIn, decoyOutcome, printToeAngle } from '../game/src/systems/belief.js';
-import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine, detectionPlate, detectionPlateLine, thinPlannerLine, floorBannerLine, sceneMachinery, sceneMachineryLine } from '../game/src/systems/planner.js';
+import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine, detectionPlate, detectionPlateLine, thinPlannerLine, floorBannerLine, sceneMachinery, sceneMachineryLine, proofStripLine, sheetComposition } from '../game/src/systems/planner.js';
 import { inRainShade, shadeArrivesIn, windShoveIn, bandXAfterWind, bandCutsCone, seenInsideBandSlice, WIND_STEP } from '../game/src/systems/weather.js';
 let passed = 0, worstPeak = 0;
 for (let r = 0; r < ROUNDS.length; r++) for (let v = 0; v < VARIANTS; v++) {
@@ -43,16 +43,18 @@ const strip = guardStrip([['MARA',45,'WARY','away 1.4s'],['TOLL',22,'CALM','turn
 if (strip.length !== 4 || strip[0].label !== 'MARA 45% WARY \u00b7 away 1.4s') throw new Error('guard strip 4 wardens');
 if (!guardStripLine([['MARA',45,'WARY','away 1.4s'],['TOLL',100,'SEEN','break line!']]).includes('TOLL 100% SEEN')) throw new Error('guard strip line');
 if (almanacMechanics().length !== 6 || !almanacLine().includes('76%')) throw new Error('almanac mechanics');
-for (const k of ['cover','seen','clatter']) {
+for (const k of ['cover','seen','clatter','recovery']) {
   const d = detectionPlate(k);
   if (!(d.from > d.to) || !d.detection.includes('18%')) throw new Error('detection plate ' + k);
 }
 if (!detectionPlateLine('cover').includes('looks away 1.4s')) throw new Error('cover forecast');
 if (!thinPlannerLine(45).startsWith('NEXT MOVE') || !thinPlannerLine(45).includes('CARRY $360')) throw new Error('thin planner line');
-for (const k of ['cover','seen','clatter']) if (!floorBannerLine(k).includes('18%')) throw new Error('floor banner '+k);
-for (const k of ['cover','seen','clatter']) {
+for (const k of ['cover','seen','clatter','recovery']) if (!floorBannerLine(k).includes('18%')) throw new Error('floor banner '+k);
+for (const k of ['cover','seen','clatter','recovery']) {
   const m = sceneMachinery(k);
   if (!m.belief.includes('BELIEVES') || !m.route.startsWith('YOUR ROUTE') || !m.cone.includes('82%')) throw new Error('scene machinery '+k);
 }
 if (!sceneMachineryLine('cover').includes('YOU ARE WEST')) throw new Error('cover belief west');
-console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer, almanac 6 mechanics, detection floor banner + thin merged planner/strip single-frame`);
+if (!proofStripLine().includes('384 LEVELS') || !proofStripLine().includes('bot 384/384')) throw new Error('proof strip');
+if (sheetComposition().length !== 4 || !sheetComposition()[3].includes('gameplay')) throw new Error('sheet composition');
+console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer, almanac 6 mechanics, detection floor banner + thin merged planner/strip, r18 cover-dominant sheet shot4 recovery gameplay + proof strip`);
