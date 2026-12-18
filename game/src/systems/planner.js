@@ -262,3 +262,13 @@ export function coverHiding(){
   return ['3 painted verbs 4 rings','duplicate verb cut','verbs clear of beam','crate barrel hiding spot','HIDE painted on crate','runner legs behind cover'];
 }
 export function coverHidingLine(){ return coverHiding().join(' | '); }
+
+// r30 WRONGFOOT legibility: floors brightened in all four places
+// (pale planks/stone/gravel vs dark rain), actors brighter with
+// thicker white outline, dashed chain arrows sag BELOW the verbs
+// trimmed at the rings (no dashed crossing over painted words),
+// route dash thinner. HIDE cover kept.
+export function brightFloor(){
+  return ['bright floor four places','actors brighter outline','dashed arrows sag below verbs','route dash thinner','HIDE cover kept'];
+}
+export function brightFloorLine(){ return brightFloor().join(' | '); }

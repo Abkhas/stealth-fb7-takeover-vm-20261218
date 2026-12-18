@@ -32,11 +32,11 @@ export function quayBackdrop(g,BX,BY,BW,BH){
   g.fillStyle='#ffd166';
   for(let i=0;i<5;i++){ g.beginPath(); g.arc(BX+838+i*38,BY+446,8,0,7); g.fill(); }
   const FY=BY+428;
-  g.fillStyle='#6e5233'; g.fillRect(BX,FY,BW,72);
-  for(let i=0;i<4;i++){ g.fillStyle=i%2?'#7d5f3c':'#63492c'; g.fillRect(BX,FY+i*18,BW,16); }
+  g.fillStyle='#a87f4e'; g.fillRect(BX,FY,BW,72);
+  for(let i=0;i<4;i++){ g.fillStyle=i%2?'#bb9059':'#96703f'; g.fillRect(BX,FY+i*18,BW,16); }
   g.strokeStyle='rgba(20,12,4,.7)'; g.lineWidth=2;
   for(let x=BX;x<BX+BW;x+=64){ g.beginPath(); g.moveTo(x,FY); g.lineTo(x-18,FY+72); g.stroke(); }
-  g.fillStyle='#0a3542'; g.fillRect(BX,FY+72,BW,BH-500);
+  g.fillStyle='#17586b'; g.fillRect(BX,FY+72,BW,BH-500);
   g.strokeStyle='rgba(140,220,230,.55)'; g.lineWidth=2.4;
   for(let i=0;i<16;i++){ const wx=BX+30+i*64, wy=FY+82+(i%3)*12;
     g.beginPath(); g.moveTo(wx,wy); g.quadraticCurveTo(wx+16,wy-7,wx+34,wy); g.stroke(); }
@@ -51,7 +51,7 @@ export function quayBackdrop(g,BX,BY,BW,BH){
 }
 export function vaultBackdrop(g,BX,BY,BW,BH){
   const wg=g.createLinearGradient(0,BY,0,BY+BH);
-  wg.addColorStop(0,'#232323'); wg.addColorStop(.6,'#3d3830'); wg.addColorStop(1,'#211d18');
+  wg.addColorStop(0,'#3a3733'); wg.addColorStop(.6,'#5c554a'); wg.addColorStop(1,'#38322b');
   g.fillStyle=wg; g.fillRect(BX,BY,BW,BH);
   g.strokeStyle='rgba(0,0,0,.55)'; g.lineWidth=2.4;
   for(let y=BY+44;y<BY+428;y+=44){ g.beginPath(); g.moveTo(BX,y); g.lineTo(BX+BW,y); g.stroke();
@@ -81,7 +81,7 @@ export function vaultBackdrop(g,BX,BY,BW,BH){
     g.strokeStyle='#0d0a06'; g.lineWidth=3; g.beginPath(); g.moveTo(lx,BY+40); g.lineTo(lx,BY+100); g.stroke();
   }
   const FY=BY+428;
-  g.fillStyle='#4a443c'; g.fillRect(BX,FY,BW,BH-428);
+  g.fillStyle='#9a8d78'; g.fillRect(BX,FY,BW,BH-428);
   g.strokeStyle='rgba(0,0,0,.6)'; g.lineWidth=2.4;
   for(let x=BX;x<BX+BW;x+=112){ g.beginPath(); g.moveTo(x,FY); g.lineTo(x-30,BY+BH); g.stroke(); }
   for(let i=0;i<4;i++){ g.beginPath(); g.moveTo(BX,FY+i*28); g.lineTo(BX+BW,FY+i*28); g.stroke(); }
@@ -114,15 +114,15 @@ export function stairBackdrop(g,BX,BY,BW,BH){
   g.lineWidth=4;
   for(let i=0;i<=10;i++){ const px=x0+16+(x1-x0-20)*i/10, py=y0+(y1-y0)*i/10;
     g.beginPath(); g.moveTo(px,py-14); g.lineTo(px,py-78); g.stroke(); }
-  g.fillStyle='#7d5c36'; g.fillRect(BX+880,BY+198,128,18);
+  g.fillStyle='#b0824e'; g.fillRect(BX+880,BY+198,128,18);
   g.fillRect(BX,BY+492,BW,BH-492);
-  for(let i=0;i<3;i++){ g.fillStyle=i%2?'#8a683f':'#6e5233'; g.fillRect(BX,BY+492+i*17,BW,15); }
+  for(let i=0;i<3;i++){ g.fillStyle=i%2?'#c49a63':'#a87f4e'; g.fillRect(BX,BY+492+i*17,BW,15); }
   placeSign(g,BX+18,BY+44,'8 \u00b7 THE SMUGGLERS STAIR','#e3c8ff');
   return BY+428;
 }
 export function gateYardBackdrop(g,BX,BY,BW,BH){
   const sky=g.createLinearGradient(0,BY,0,BY+BH);
-  sky.addColorStop(0,'#101c2e'); sky.addColorStop(.65,'#27354a'); sky.addColorStop(1,'#1a2432');
+  sky.addColorStop(0,'#1c2f47'); sky.addColorStop(.65,'#3d526e'); sky.addColorStop(1,'#2c3d52');
   g.fillStyle=sky; g.fillRect(BX,BY,BW,BH);
   g.fillStyle='#f5ecd2'; g.beginPath(); g.arc(BX+150,BY+70,26,0,7); g.fill();
   g.fillStyle='#0c1420'; g.fillRect(BX+36,BY+150,16,290); g.fillRect(BX+118,BY+150,16,290);
@@ -145,7 +145,7 @@ export function gateYardBackdrop(g,BX,BY,BW,BH){
     g.fillStyle='#ffe08a'; g.beginPath(); g.arc(lx,BY+188,11,0,7); g.fill();
   }
   const FY=BY+428;
-  g.fillStyle='#39424e'; g.fillRect(BX,FY,BW,BH-428);
+  g.fillStyle='#7e8a99'; g.fillRect(BX,FY,BW,BH-428);
   g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=2.2;
   for(let x=BX;x<BX+BW;x+=96){ g.beginPath(); g.moveTo(x,FY); g.lineTo(x-24,BY+BH); g.stroke(); }
   for(const [px,pw] of [[240,180],[520,220],[800,160]]){

@@ -378,7 +378,7 @@ function rainCurtain(x,w,label){
   // r26: curtain label pill cut - sentence + wind arrow say it
 }
 // profile watcher: tall coat, hat, lantern arm, memory sash ON the body
-function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#9333d6'){
+function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0'){
   const H=218, top=ground-H;
   g.fillStyle='rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(x,ground+8,58,12,0,0,7); g.fill();
   // long coat profile, hem trailing behind facing dir
@@ -387,12 +387,14 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#9333d6'){
   g.quadraticCurveTo(x,top+40,x+18*dir,top+54);
   g.quadraticCurveTo(x+30*dir,top+120,x+26*dir,ground);
   g.quadraticCurveTo(x,ground-12,x-34*dir,ground); g.closePath(); g.fill();
-  g.strokeStyle='#ffffff'; g.lineWidth=5.2; g.stroke();
+  g.strokeStyle='#ffffff'; g.lineWidth=6.4; g.stroke();
+  g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=7; g.lineCap='round';
+  g.beginPath(); g.moveTo(x-8*dir,top+66); g.quadraticCurveTo(x-16*dir,top+140,x-12*dir,ground-18); g.stroke();
   // boots
   g.fillStyle='#1c1409';
   g.fillRect(x-6,ground-4,34*dir,10); g.fillRect(x-26*dir,ground-4,26*dir,10);
   // head profile + tall hat
-  g.fillStyle='#e8b98d'; g.beginPath(); g.arc(x+6*dir,top+34,21,0,7); g.fill();
+  g.fillStyle='#ffd9ae'; g.beginPath(); g.arc(x+6*dir,top+34,21,0,7); g.fill();
   g.beginPath(); g.moveTo(x+24*dir,top+36); g.lineTo(x+34*dir,top+42); g.lineTo(x+23*dir,top+46); g.closePath(); g.fill();
   g.fillStyle='#1c1409'; g.beginPath(); g.arc(x+14*dir,top+31,3.2,0,7); g.fill();
   g.fillStyle='#241332'; g.fillRect(x-13,top-34,30,50); g.fillRect(x-24,top+14,52,8);
@@ -463,13 +465,13 @@ function sideRunner(x,ground,hidden,label){
   g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=4.4;
   g.beginPath(); g.ellipse(x,ground-52,58,72,0,0,7); g.stroke();
   // crouched profile cloak, scarf streaming west, ledger under arm
-  g.fillStyle='#17b964'; g.beginPath();
+  g.fillStyle='#20d67c'; g.beginPath();
   g.moveTo(x-44,ground); g.quadraticCurveTo(x-52,ground-86,x-8,ground-116);
   g.quadraticCurveTo(x+34,ground-128,x+44,ground-78);
   g.quadraticCurveTo(x+48,ground-30,x+36,ground);
   g.quadraticCurveTo(x,ground-14,x-44,ground); g.closePath(); g.fill();
-  g.strokeStyle='#eafff2'; g.lineWidth=5; g.stroke();
-  g.fillStyle='#f2c99a'; g.beginPath(); g.arc(x+30,ground-104,19,0,7); g.fill();
+  g.strokeStyle='#ffffff'; g.lineWidth=6.4; g.stroke();
+  g.fillStyle='#ffd9ae'; g.beginPath(); g.arc(x+30,ground-104,19,0,7); g.fill();
   g.fillStyle='#0e2a1e'; g.beginPath(); g.arc(x+28,ground-112,20,Math.PI*0.9,Math.PI*2.05); g.fill();
   g.fillStyle='#1c1409'; g.beginPath(); g.arc(x+40,ground-103,3,0,7); g.fill();
   g.strokeStyle='#c0392b'; g.lineWidth=10; g.lineCap='round';
@@ -513,7 +515,7 @@ function sidePrints(x0,x1,y,n,labelDx=-110,labelDy=-72,slope=0,showLabel=true){
   text(g,label,(x0+x1)/2+labelDx,y+labelDy+16,16,'#ffd9d2','center',800);
 }
 function sideRoute(pts,label,labelDx=-90){
-  g.strokeStyle='#39e6a3'; g.lineWidth=7; g.lineCap='round'; g.setLineDash([16,11]);
+  g.strokeStyle='rgba(57,230,163,.75)'; g.lineWidth=5; g.lineCap='round'; g.setLineDash([13,12]);
   g.beginPath(); g.moveTo(pts[0][0],pts[0][1]);
   for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]);
   g.stroke(); g.setLineDash([]);
@@ -585,10 +587,11 @@ function drawCausalLoop(kind, anchors){
   const steps=causalLoop(kind);
   for(let i=0;i<anchors.length-1;i++){
     const [x0,y0]=anchors[i], [x1,y1]=anchors[i+1];
-    const mx=(x0+x1)/2, my=Math.min(y0,y1)-46;
-    g.strokeStyle='rgba(255,243,214,.62)'; g.lineWidth=4.5; g.lineCap='round';
-    g.setLineDash([11,9]);
-    g.beginPath(); g.moveTo(x0,y0); g.quadraticCurveTo(mx,my,x1,y1); g.stroke();
+    const mx=(x0+x1)/2, my=Math.max(y0,y1)+30;
+    const d=Math.hypot(x1-x0,y1-y0)||1, ux=(x1-x0)/d, uy=(y1-y0)/d;
+    g.strokeStyle='rgba(255,243,214,.45)'; g.lineWidth=3.5; g.lineCap='round';
+    g.setLineDash([9,10]);
+    g.beginPath(); g.moveTo(x0+ux*30,y0+uy*30); g.quadraticCurveTo(mx,my,x1-ux*30,y1-uy*30); g.stroke();
     g.setLineDash([]);
     const ang=Math.atan2(y1-my,x1-mx);
     g.fillStyle='rgba(255,243,214,.9)';
