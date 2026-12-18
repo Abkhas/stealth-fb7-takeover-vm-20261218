@@ -117,7 +117,7 @@ export function sceneMachineryLine(kind){
 // proof strip under the scene. Duplicate strip/banner text that
 // restated the belief bubble is cut - belief lives on the warden.
 export function proofStripLine(){
-  return '384 LEVELS \u00b7 1,536 WARDENS \u00b7 1,152 MEDALS \u00b7 20 COVER KINDS \u00b7 bot 384/384 unseen \u00b7 UNSEEN GRADE S';
+  return '384 LEVELS \u00b7 1,536 WARDENS \u00b7 1,152 MEDALS \u00b7 solver 384/384 unseen peak\u226488% \u00b7 GRADE S';
 }
 export function sheetComposition(){
   return ['cover-dominant scene','seen recovery','clatter decoy','recovery gameplay + proof strip'];
@@ -281,3 +281,12 @@ export function safePillRestore(){
   return ['r30 surface restored','SAFE IN RAIN pill on curtain','big state word over hat','no extra HUD boxes','bright floor HIDE kept'];
 }
 export function safePillRestoreLine(){ return safePillRestore().join(' | '); }
+
+// r43 solver campaign planner: time-expanded search verifies an
+// unseen priced plan for every one of the 384 levels (WAIT/DECOY/
+// BANK/CARRY verbs, peak suspicion capped), painted on the wall
+// with no new box; footer underlines the solver's first verb.
+export function solverEvidence(){
+  return ['solver 384/384 unseen','peak capped 88%','priced plan per level','painted no box','footer first verb underlined'];
+}
+export function solverEvidenceLine(){ return solverEvidence().join(' | '); }

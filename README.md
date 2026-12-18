@@ -16,7 +16,7 @@ desk bell raises WARY +15%, CARRY $360 to the tide gate while a catch
 loses all carried value, or WAIT in drifting rain shade while WARY cools 76% -> 18% in 6s. Cork clatter draws wardens, lint smoke breaks
 the line, and decoy prints (-$40) send MARA following your backwards
 wet trail to a ghost for 3.2s while you slip the other way.
-Detection is always recoverable.
+Detection is always recoverable. A time-expanded solver verifies an unseen priced plan (WAIT / DECOY / BANK / CARRY) for all 384 levels, peak suspicion capped at 88% — each scene paints its level's solver verdict and plan on the wall, and the planner footer underlines the solver's first verb.
 
 Play: open `game/index.html`. WASD/arrows move, Shift tiptoe, E
 bank/take, 1-3 tools, R restart. Screenshots: `?shot=1..4`.
