@@ -23,7 +23,7 @@ const CONE = {
 };
 export function topCone(g, x, y, angle, len, state, style = 'watch') {
   const c = CONE[state] || CONE.WARY;
-  const half = style === 'lantern' ? 0.20 : style === 'listen' ? 0.58 : 0.34;
+  const half = style === 'lantern' ? 0.22 : style === 'listen' ? 0.60 : 0.38; // r64 wider cone
   const path = () => {
     g.beginPath(); g.moveTo(BX + x, BY + y);
     g.arc(BX + x, BY + y, len, angle - half, angle + half); g.closePath();
@@ -75,7 +75,7 @@ export function topCone(g, x, y, angle, len, state, style = 'watch') {
 }
 
 export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = false) {
-  const cx = BX + x, cy = BY + y, r = main ? 34 : 28; // r61 bigger guards
+  const cx = BX + x, cy = BY + y, r = main ? 38 : 31; // r64 bigger guards
   g.fillStyle = 'rgba(40,26,12,.5)'; g.beginPath(); g.ellipse(cx + 5, cy + 10, r + 4, 12, 0, 0, 7); g.fill();
   // shoulders + coat disc, facing tick toward cone direction
   g.fillStyle = state === 'SEEN' ? '#c22a2a' : coat;
@@ -153,9 +153,9 @@ export function beliefBubble(g, x, y, label, forgetSec = null, pct = 45) {
 export function topPlayer(g, x, y, hidden, label) {
   const cx = BX + x, cy = BY + y;
   g.strokeStyle = hidden ? '#39e6a3' : '#ffd166'; g.lineWidth = 4.6;
-  g.beginPath(); g.arc(cx, cy, 44, 0, 7); g.stroke(); // r61 bigger player ring
+  g.beginPath(); g.arc(cx, cy, 48, 0, 7); g.stroke(); // r64 bigger player ring
   g.fillStyle = 'rgba(40,26,12,.5)'; g.beginPath(); g.ellipse(cx + 4, cy + 12, 30, 10, 0, 0, 7); g.fill();
-  g.fillStyle = '#20d67c'; g.beginPath(); g.arc(cx, cy, 30, 0, 7); g.fill();
+  g.fillStyle = '#20d67c'; g.beginPath(); g.arc(cx, cy, 33, 0, 7); g.fill();
   g.strokeStyle = '#ffffff'; g.lineWidth = 4.4; g.stroke();
   g.fillStyle = '#ffd9ae'; g.beginPath(); g.arc(cx, cy, 14, 0, 7); g.fill();
   g.fillStyle = '#0e2a1e'; g.beginPath(); g.arc(cx, cy, 14, Math.PI * 0.9, Math.PI * 2.1); g.fill();

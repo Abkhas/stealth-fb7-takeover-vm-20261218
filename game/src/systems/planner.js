@@ -541,3 +541,11 @@ export function densitySubtract(){
   return ['cone legend cut state symbols carry','slate micro lines cut options enlarged','heard pill cut sentence carries','cools bar cut recovery pill carries','second chip name percent watch carries state','recovery night watch rail kept'];
 }
 export function densitySubtractLine(){ return densitySubtract().join(' | '); }
+// r64 scene-first living level: r63 verdicts (LANTERN 0.30,
+// GLOAMWICK 0.20) read schematic panel + dense HUD burying the
+// cone vs glance-clean living levels. Slate shrinks, playfield
+// and actors grow; priced options/watch/rail kept.
+export function livingLevel(){
+  return ['slate shrinks playfield grows','guards player cone enlarged','floor tiles bigger living level','priced options night watch kept','recovery pill in scene kept','campaign rail footer kept'];
+}
+export function livingLevelLine(){ return livingLevel().join(' | '); }

@@ -1,6 +1,6 @@
-// THE SALTRAIN LEDGER — r63 density subtract: duplicate scene
-// chips/legend/small slate lines cut, recovery pill + NIGHT
-// WATCH kept, remaining text larger. r62 recovery watch.
+// THE SALTRAIN LEDGER — r64 scene-first living level: slate
+// shrinks, playfield/actors/cone grow (LANTERN/GLOAMWICK read
+// schematic panel + dense HUD). r63 density subtract.
 // r61 declutter moving cover: rain slides
 // pill + ghost trail, one-line guard chips (timers in slate
 // WATCH), belief bubble one row, GHOST/HIDE words cut, bigger
@@ -57,13 +57,13 @@ function header(round, alarm, time, loot, state, stateColor) {
   chip(g, state, 1016 - (g.measureText(state).width + 24), 7, stateColor, '#10131c', 15);
 }
 function footerCover(round = 1) {
-  plate(g, 8, 588, 1016, 44, '#0d1420', '#39e6a3', 6);
-  text(g, proofStripLine(), 512, 601, 19, '#a7ffc9', 'center', 800);
+  plate(g, 8, 590, 1016, 42, '#0d1420', '#39e6a3', 6);
+  text(g, proofStripLine(), 512, 602, 19, '#a7ffc9', 'center', 800);
   // r63 cone legend cut: state words + ?/! symbols carry it
   // r59 campaign rail: 12 round nodes on a dashed path, gold
   // stars cleared, teal ring current — proof as a picture,
   // not a counts line (rival map/roster surfaces cited at r58)
-  const nodes = campaignProof(round), nx0 = 92, ndx = 34, ny = 621;
+  const nodes = campaignProof(round), nx0 = 92, ndx = 34, ny = 622;
   g.strokeStyle = 'rgba(232,196,106,.75)'; g.lineWidth = 2.4; g.setLineDash([6, 5]);
   g.beginPath(); g.moveTo(nx0, ny); g.lineTo(nx0 + ndx * 11, ny); g.stroke(); g.setLineDash([]);
   nodes.forEach((kind, i) => {
@@ -75,7 +75,7 @@ function footerCover(round = 1) {
     text(g, kind === 'star' ? '★' : String(i + 1), cx, ny + 0.5, kind === 'star' ? 12 : 10,
       kind === 'star' ? '#3a2c1c' : kind === 'current' ? '#a7ffc9' : '#8a97ad', 'center', 800);
   });
-  text(g, 'BOT 384/384 · GRADE S', 1000, 621, 15, '#ffd166', 'right', 800);
+  text(g, 'BOT 384/384 · GRADE S', 1000, 622, 15, '#ffd166', 'right', 800);
 }
 
 function nextMoveSlate(kind) {
@@ -83,27 +83,27 @@ function nextMoveSlate(kind) {
   // numbered options priced in seconds, watch column for both
   // wardens on the board, tricks row with prices (VM55 leg cited
   // exactly these three surfaces). Campaign rail/footer kept.
-  const b = nextMoveBoard(kind), y = 502;
-  plate(g, 8, y, 1016, 84, '#10131c', '#c9a24d', 6);
-  text(g, 'NEXT MOVE', 20, y + 42, 24, '#f3e5c3', 'left', 800);
+  const b = nextMoveBoard(kind), y = 516; // r64 slate shrinks, scene grows
+  plate(g, 8, y, 1016, 70, '#10131c', '#c9a24d', 6);
+  text(g, 'NEXT MOVE', 20, y + 36, 23, '#f3e5c3', 'left', 800);
   // r63 priced/tricks micro-lines cut (options + proof carry them)
   b.options.forEach((o, i) => {
     const x = 174 + i * 204;
     g.fillStyle = 'rgba(255,243,214,.07)';
-    g.beginPath(); g.roundRect(x, y + 8, 196, 68, 9); g.fill();
+    g.beginPath(); g.roundRect(x, y + 7, 196, 56, 9); g.fill();
     g.strokeStyle = o.color; g.lineWidth = 2.6; g.stroke();
-    g.fillStyle = o.color; g.beginPath(); g.arc(x + 24, y + 30, 14, 0, 7); g.fill();
-    text(g, String(o.n), x + 24, y + 31, 17, '#10131c', 'center', 800);
-    text(g, o.title, x + 46, y + 30, 22, '#ffffff', 'left', 800);
-    text(g, o.sub, x + 14, y + 61, 16, o.color, 'left', 800);
+    g.fillStyle = o.color; g.beginPath(); g.arc(x + 24, y + 24, 13, 0, 7); g.fill();
+    text(g, String(o.n), x + 24, y + 25, 16, '#10131c', 'center', 800);
+    text(g, o.title, x + 46, y + 24, 21, '#ffffff', 'left', 800);
+    text(g, o.sub, x + 14, y + 50, 15.5, o.color, 'left', 800);
   });
   const wx = 792, rw = recoveryWatch(kind);
-  text(g, 'NIGHT WATCH', wx, y + 15, 16, '#8a97ad', 'left', 800);
+  text(g, 'NIGHT WATCH', wx, y + 13, 15, '#8a97ad', 'left', 800);
   rw.rows.forEach((w, i) => {
-    const wy = y + 33 + i * 27;
+    const wy = y + 27 + i * 23;
     g.fillStyle = w[4]; g.beginPath(); g.arc(wx + 7, wy - 4, 6, 0, 7); g.fill();
     text(g, `${w[0]} ${w[1]}% ${w[2]}`, wx + 20, wy - 4, 16, '#f3e5c3', 'left', 800);
-    text(g, w[3], wx + 20, wy + 11, 13.5, w[4], 'left', 800);
+    text(g, w[3], wx + 20, wy + 9, 12.5, w[4], 'left', 800);
   });
 }
 function sentence(kind, x = BX + 34, y = BY + 44) {

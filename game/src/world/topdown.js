@@ -19,7 +19,7 @@ export const PLACES = {
 
 export function topFloor(g, seed, tint) {
   const place = PLACES[seed] || PLACES[1];
-  const T = 56;
+  const T = 64; // r64 bigger tiles, living level
   for (let y = 0; y < BH / T; y++) for (let x = 0; x < BW / T; x++) {
     g.fillStyle = (x + y + seed) % 2 ? place.a : place.b;
     g.fillRect(BX + x * T, BY + y * T, T, T);
