@@ -254,9 +254,7 @@ function sceneSeen(){
   drawRoutePrediction([[BX+800,BY+336],[BX+770,BY+428],[BX+852,BY+300],[BX+896,BY+196]],sceneMachinery('seen').route,'#39e6d0',-150);
   drawRunner(g,BX+800,BY+330,false);
   drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+800,ground-252,0],[BX+688,ground-122,-1],[BX+812,ground-162,1]]);
-  forecastSign(BX+16,BY+44,'seen');
-  drawGuardStrip([['TOLL',100,'SEEN','break line!'],['VESK',31,'SEARCHING','away 1.8s'],
-    ['MARA',58,'WARY','turns 2.2s'],['HESK',12,'CALM','turns 3.6s']]);
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
 function sceneClatter(){
@@ -280,9 +278,7 @@ function sceneClatter(){
   drawBeliefBubble(BX+500,BY+180,sceneMachinery('clatter').belief,62,'#ffd166');
   drawRoutePrediction([[BX+185,BY+336],[BX+430,BY+452],[BX+700,BY+440],[BX+884,BY+240]],sceneMachinery('clatter').route);
   drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,1],[BX+128,BY+392,1],[BX+762,BY+160,-1]]);
-  forecastSign(BX+250,BY+44,'clatter');
-  drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
-    ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
 function sceneRecovery(){
@@ -305,9 +301,7 @@ function sceneRecovery(){
   drawRoutePrediction([[BX+688,BY+392],[BX+772,BY+360],[BX+838,BY+306],[BX+880,BY+262]],mach.route,'#39e6a3',-120);
   drawRunner(g,BX+688,BY+386,true);
   drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+724,ground-162,-1]]);
-  forecastSign(BX+16,BY+44,'recovery');
-  drawGuardStrip([['MARA',38,'SEARCHING','away 2.6s'],['TOLL',24,'CALM','turns 3.4s'],
-    ['VESK',16,'CALM','away 4.1s'],['ODILE',6,'CALM','turns 4.8s']]);
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   // proof strip: scale + bot + grade in ONE line, scene stays dominant
   plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
   text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);
@@ -397,7 +391,7 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#9333d6'){
   g.quadraticCurveTo(x,top+40,x+18*dir,top+54);
   g.quadraticCurveTo(x+30*dir,top+120,x+26*dir,ground);
   g.quadraticCurveTo(x,ground-12,x-34*dir,ground); g.closePath(); g.fill();
-  g.strokeStyle='#ffffff'; g.lineWidth=3.6; g.stroke();
+  g.strokeStyle='#ffffff'; g.lineWidth=5.2; g.stroke();
   // boots
   g.fillStyle='#1c1409';
   g.fillRect(x-6,ground-4,34*dir,10); g.fillRect(x-26*dir,ground-4,26*dir,10);
@@ -440,9 +434,9 @@ function sideBeam(x,y,dir,len,state,curtainX){
   const col=seen?'255,38,38':'255,122,0';
   g.beginPath(); g.moveTo(x,y);
   g.lineTo(x+dir*len,y-84); g.lineTo(x+dir*len,y+96); g.closePath();
-  g.fillStyle=`rgba(${col},.5)`; g.fill();
-  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=4; g.stroke();
-  g.strokeStyle='rgba(255,255,255,.95)'; g.lineWidth=3.4;
+  g.fillStyle=`rgba(${col},.66)`; g.fill();
+  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=5.5; g.stroke();
+  g.strokeStyle='rgba(255,255,255,.98)'; g.lineWidth=5;
   g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len*0.8,y+6); g.stroke();
   if(curtainX){ // spray dissolve inside curtain + hot entry edge
     g.save(); g.beginPath(); g.rect(curtainX,BY,300,BH); g.clip();
@@ -480,7 +474,7 @@ function sideRunner(x,ground,hidden,label){
   g.quadraticCurveTo(x+34,ground-128,x+44,ground-78);
   g.quadraticCurveTo(x+48,ground-30,x+36,ground);
   g.quadraticCurveTo(x,ground-14,x-44,ground); g.closePath(); g.fill();
-  g.strokeStyle='#eafff2'; g.lineWidth=3.4; g.stroke();
+  g.strokeStyle='#eafff2'; g.lineWidth=5; g.stroke();
   g.fillStyle='#f2c99a'; g.beginPath(); g.arc(x+30,ground-104,19,0,7); g.fill();
   g.fillStyle='#0e2a1e'; g.beginPath(); g.arc(x+28,ground-112,20,Math.PI*0.9,Math.PI*2.05); g.fill();
   g.fillStyle='#1c1409'; g.beginPath(); g.arc(x+40,ground-103,3,0,7); g.fill();
@@ -576,15 +570,15 @@ function drawCausalLoop(kind, anchors){
   }
   steps.forEach((st,i)=>{
     const [x,y,side]=anchors[i];
-    g.font='800 15px Georgia,serif';
-    const w=g.measureText(st.verb).width+24;
+    g.font='800 16.5px Georgia,serif';
+    const w=g.measureText(st.verb).width+26;
     const tx=side<0?x-22-w:side>0?x+22:x-w/2, ty=y-15;
     g.fillStyle='rgba(40,8,6,.94)'; g.beginPath(); g.roundRect(tx,ty,w,30,8); g.fill();
     g.strokeStyle='#ffd166'; g.lineWidth=2.4; g.stroke();
-    text(g,st.verb,tx+w/2,y,15,'#ffe9b8','center',800);
-    g.fillStyle='#7a1f1f'; g.beginPath(); g.arc(x,y,17,0,7); g.fill();
+    text(g,st.verb,tx+w/2,y,16.5,'#ffe9b8','center',800);
+    g.fillStyle='#7a1f1f'; g.beginPath(); g.arc(x,y,19,0,7); g.fill();
     g.strokeStyle='#ffd166'; g.lineWidth=3.2; g.stroke();
-    text(g,String(i+1),x,y+1,17,'#ffffff','center',800);
+    text(g,String(i+1),x,y+1,19,'#ffffff','center',800);
   });
 }
 
@@ -624,7 +618,7 @@ function sceneSideCover(){
   sideRunner(BX+712,ground,true,'YOU \u00b7 HIDDEN 18%');
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+318,ground-196,1],[BX+118,ground-150,1],[BX+712,ground-162,-1]]);
-  forecastSign(BX+16,BY+14,'cover');
+  // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
 }
 function sceneSideSeen(){
@@ -640,9 +634,7 @@ function sceneSideSeen(){
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN 100%');
   drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+800,ground-252,0],[BX+688,ground-122,-1],[BX+812,ground-162,1]]);
-  forecastSign(BX+16,BY+44,'seen');
-  drawGuardStrip([['TOLL',100,'SEEN','break line!'],['VESK',31,'SEARCHING','away 1.8s'],
-    ['MARA',58,'WARY','turns 2.2s'],['HESK',12,'CALM','turns 3.6s']]);
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
 function sceneSideClatter(){
@@ -659,9 +651,7 @@ function sceneSideClatter(){
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN 9%');
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
   drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,1],[BX+128,BY+392,1],[BX+762,BY+160,-1]]);
-  forecastSign(BX+250,BY+44,'clatter');
-  drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
-    ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
 function sceneSideRecovery(){
@@ -676,9 +666,7 @@ function sceneSideRecovery(){
   sideRunner(BX+724,ground,true,'YOU \u00b7 COOLING 18%');
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
   drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+724,ground-162,-1]]);
-  forecastSign(BX+16,BY+44,'recovery');
-  drawGuardStrip([['MARA',38,'SEARCHING','away 2.6s'],['TOLL',24,'CALM','turns 3.4s'],
-    ['VESK',16,'CALM','away 4.1s'],['ODILE',6,'CALM','turns 4.8s']]);
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
   text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);
 }

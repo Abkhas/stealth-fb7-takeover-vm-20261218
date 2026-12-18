@@ -214,3 +214,12 @@ export function causalLoop(kind){
 export function causalLoopLine(kind){
   return causalLoop(kind).map((s,i)=>`${i+1} ${s.verb}`).join(' \u2192 ');
 }
+
+// r24 declutter for INKPAW legibility: forecast board + guard strip
+// cut from every side scene (timer already on watcher name plate,
+// breadth in priced footer/proof strip); chain + actors get the
+// contrast budget instead. One statement per system at shrink.
+export function sheetDeclutter(){
+  return ['forecast board cut','guard strip cut','timer on name plate','chain badges enlarged','beam alpha .66'];
+}
+export function sheetDeclutterLine(){ return sheetDeclutter().join(' | '); }
