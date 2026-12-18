@@ -120,7 +120,7 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   g.beginPath(); g.arc(cx, cy, r + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct / 100); g.stroke();
   // r61 one-line chip: behaviour timer now lives in the slate
   // WATCH column, so the scene chip is name/%/state only
-  const label = `${name} ${pct}% ${state}`;
+  const label = main ? `${name} ${pct}% ${state}` : `${name} ${pct}%`; // r63 second chip state in NIGHT WATCH
   g.font = '800 19px Georgia,serif';
   const w = g.measureText(label).width + 24;
   const lx = Math.max(BX + 16, Math.min(BX + 992 - w, cx - w / 2)), ly = Math.min(cy + r + 20, BY + 428); // clear of slate

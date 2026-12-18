@@ -1,6 +1,7 @@
-// THE SALTRAIN LEDGER — r62 recovery watch: NIGHT WATCH two-line
-// guard rows (state/next/cools-forgets), RECOVERY step pill
-// in-scene, slate place name cut. r61 declutter moving cover: rain slides
+// THE SALTRAIN LEDGER — r63 density subtract: duplicate scene
+// chips/legend/small slate lines cut, recovery pill + NIGHT
+// WATCH kept, remaining text larger. r62 recovery watch.
+// r61 declutter moving cover: rain slides
 // pill + ghost trail, one-line guard chips (timers in slate
 // WATCH), belief bubble one row, GHOST/HIDE words cut, bigger
 // guards/player. r60 priced Next Move slate + watch + tricks.
@@ -57,21 +58,12 @@ function header(round, alarm, time, loot, state, stateColor) {
 }
 function footerCover(round = 1) {
   plate(g, 8, 588, 1016, 44, '#0d1420', '#39e6a3', 6);
-  text(g, proofStripLine(), 512, 601, 18, '#a7ffc9', 'center', 800);
-  // r55 cone legend, compact so the campaign rail fits beside it
-  const legend = [['#ffe9a8', 'CALM'], ['#ff7a00', 'WARY'], ['#ffbe28', '?'], ['#ff2d2d', '!']];
-  let lx = 24;
-  g.font = '800 14px Georgia,serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
-  for (const [col, word] of legend) {
-    g.fillStyle = col;
-    g.beginPath(); g.moveTo(lx, 621); g.lineTo(lx + 17, 614); g.lineTo(lx + 17, 628); g.closePath(); g.fill();
-    g.fillStyle = '#f3e5c3'; g.fillText(word, lx + 21, 621);
-    lx += 25 + g.measureText(word).width + 12;
-  }
+  text(g, proofStripLine(), 512, 601, 19, '#a7ffc9', 'center', 800);
+  // r63 cone legend cut: state words + ?/! symbols carry it
   // r59 campaign rail: 12 round nodes on a dashed path, gold
   // stars cleared, teal ring current — proof as a picture,
   // not a counts line (rival map/roster surfaces cited at r58)
-  const nodes = campaignProof(round), nx0 = 352, ndx = 27, ny = 621;
+  const nodes = campaignProof(round), nx0 = 92, ndx = 34, ny = 621;
   g.strokeStyle = 'rgba(232,196,106,.75)'; g.lineWidth = 2.4; g.setLineDash([6, 5]);
   g.beginPath(); g.moveTo(nx0, ny); g.lineTo(nx0 + ndx * 11, ny); g.stroke(); g.setLineDash([]);
   nodes.forEach((kind, i) => {
@@ -93,9 +85,8 @@ function nextMoveSlate(kind) {
   // exactly these three surfaces). Campaign rail/footer kept.
   const b = nextMoveBoard(kind), y = 502;
   plate(g, 8, y, 1016, 84, '#10131c', '#c9a24d', 6);
-  text(g, 'NEXT MOVE', 20, y + 30, 21, '#f3e5c3', 'left', 800);
-  text(g, 'priced in seconds', 24, y + 52, 14, '#ffd166', 'left', 800);
-  text(g, 'TRICKS cork-$25 prints-$40', 20, y + 70, 11, '#ffd166', 'left', 800);
+  text(g, 'NEXT MOVE', 20, y + 42, 24, '#f3e5c3', 'left', 800);
+  // r63 priced/tricks micro-lines cut (options + proof carry them)
   b.options.forEach((o, i) => {
     const x = 174 + i * 204;
     g.fillStyle = 'rgba(255,243,214,.07)';
@@ -103,16 +94,16 @@ function nextMoveSlate(kind) {
     g.strokeStyle = o.color; g.lineWidth = 2.6; g.stroke();
     g.fillStyle = o.color; g.beginPath(); g.arc(x + 24, y + 30, 14, 0, 7); g.fill();
     text(g, String(o.n), x + 24, y + 31, 17, '#10131c', 'center', 800);
-    text(g, o.title, x + 46, y + 31, 20, '#ffffff', 'left', 800);
-    text(g, o.sub, x + 14, y + 60, 15, o.color, 'left', 800);
+    text(g, o.title, x + 46, y + 30, 22, '#ffffff', 'left', 800);
+    text(g, o.sub, x + 14, y + 61, 16, o.color, 'left', 800);
   });
   const wx = 792, rw = recoveryWatch(kind);
-  text(g, 'NIGHT WATCH', wx, y + 15, 15, '#8a97ad', 'left', 800);
+  text(g, 'NIGHT WATCH', wx, y + 15, 16, '#8a97ad', 'left', 800);
   rw.rows.forEach((w, i) => {
     const wy = y + 33 + i * 27;
     g.fillStyle = w[4]; g.beginPath(); g.arc(wx + 7, wy - 4, 6, 0, 7); g.fill();
-    text(g, `${w[0]} ${w[1]}% ${w[2]}`, wx + 20, wy - 4, 15, '#f3e5c3', 'left', 800);
-    text(g, w[3], wx + 20, wy + 11, 12.5, w[4], 'left', 800);
+    text(g, `${w[0]} ${w[1]}% ${w[2]}`, wx + 20, wy - 4, 16, '#f3e5c3', 'left', 800);
+    text(g, w[3], wx + 20, wy + 11, 13.5, w[4], 'left', 800);
   });
 }
 function sentence(kind, x = BX + 34, y = BY + 44) {
@@ -227,10 +218,7 @@ function sceneClatter() {
   topGuard(g, 905, 355, 3.6, 'ODILE', 9, 'CALM', 'listens 4.0s', '#2f5d50');
   topRoute(g, [[735, 265], [830, 210], [920, 158]]);
   topPlayer(g, 735, 265, true, 'YOU · HIDDEN');
-  g.fillStyle = 'rgba(255,243,214,.95)';
-  g.beginPath(); g.roundRect(BX + 300 - 118, BY + 438 - 17, 236, 34, 9); g.fill(); // r60 clear of slate
-  g.strokeStyle = '#b8860b'; g.lineWidth = 2.4; g.stroke();
-  text(g, '♪ heard, not seen', BX + 300, BY + 438, 19, '#5c3d00', 'center', 800);
+  // r63 heard pill cut: sentence carries it
   recoveryPill('clatter', 795, 318);
   sentence('clatter');
   nextMoveSlate('clatter');
@@ -258,7 +246,7 @@ function sceneRecovery() {
   topGuard(g, 850, 395, 3.8, 'TOLL', 18, 'CALM', 'scents 2.8s', '#3f6fb5');
   topRoute(g, [[725, 305], [820, 320], [890, 282], [928, 262]]);
   topPlayer(g, 725, 305, true, 'YOU · COOLING');
-  coolsBar(725, 168, 76, 18); // r56 clear of YOU label
+  // r63 cools bar cut: recovery pill carries 76%->18%
   recoveryPill('recovery', 725, 392);
   sentence('recovery');
   nextMoveSlate('recovery');

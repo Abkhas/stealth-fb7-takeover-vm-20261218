@@ -531,3 +531,13 @@ export function recoveryWatchLine(kind){
   const r = recoveryWatch(kind);
   return 'NIGHT WATCH ' + r.rows.map(w=>`${w[0]} ${w[1]}% ${w[2]} ${w[3]}`).join(' | ') + ' | ' + r.pill;
 }
+
+// r63 density subtract: r62 verdicts cited crowded/overlapping
+// labels (VM55/r43/GLOAMWICK). Duplicates cut, depth kept:
+// cone legend, slate micro-lines, heard pill, cools bar, second
+// guard chip state word. Recovery pill + NIGHT WATCH + priced
+// options + campaign rail remain; remaining text enlarged.
+export function densitySubtract(){
+  return ['cone legend cut state symbols carry','slate micro lines cut options enlarged','heard pill cut sentence carries','cools bar cut recovery pill carries','second chip name percent watch carries state','recovery night watch rail kept'];
+}
+export function densitySubtractLine(){ return densitySubtract().join(' | '); }
