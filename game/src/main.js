@@ -367,9 +367,9 @@ function rainCurtain(x,w,label){
   grad.addColorStop(0,'rgba(243,229,195,0)'); grad.addColorStop(.16,'rgba(243,229,195,.9)');
   grad.addColorStop(.84,'rgba(243,229,195,.9)'); grad.addColorStop(1,'rgba(243,229,195,0)');
   g.fillStyle=grad; g.fillRect(x,BY,w,BH-6);
-  g.strokeStyle='rgba(255,255,255,.65)'; g.lineWidth=1.7;
-  for(let i=0;i<90;i++){ const rx=x+16+((i*47)%(w-32)), ry=BY+14+((i*83)%(BH-70));
-    g.beginPath(); g.moveTo(rx,ry); g.lineTo(rx-7,ry+26); g.stroke(); }
+  g.strokeStyle='rgba(255,255,255,.45)'; g.lineWidth=1.6;
+  for(let i=0;i<44;i++){ const rx=x+16+((i*47)%(w-32)), ry=BY+14+((i*83)%(BH-70));
+    g.beginPath(); g.moveTo(rx,ry); g.lineTo(rx-6,ry+20); g.stroke(); }
   // wind arrow over the curtain: it slides east in 2.4s
   const ay=BY+34;
   g.strokeStyle='#0b6e5d'; g.fillStyle='#0b6e5d'; g.lineWidth=7; g.lineCap='round';
@@ -428,22 +428,32 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0'){
   return {lx,ly};
 }
 // horizontal vision beam that dies where it enters the rain curtain
+// r31 crisp cone (INKPAW loss call: side-on cones fuzzier, screen
+// busier): narrower beam, dark ink under-outline + hot edge rays so
+// both edges read as hard lines at shrink, spray trimmed to the
+// entry slice only instead of fogging the whole curtain width.
 function sideBeam(x,y,dir,len,state,curtainX){
   const seen=state==='SEEN';
   const col=seen?'255,38,38':'255,122,0';
+  const top=y-76, bot=y+88;
   g.beginPath(); g.moveTo(x,y);
-  g.lineTo(x+dir*len,y-84); g.lineTo(x+dir*len,y+96); g.closePath();
-  g.fillStyle=`rgba(${col},.80)`; g.fill();
-  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=7; g.stroke();
+  g.lineTo(x+dir*len,top); g.lineTo(x+dir*len,bot); g.closePath();
+  g.fillStyle=`rgba(${col},.86)`; g.fill();
+  g.strokeStyle='rgba(20,8,4,.92)'; g.lineWidth=11; g.lineJoin='round'; g.stroke();
+  g.strokeStyle=seen?'#ff2d2d':'#ff9d00'; g.lineWidth=5.5; g.stroke();
+  // crisp white-hot edge rays along both beam edges
+  g.strokeStyle='rgba(255,255,255,.95)'; g.lineWidth=2.6; g.lineCap='round';
+  g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,top); g.stroke();
+  g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,bot); g.stroke();
   g.strokeStyle='rgba(255,255,255,.98)'; g.lineWidth=5;
   g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len*0.8,y+6); g.stroke();
   if(curtainX){ // spray dissolve inside curtain + hot entry edge
     g.save(); g.beginPath(); g.rect(curtainX,BY,300,BH); g.clip();
-    g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,y-84); g.lineTo(x+dir*len,y+96); g.closePath();
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x+dir*len,top); g.lineTo(x+dir*len,bot); g.closePath();
     g.fillStyle='rgba(243,229,195,.55)'; g.fill();
-    for(let i=0;i<80;i++){ const rx=curtainX+8+((i*41)%280), ry=y-52+((i*67)%118);
-      g.fillStyle=`rgba(255,255,255,${0.35+((i*29)%50)/100})`;
-      g.beginPath(); g.arc(rx,ry,2.4+((i*13)%4),0,7); g.fill(); }
+    for(let i=0;i<34;i++){ const rx=curtainX+8+((i*41)%118), ry=y-46+((i*67)%104);
+      g.fillStyle=`rgba(255,255,255,${0.3+((i*29)%40)/100})`;
+      g.beginPath(); g.arc(rx,ry,2+((i*13)%3),0,7); g.fill(); }
     g.restore();
     g.strokeStyle='#ff7a1a'; g.lineWidth=7; g.lineCap='round';
     g.beginPath(); g.moveTo(curtainX+3,y-46); g.lineTo(curtainX+3,y+58); g.stroke();
@@ -689,8 +699,8 @@ function sceneSideSeen(){
   sideBeam(BX+504,ground-122,1,360,'SEEN',null);
   sideWatcher(BX+430,ground,1,'TOLL \u00b7 break line!','REMEMBERS: EAST !',100,'SEEN','#3f6fb5');
   // lint smoke cloud swallowing the beam end
-  for(let i=0;i<26;i++){ const cx=BX+800+((i*53)%130)-65, cy=ground-150+((i*71)%150);
-    g.fillStyle=`rgba(230,238,245,${0.16+((i*29)%30)/100})`;
+  for(let i=0;i<14;i++){ const cx=BX+800+((i*53)%130)-65, cy=ground-150+((i*71)%150);
+    g.fillStyle=`rgba(230,238,245,${0.13+((i*29)%24)/100})`;
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN \u2014 RUN');
   drawCauseSentence('seen',BX+26,BY+118);
@@ -704,8 +714,8 @@ function sceneSideClatter(){
   stairBackdrop(g,BX,BY,BW,BH);
   drawGate(g,BX+934,BY+128,true,1.15);
   sideGhost(BX+128,BY+492);
-  g.strokeStyle='#ffd166'; g.lineWidth=4.4;
-  for(const r of [30,56,84]){ g.beginPath(); g.arc(BX+252,BY+424,r,0,7); g.stroke(); }
+  g.strokeStyle='rgba(255,209,102,.55)'; g.lineWidth=3.6;
+  for(const r of [30,58]){ g.beginPath(); g.arc(BX+252,BY+424,r,0,7); g.stroke(); }
   sidePrints(BX+196,BX+420,BY+452,5,30,-96,-0.33,false);
   sideBeam(BX+452,BY+218,-1,290,'SEARCHING',null);
   sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
@@ -748,9 +758,9 @@ function inkCohesion(){
   g.fillStyle=wg; g.fillRect(0,0,1024,640);
   let seed=1234567;
   const rnd=()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; };
-  for(let i=0;i<1100;i++){
+  for(let i=0;i<450;i++){
     const x=rnd()*1024, y=rnd()*640;
-    g.fillStyle=rnd()>0.5?'rgba(255,246,220,.05)':'rgba(6,8,14,.07)';
+    g.fillStyle=rnd()>0.5?'rgba(255,246,220,.04)':'rgba(6,8,14,.05)';
     g.fillRect(x,y,1.6,1.6);
   }
 }

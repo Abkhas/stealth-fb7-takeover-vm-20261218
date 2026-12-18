@@ -272,3 +272,13 @@ export function brightFloor(){
   return ['bright floor four places','actors brighter outline','dashed arrows sag below verbs','route dash thinner','HIDE cover kept'];
 }
 export function brightFloorLine(){ return brightFloor().join(' | '); }
+
+// r31 crisp cone + crowd trim near cone (INKPAW loss call: side-on
+// cones fuzzier, screen busier): narrower beam with dark ink
+// under-outline and white-hot edge rays, spray only at curtain
+// entry slice, rain streaks halved, smoke puffs and clatter rings
+// cut, ink grain halved. Bright floor + HIDE kept from r29/r30.
+export function crispCone(){
+  return ['narrower beam ink outline','white-hot edge rays','spray entry slice only','rain streaks halved','smoke rings grain trimmed','bright floor HIDE kept'];
+}
+export function crispConeLine(){ return crispCone().join(' | '); }
