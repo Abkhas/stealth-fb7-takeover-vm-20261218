@@ -9,7 +9,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence, coverHiding } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -533,6 +533,46 @@ function sideDesk(x,ground){
 }
 
 
+
+// r29 explicit hiding spot: foreground crate stack + barrels the
+// runner crouches BEHIND (legs occluded), teal safe rim on top edge,
+// HIDE painted on the wood - cover you can point at, not implied.
+function sideCover(x,ground,label='HIDE'){
+  const crate=(cx,cy,w,h)=>{
+    g.fillStyle='#8a5a33'; g.fillRect(cx,cy,w,h);
+    g.fillStyle='#a06a3c'; g.fillRect(cx,cy,w,10);
+    g.strokeStyle='#4a3220'; g.lineWidth=3.4; g.strokeRect(cx,cy,w,h);
+    g.lineWidth=2.6; g.beginPath();
+    g.moveTo(cx,cy); g.lineTo(cx+w,cy+h); g.moveTo(cx+w,cy); g.lineTo(cx,cy+h); g.stroke();
+  };
+  // barrels right of crates
+  for(const [bx,bh] of [[x+118,86],[x+158,64]]){
+    g.fillStyle='#6e4a2b'; g.beginPath();
+    g.moveTo(bx,ground); g.quadraticCurveTo(bx-8,ground-bh/2,bx+2,ground-bh);
+    g.lineTo(bx+38,ground-bh); g.quadraticCurveTo(bx+48,ground-bh/2,bx+40,ground);
+    g.closePath(); g.fill();
+    g.strokeStyle='#3d2a16'; g.lineWidth=3; g.stroke();
+    g.strokeStyle='#c9a24d'; g.lineWidth=3.4;
+    for(const fy of [0.22,0.55,0.86]){ g.beginPath();
+      g.moveTo(bx-3,ground-bh*fy); g.lineTo(bx+43,ground-bh*fy); g.stroke(); }
+    g.fillStyle='#8a683f'; g.beginPath(); g.ellipse(bx+20,ground-bh,19,6,0,0,7); g.fill();
+  }
+  crate(x,ground-78,116,78);
+  crate(x+16,ground-138,84,62);
+  // teal safe rim: this side of the stack is out of the beam
+  g.strokeStyle='#39e6a3'; g.lineWidth=5; g.lineCap='round';
+  g.beginPath(); g.moveTo(x+14,ground-140); g.lineTo(x+102,ground-140); g.stroke();
+  g.beginPath(); g.moveTo(x+116,ground-80); g.lineTo(x+198,ground-80); g.stroke();
+  // HIDE painted on the big crate, cream paint + ink shadow
+  g.font='800 24px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+60,ground-37);
+  g.fillStyle='#fff3d6'; g.fillText(label,x+58,ground-39);
+  // eye-slash mark over the word: unseen here
+  g.strokeStyle='#39e6a3'; g.lineWidth=3.6;
+  g.beginPath(); g.ellipse(x+58,ground-62,17,9,0,0,7); g.stroke();
+  g.beginPath(); g.moveTo(x+44,ground-72); g.lineTo(x+72,ground-52); g.stroke();
+}
+
 // r23 interlock verbs: numbered causal chain pinned ON the objects -
 // prints lie -> belief flips -> watcher burns her timer on the ghost
 // -> you cool. Fat gold arrows connect badge to badge so the loop
@@ -558,17 +598,23 @@ function drawCausalLoop(kind, anchors){
     g.lineTo(x1-16*Math.cos(ang+0.42),y1-16*Math.sin(ang+0.42));
     g.closePath(); g.fill();
   }
+  // r29: one duplicate verb per scene is NOT painted (chest badge /
+  // cause sentence already says it) - 3 verbs, 4 rings, less label
+  // mass near the cone. Rings + arrows still carry the loop order.
+  const skipVerb={cover:1,recovery:1,seen:0,clatter:1}[kind];
   steps.forEach((st,i)=>{
     const [x,y,side]=anchors[i];
     g.font='800 20px Georgia,serif';
     const w=g.measureText(st.verb).width;
     const tx=side<0?x-30-w:side>0?x+30:x-w/2;
-    // painted verb: ink shadow pass, cream paint pass, brush underline
-    g.textAlign='left'; g.textBaseline='middle';
-    g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,y+2);
-    g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,y);
-    g.strokeStyle='rgba(255,209,102,.85)'; g.lineWidth=4; g.lineCap='round';
-    g.beginPath(); g.moveTo(tx+2,y+15); g.lineTo(tx+w-2,y+13); g.stroke();
+    if(i!==skipVerb){
+      // painted verb: ink shadow pass, cream paint pass, brush underline
+      g.textAlign='left'; g.textBaseline='middle';
+      g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,y+2);
+      g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,y);
+      g.strokeStyle='rgba(255,209,102,.85)'; g.lineWidth=4; g.lineCap='round';
+      g.beginPath(); g.moveTo(tx+2,y+15); g.lineTo(tx+w-2,y+13); g.stroke();
+    }
     // numbered chalk ring pinned on the object
     g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,21,0,7); g.fill();
     g.strokeStyle='#fff3d6'; g.lineWidth=4; g.stroke();
@@ -627,7 +673,8 @@ function sceneSideCover(){
   drawCauseSentence('cover',BX+26,BY+82);
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   drawGate(g,BX+902,BY+330,true,1.85);
-  drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+318,ground-196,1],[BX+118,ground-150,1],[BX+712,ground-162,-1]]);
+  sideCover(BX+592,ground);
+  drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+318,ground-196,1],[BX+118,ground-150,1],[BX+700,ground-252,-1]]);
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
 }
@@ -644,7 +691,8 @@ function sceneSideSeen(){
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN \u2014 RUN');
   drawCauseSentence('seen',BX+26,BY+118);
-  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+756,ground-252,-1],[BX+688,ground-122,-1],[BX+812,ground-162,-1]]);
+  sideCover(BX+700,ground,'HIDE');
+  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+900,ground-300,-1],[BX+620,ground-252,-1],[BX+830,ground-252,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -662,7 +710,8 @@ function sceneSideClatter(){
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('clatter',BX+26,BY+104);
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
-  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1],[BX+762,BY+196,-1]]);
+  sideCover(BX+648,BY+262);
+  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1],[BX+762,BY+96,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
@@ -678,7 +727,8 @@ function sceneSideRecovery(){
   sideRunner(BX+712,ground,true,'YOU \u00b7 COOLING');
   drawCauseSentence('recovery',BX+26,BY+118);
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
-  drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+724,ground-162,-1]]);
+  sideCover(BX+600,ground);
+  drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+330,ground-196,1],[BX+118,ground-150,1],[BX+712,ground-252,-1]]);
   // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
   text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);

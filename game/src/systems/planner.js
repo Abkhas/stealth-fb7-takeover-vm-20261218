@@ -253,3 +253,12 @@ export function inWorldChain(){
   return ['chalk dashed arrows','painted verbs no plates','chalk number rings','painted sentence','painted names','beam label cut','ink grain vignette'];
 }
 export function inWorldChainLine(){ return inWorldChain().join(' | '); }
+
+// r29 label/cone + cover hiding: duplicate painted verb dropped per
+// scene (3 verbs, 4 rings), remaining verbs anchored clear of the
+// beam, and cover drawn as explicit foreground hiding spots (crate
+// stack + barrels the runner crouches behind, HIDE painted on wood).
+export function coverHiding(){
+  return ['3 painted verbs 4 rings','duplicate verb cut','verbs clear of beam','crate barrel hiding spot','HIDE painted on crate','runner legs behind cover'];
+}
+export function coverHidingLine(){ return coverHiding().join(' | '); }
