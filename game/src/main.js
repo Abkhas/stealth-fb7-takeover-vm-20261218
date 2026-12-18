@@ -427,7 +427,7 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
   // r42: big painted state word kept from r38/r41 glance fix
-  if(scale>=0.8){
+  if(scale>=1.0){ // r49: big state word main watcher only
     g.font='800 37px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
     g.fillStyle='rgba(6,8,14,.92)'; g.fillText(state,x+2,top-70);
     g.fillStyle=state==='SEEN'?'#ff6b5e':state==='WARY'?'#ffb35c':'#ffd166';
@@ -624,25 +624,26 @@ function drawCausalLoop(kind, anchors){
   // r46 callout cut: only TWO painted verbs per scene (priced cause
   // + payoff); belief/chase verbs cut - badge/sentence/actors say it,
   // rings+arrows still carry order. Fewer words, same machine.
-  const skipVerb=[]; // r48: all four causal verbs painted
+  const skipVerb=[]; // r49: all four verbs, anchored in clear sky/floor
   steps.forEach((st,i)=>{
-    const [x,y,side]=anchors[i];
-    g.font='800 20px Georgia,serif';
+    const [x,y,side,dx=0,dy=0]=anchors[i];
+    g.font='800 22px Georgia,serif';
     const w=g.measureText(st.verb).width;
-    const tx=side<0?x-30-w:side>0?x+30:x-w/2;
+    const tx=dx!==0?x+dx:(side<0?x-30-w:side>0?x+30:x-w/2);
+    const ty=y+dy;
     if(!skipVerb.includes(i)){
       // painted verb: ink shadow pass, cream paint pass, brush underline
       g.textAlign='left'; g.textBaseline='middle';
-      g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,y+2);
-      g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,y);
+      g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,ty+2);
+      g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,ty);
       g.strokeStyle='rgba(255,209,102,.85)'; g.lineWidth=4; g.lineCap='round';
-      g.beginPath(); g.moveTo(tx+2,y+15); g.lineTo(tx+w-2,y+13); g.stroke();
+      g.beginPath(); g.moveTo(tx+2,ty+16); g.lineTo(tx+w-2,ty+14); g.stroke();
     }
     // numbered chalk ring pinned on the object
-    g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,21,0,7); g.fill();
+    g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,18,0,7); g.fill();
     g.strokeStyle='#fff3d6'; g.lineWidth=4; g.stroke();
     g.strokeStyle='rgba(255,209,102,.7)'; g.lineWidth=1.8;
-    g.beginPath(); g.arc(x,y,25.5,0.4,5.4); g.stroke();
+    g.beginPath(); g.arc(x,y,22,0.4,5.4); g.stroke();
     text(g,String(i+1),x,y+1,20,'#ffffff','center',800);
   });
 }
@@ -692,37 +693,37 @@ function balcony(x,ground){
 function sceneSideCover(){
   header(1,22,'0:12.0',null,'NEAR MISS','#ffb35c');
   const FY=quayBackdrop(g,BX,BY,BW,BH), ground=FY+64;
-  sideDesk(BX+452,ground);
-  sideGhost(BX+118,ground);
-  sidePrints(BX+180,BX+430,ground+34,6,-56,-72,0,false);
-  sideBeam(BX+392,ground-122,1,430,'WARY',BX+560);
-  sideWatcher(BX+318,ground,1,'MARA \u00b7 looks away 1.4s','BELIEVES WEST',45,'WARY','#b44bf0',1.16);
+  sideDesk(BX+486,ground);
+  sideWatcher(BX+92,ground,1,'HESK \u00b7 turns 3.1s','EAST ? 22%',22,'CALM','#3f6fb5',0.82);
+  sideGhost(BX+238,ground);
+  sidePrints(BX+292,BX+452,ground+34,5,-56,-72,0,false);
+  sideBeam(BX+424,ground-122,1,400,'WARY',BX+560);
+  sideWatcher(BX+356,ground,1,'MARA \u00b7 away 1.4s','WEST ? 45%',45,'WARY','#b44bf0',1.10);
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
   sideRunner(BX+700,ground,true,'YOU \u00b7 HIDDEN',1.58);
   drawCauseSentence('cover',BX+26,BY+64);
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   drawGate(g,BX+902,BY+330,true,1.85);
   sideCover(BX+592,ground);
-  balcony(BX+150,ground-196); sideWatcher(BX+150,ground-196,1,'HESK \u00b7 turns 3.1s','BELIEVES EAST',22,'CALM','#3f6fb5',0.58);
-  drawCausalLoop('cover',[[BX+305,ground-24,-1],[BX+372,ground-168,1],[BX+118,ground-96,1],[BX+700,ground-252,-1]]);
+  drawCausalLoop('cover',[[BX+372,ground-16,0,-196,44],[BX+420,ground-150,0,24,-118],[BX+238,ground-96,0,-176,-128],[BX+700,ground-252,0,-176,8]]);
   footerCover();
 }
 function sceneSideSeen(){
   header(2,64,'1:01.4',540,'SEEN','#ff6b5e');
   const FY=vaultBackdrop(g,BX,BY,BW,BH), ground=FY+64;
   drawGate(g,BX+902,BY+330,false,1.6);
-  sideDesk(BX+150,ground);
+  sideDesk(BX+104,ground);
+  sideWatcher(BX+248,ground,-1,'VESK \u00b7 away 1.8s','WEST ? 31%',31,'SEARCHING','#5d3a63',0.82);
   sideBeam(BX+504,ground-122,1,360,'SEEN',null);
-  sideWatcher(BX+430,ground,1,'TOLL \u00b7 break line!','BELIEVES EAST',100,'SEEN','#3f6fb5');
+  sideWatcher(BX+430,ground,1,'TOLL \u00b7 break line!','EAST ! 100%',100,'SEEN','#3f6fb5');
   // lint smoke cloud swallowing the beam end
   for(let i=0;i<26;i++){ const cx=BX+800+((i*53)%130)-65, cy=ground-150+((i*71)%150);
     g.fillStyle=`rgba(230,238,245,${0.16+((i*29)%30)/100})`;
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN \u2014 RUN');
-  drawCauseSentence('seen',BX+26,BY+118);
+  drawCauseSentence('seen',BX+26,BY+112);
   sideCover(BX+700,ground,'HIDE');
-  balcony(BX+150,ground-196); sideWatcher(BX+150,ground-196,1,'VESK \u00b7 away 1.8s','BELIEVES WEST',31,'SEARCHING','#5d3a63',0.58);
-  drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+900,ground-300,-1],[BX+540,ground-252,1],[BX+760,ground-300,0]]);
+  drawCausalLoop('seen',[[BX+430,ground-196,0,-196,-58],[BX+760,ground-236,0,-126,62],[BX+620,ground-252,0,34,-58],[BX+812,ground-300,0,-116,-38]]);
   footerCover();
 }
 function sceneSideClatter(){
@@ -734,14 +735,14 @@ function sceneSideClatter(){
   for(const r of [30,56,84]){ g.beginPath(); g.arc(BX+252,BY+424,r,0,7); g.stroke(); }
   sidePrints(BX+196,BX+420,BY+452,5,30,-96,-0.33,false);
   sideBeam(BX+452,BY+218,-1,290,'SEARCHING',null);
-  sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','BELIEVES GHOST',62,'SEARCHING');
+  sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','GHOST ? 62%',62,'SEARCHING');
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind slides it \u2192');
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN');
   drawCauseSentence('clatter',BX+26,BY+104);
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
   sideCover(BX+648,BY+262);
-  sideWatcher(BX+880,BY+492,-1,'ODILE \u00b7 turns 4.0s','BELIEVES EAST',9,'CALM','#2f5d50',0.58);
-  drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+160,-1],[BX+128,BY+392,1],[BX+660,BY+110,1]]);
+  sideWatcher(BX+872,BY+492,-1,'ODILE \u00b7 turns 4.0s','EAST ? 9%',9,'CALM','#2f5d50',0.86);
+  drawCausalLoop('clatter',[[BX+252,BY+330,0,-214,-44],[BX+526,BY+160,0,-252,6],[BX+128,BY+392,0,44,78],[BX+762,BY+110,0,-236,52]]);
   footerCover();
 }
 function sceneSideRecovery(){
@@ -750,15 +751,15 @@ function sceneSideRecovery(){
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+410,ground+34,6,-110,-72,0,false);
   sideBeam(BX+404,ground-122,1,420,'SEARCHING',BX+570);
-  sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','BELIEVES WEST',38,'SEARCHING');
+  sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','WEST ? 38%',38,'SEARCHING');
   rainCurtain(BX+570,290,'RAIN SHADE \u00b7 it cools you');
   drawGate(g,BX+902,BY+330,true,1.75);
   sideRunner(BX+712,ground,true,'YOU \u00b7 COOLING');
   drawCauseSentence('recovery',BX+26,BY+118);
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
   sideCover(BX+600,ground);
-  balcony(BX+880,ground-196); sideWatcher(BX+880,ground-196,-1,'TOLL \u00b7 turns 2.8s','BELIEVES EAST',18,'CALM','#3f6fb5',0.58);
-  drawCausalLoop('recovery',[[BX+295,ground-24,-1],[BX+384,ground-168,1],[BX+118,ground-96,1],[BX+712,ground-252,-1]]);
+  sideWatcher(BX+922,ground,-1,'TOLL \u00b7 turns 2.8s','EAST ? 18%',18,'CALM','#3f6fb5',0.82);
+  drawCausalLoop('recovery',[[BX+360,ground-16,0,-196,44],[BX+396,ground-150,0,28,-118],[BX+118,ground-96,0,-64,-150],[BX+712,ground-252,0,-176,8]]);
   footerCover();
 }
 

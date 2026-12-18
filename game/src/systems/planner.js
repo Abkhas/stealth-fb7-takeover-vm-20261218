@@ -193,23 +193,23 @@ export function causalLoop(kind){
   if(kind==='seen') return [
     { verb:'SHE SEES YOU', feeds:'smoke' },
     { verb:'SMOKE -$150', feeds:'line broken' },
-    { verb:'LINE BROKEN 3.0s', feeds:'cools' },
-    { verb:'YOU COOL IN RAIN', feeds:'gate' } ];
+    { verb:'LINE BREAKS 3.0s', feeds:'cools' },
+    { verb:'COOLS IN RAIN', feeds:'gate' } ];
   if(kind==='clatter') return [
     { verb:'CORK -$25', feeds:'turns' },
     { verb:'MARA TURNS', feeds:'ghost' },
-    { verb:'PRINTS -$40 \u2192 GHOST', feeds:'hidden' },
-    { verb:'YOU STAY HIDDEN', feeds:'gate' } ];
+    { verb:'PRINTS \u2192 GHOST', feeds:'hidden' },
+    { verb:'STILL HIDDEN', feeds:'gate' } ];
   if(kind==='recovery') return [
     { verb:'PRINTS -$40', feeds:'believes west' },
-    { verb:'BELIEVES WEST ?', feeds:'searches wrong' },
-    { verb:'SEARCHES WRONG', feeds:'cools' },
-    { verb:'YOU COOL IN RAIN', feeds:'gate' } ];
+    { verb:'BELIEVES WEST?', feeds:'searches wrong' },
+    { verb:'WRONG SEARCH', feeds:'cools' },
+    { verb:'COOLS IN RAIN', feeds:'gate' } ];
   return [
     { verb:'PRINTS -$40', feeds:'believes west' },
-    { verb:'BELIEVES WEST ?', feeds:'chases ghost' },
+    { verb:'BELIEVES WEST?', feeds:'chases ghost' },
     { verb:'CHASES GHOST', feeds:'cools' },
-    { verb:'YOU COOL IN RAIN', feeds:'gate' } ];
+    { verb:'COOLS IN RAIN', feeds:'gate' } ];
 }
 export function causalLoopLine(kind){
   return causalLoop(kind).map((s,i)=>`${i+1} ${s.verb}`).join(' \u2192 ');
@@ -320,3 +320,12 @@ export function depthNoPlanner(){
   return ['winning plan cut','next move cut','four causal verbs painted','belief badge on coat','second warden per place','almanac footer scale'];
 }
 export function depthNoPlannerLine(){ return depthNoPlanner().join(' | '); }
+
+// r49 declutter, full level: second warden on the ground in the
+// main frame every shot (no balcony miniatures), causal verbs
+// 22px anchored in clear sky/floor clear of actors and beams,
+// chest badge compact (direction + % only, verb says BELIEVES).
+export function declutterFullLevel(){
+  return ['second warden ground main frame','no balcony wardens','verbs 22px clear anchors','compact chest badge','rings smaller','depth kept four verbs'];
+}
+export function declutterFullLevelLine(){ return declutterFullLevel().join(' | '); }

@@ -20,7 +20,7 @@ wet trail to a ghost for 3.2s while you slip the other way.
 Detection is always recoverable. Every scene shows the full causal
 loop in-world - prints lie, belief flips, the watcher burns her
 timer on the ghost, you cool in the rain - with a second warden
-patrolling each place. No planner panel plays the room for you.
+patrolling the ground in the main frame of each place. No planner panel plays the room for you.
 
 Play: open `game/index.html`. WASD/arrows move, Shift tiptoe, E
 bank/take, 1-3 tools, R restart. Screenshots: `?shot=1..4`.
