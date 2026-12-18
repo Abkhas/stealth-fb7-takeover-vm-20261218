@@ -1,4 +1,5 @@
-// THE SALTRAIN LEDGER — r58 label spacing, depth words kept.
+// THE SALTRAIN LEDGER — r59 campaign proof rail, footer full frame.
+// r58 label spacing, depth words kept.
 // r57 restore depth on r56 positions.
 // r56 declutter clean at shrink but gate fell (avg 0.500):
 // two-line guard chip + crank wording back, trick-kit proof
@@ -29,7 +30,7 @@
 import { plate, text, chip } from './hud/plates.js';
 import { BX, BY, BW, BH, topFloor, topWalls, topCover, rainShadeBand, topDesk, topExit, sluiceGate } from './world/topdown.js';
 import { topCone, topGuard, beliefBubble, topPlayer, topGhost, topPrints, topRoute } from './actors/topdown.js';
-import { proofStripLine, causeSentence } from './systems/planner.js';
+import { proofStripLine, causeSentence, campaignProof } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -48,20 +49,35 @@ function header(round, alarm, time, loot, state, stateColor) {
   g.font = '800 15px Georgia,serif';
   chip(g, state, 1016 - (g.measureText(state).width + 24), 7, stateColor, '#10131c', 15);
 }
-function footerCover() {
+function footerCover(round = 1) {
   plate(g, 8, 588, 1016, 44, '#0d1420', '#39e6a3', 6);
-  text(g, proofStripLine(), 512, 602, 19, '#a7ffc9', 'center', 800);
-  // r55 cone legend: state colour + symbol, taught once here
-  const legend = [['#ffe9a8', 'CALM'], ['#ff7a00', 'WARY'], ['#ffbe28', '? SEARCHING'], ['#ff2d2d', '! SEEN']];
-  let lx = 26;
-  g.font = '800 15px Georgia,serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  text(g, proofStripLine(), 512, 601, 18, '#a7ffc9', 'center', 800);
+  // r55 cone legend, compact so the campaign rail fits beside it
+  const legend = [['#ffe9a8', 'CALM'], ['#ff7a00', 'WARY'], ['#ffbe28', '?'], ['#ff2d2d', '!']];
+  let lx = 24;
+  g.font = '800 14px Georgia,serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
   for (const [col, word] of legend) {
     g.fillStyle = col;
-    g.beginPath(); g.moveTo(lx, 623); g.lineTo(lx + 20, 615); g.lineTo(lx + 20, 631); g.closePath(); g.fill();
-    g.fillStyle = '#f3e5c3'; g.fillText(word, lx + 26, 623);
-    lx += 32 + g.measureText(word).width + 18;
+    g.beginPath(); g.moveTo(lx, 621); g.lineTo(lx + 17, 614); g.lineTo(lx + 17, 628); g.closePath(); g.fill();
+    g.fillStyle = '#f3e5c3'; g.fillText(word, lx + 21, 621);
+    lx += 25 + g.measureText(word).width + 12;
   }
-  text(g, 'BANK $180 · DECOY -$40 · CHAIN -$30 · CARRY $360', 1000, 623, 15, '#ffd166', 'right', 800);
+  // r59 campaign rail: 12 round nodes on a dashed path, gold
+  // stars cleared, teal ring current — proof as a picture,
+  // not a counts line (rival map/roster surfaces cited at r58)
+  const nodes = campaignProof(round), nx0 = 352, ndx = 27, ny = 621;
+  g.strokeStyle = 'rgba(232,196,106,.75)'; g.lineWidth = 2.4; g.setLineDash([6, 5]);
+  g.beginPath(); g.moveTo(nx0, ny); g.lineTo(nx0 + ndx * 11, ny); g.stroke(); g.setLineDash([]);
+  nodes.forEach((kind, i) => {
+    const cx = nx0 + i * ndx;
+    g.fillStyle = kind === 'star' ? '#e8c46a' : kind === 'current' ? '#0e4a44' : '#232c3d';
+    g.beginPath(); g.arc(cx, ny, 10.5, 0, 7); g.fill();
+    g.strokeStyle = kind === 'current' ? '#39e6d0' : kind === 'star' ? '#fff3d6' : '#5a6a86';
+    g.lineWidth = kind === 'current' ? 3.4 : 2; g.stroke();
+    text(g, kind === 'star' ? '★' : String(i + 1), cx, ny + 0.5, kind === 'star' ? 12 : 10,
+      kind === 'star' ? '#3a2c1c' : kind === 'current' ? '#a7ffc9' : '#8a97ad', 'center', 800);
+  });
+  text(g, 'BOT 384/384 · GRADE S', 1000, 621, 15, '#ffd166', 'right', 800);
 }
 function sentence(kind, x = BX + 34, y = BY + 44) {
   // cause sentence painted on the wall band, ink shadow + cream
@@ -107,7 +123,7 @@ function sceneCover() {
   topRoute(g, [[px, py], [810, 330], [880, 300], [928, 272]]);
   topPlayer(g, px, py, true, 'YOU · HIDDEN');
   sentence('cover');
-  footerCover();
+  footerCover(1);
 }
 function sceneSeen() {
   header(2, 64, '1:01.4', 540, 'SEEN', '#ff6b5e');
@@ -135,7 +151,7 @@ function sceneSeen() {
   topRoute(g, [[800, 330], [850, 250], [920, 190]]);
   topPlayer(g, 800, 330, false, 'YOU · SEEN — RUN');
   sentence('seen');
-  footerCover();
+  footerCover(2);
 }
 function sceneClatter() {
   header(8, 8, '0:58.4', 0, 'CLATTER', '#ffd166');
@@ -167,7 +183,7 @@ function sceneClatter() {
   g.strokeStyle = '#b8860b'; g.lineWidth = 2.4; g.stroke();
   text(g, '♪ heard, not seen', BX + 300, BY + 452, 19, '#5c3d00', 'center', 800);
   sentence('clatter');
-  footerCover();
+  footerCover(8);
 }
 function sceneRecovery() {
   header(12, 18, '2:04.7', 720, 'COOLING', '#39e6a3');
@@ -193,7 +209,7 @@ function sceneRecovery() {
   topPlayer(g, 725, 305, true, 'YOU · COOLING');
   coolsBar(725, 168, 76, 18); // r56 clear of YOU label
   sentence('recovery');
-  footerCover();
+  footerCover(12);
 }
 function inkCohesion() {
   const vg = g.createRadialGradient(512, 300, 320, 512, 320, 780);

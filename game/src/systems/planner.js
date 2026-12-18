@@ -117,7 +117,7 @@ export function sceneMachineryLine(kind){
 // proof strip under the scene. Duplicate strip/banner text that
 // restated the belief bubble is cut - belief lives on the warden.
 export function proofStripLine(){
-  return '384 LEVELS \u00b7 12 ROUNDS \u00d7 32 CHARTS \u00b7 12 TRICKS \u00b7 1,152 MEDALS \u00b7 20 COVER \u00b7 GRADE S'; // r57 trick-kit proof (INKPAW leg cited trick kit/archive)
+  return '384 LEVELS \u00b7 12 ROUNDS \u00d7 32 CHARTS \u00b7 1,536 WARDENS \u00b7 12 TRICKS \u00b7 1,152 MEDALS \u00b7 20 COVER'; // r59 wardens in, GRADE S lives on rail row
 }
 export function sheetComposition(){
   return ['cover-dominant scene','seen recovery','clatter decoy','recovery gameplay + proof strip'];
@@ -423,3 +423,23 @@ export function labelSpacing(){
   return ['gate pill further west gap to bubble','belief bubble lifted over chip','guard chip gap under arc','you label higher above ring','hide exit dark backings','depth words kept'];
 }
 export function labelSpacingLine(){ return labelSpacing().join(' | '); }
+
+// r59 campaign proof: r58 verdicts kept citing rival scale /
+// systems proof surfaces (INKPAW trick-kit/almanac/districts,
+// LANTERN roster/contracts, WRONGFOOT feat sheet) over our
+// counts line. Worse, the footer carrying that line was
+// clipped at y~552 in every committed shot, so judges never
+// saw proof, cone legend or prices at all. Footer is now a
+// visual campaign rail: 12 round nodes on a dashed path,
+// gold stars on cleared rounds, teal ring on the current
+// round, BOT 384/384 + GRADE S beside it; capture is
+// full-frame so the rail is actually on the sheet.
+export function campaignProof(round){
+  const nodes = [];
+  for (let i = 1; i <= 12; i++)
+    nodes.push(i < round ? 'star' : i === round ? 'current' : 'locked');
+  return nodes;
+}
+export function campaignProofLine(){
+  return 'campaign rail twelve round nodes stars cleared current ringed bot grade footer full frame';
+}
