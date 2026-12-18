@@ -9,7 +9,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence, coverHiding, heroSheet, rosterTimers } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast, causalLoop, causeSentence, coverHiding, heroSheet } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -443,8 +443,8 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.font='800 15px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+16/scale);
   g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+14/scale);
-  // r35 quantified cooldown bar under the name: hot pct draining to
-  // the cooled 18% over 6s of rain - VM64/INKPAW timer grammar
+  // r35 quantified cooldown bar under the name; r37 forget timer
+  // folded into this bar (roster rail cut, no new HUD band)
   const bw=168, bx=x-bw/2, by=top+146;
   g.fillStyle='rgba(8,11,18,.94)'; g.fillRect(bx-4,by-3,bw+8,21);
   g.fillStyle='#3a1620'; g.fillRect(bx,by,bw,15);
@@ -452,7 +452,7 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.fillStyle='#39e6a3'; g.fillRect(bx,by,bw*18/100,15);
   g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=1.4; g.strokeRect(bx,by,bw,15);
   g.font='800 13px Georgia,serif'; g.textAlign='center';
-  g.fillStyle='#ffffff'; g.fillText(`${pct}% \u2192 18% \u00b7 cools 6s`,x,by+7.5);
+  g.fillStyle='#ffffff'; g.fillText(`${pct}% \u2192 18% \u00b7 forgets ${state==='SEEN'?'\u2014':'6s'}`,x,by+7.5);
   g.restore();
   return {lx,ly};
 }
@@ -710,21 +710,6 @@ function drawCauseSentence(kind,x,y,align='left',px=30){
   g.strokeStyle='rgba(255,209,102,.8)'; g.lineWidth=4.5; g.lineCap='round';
   g.beginPath(); g.moveTo(tx+3,y+20); g.lineTo(tx+w-3,y+18); g.stroke();
 }
-// r36 roster rail: one glance-scale line, four wardens with %,
-// turn/look-away timer and forget timer (INKPAW roster grammar)
-function drawRoster(kind){
-  plate(g,BX+4,BY+4,BW-8,34,'rgba(8,11,18,.94)','#c9a24d',6);
-  rosterTimers(kind).forEach((w,i)=>{
-    const x=BX+14+i*250;
-    g.fillStyle=w[4]; g.beginPath(); g.arc(x+8,BY+21,7,0,7); g.fill();
-    const nm=`${w[0]} ${w[1]}%`;
-    text(g,nm,x+22,BY+21,16,'#ffffff','left',800);
-    g.font='800 16px Georgia,serif';
-    text(g,`${w[2]} ${w[3]}`,x+30+g.measureText(nm).width,BY+21,13.5,w[4],'left',800);
-    if(i<3){ g.strokeStyle='rgba(201,162,77,.45)'; g.lineWidth=1.4;
-      g.beginPath(); g.moveTo(x+242,BY+9); g.lineTo(x+242,BY+33); g.stroke(); }
-  });
-}
 function sceneSideCover(){
   header(1,22,'0:12.0',null,'NEAR MISS','#ffb35c');
   const FY=quayBackdrop(g,BX,BY,BW,BH), ground=FY+64;
@@ -736,14 +721,14 @@ function sceneSideCover(){
   // larger, so the sheet reads as one playable level, not a collage
   // of round panels (INKPAW r31 loss call). Bright floor/HIDE kept.
   sideBeam(BX+392,ground-144,1,430,'WARY',BX+560);
-  sideWatcher(BX+308,ground,1,'MARA','REMEMBERS: WEST ?',45,'WARY','#b44bf0',1.18);
+  sideWatcher(BX+308,ground,1,'MARA \u00b7 looks away 1.4s','REMEMBERS: WEST ?',45,'WARY','#b44bf0',1.18);
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind slides it \u2192');
   sideRunner(BX+712,ground,true,'',1.62);
   drawCauseSentence('cover',BX+26,BY+86,'left',32);
   drawGate(g,BX+888,BY+312,true,1.95);
   sideCover(BX+580,ground,'HIDE',1.22);
   drawCausalLoop('cover',[[BX+295,ground-24,-1,0,-8],[BX+308,ground-232,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-286,-1,0,-18]],21);
-  drawRoster('cover');
+  // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
 }
 function sceneSideSeen(){
@@ -752,7 +737,7 @@ function sceneSideSeen(){
   drawGate(g,BX+902,BY+330,false,1.6);
   sideDesk(BX+150,ground);
   sideBeam(BX+504,ground-122,1,360,'SEEN',null);
-  sideWatcher(BX+430,ground,1,'TOLL','REMEMBERS: EAST !',100,'SEEN','#3f6fb5');
+  sideWatcher(BX+430,ground,1,'TOLL \u00b7 break line!','REMEMBERS: EAST !',100,'SEEN','#3f6fb5');
   // lint smoke cloud swallowing the beam end
   for(let i=0;i<26;i++){ const cx=BX+800+((i*53)%130)-65, cy=ground-150+((i*71)%150);
     g.fillStyle=`rgba(230,238,245,${0.16+((i*29)%30)/100})`;
@@ -761,7 +746,7 @@ function sceneSideSeen(){
   drawCauseSentence('seen',BX+26,BY+118);
   sideCover(BX+700,ground,'HIDE');
   drawCausalLoop('seen',[[BX+430,ground-196,-1],[BX+900,ground-300,-1,0,-52],[BX+620,ground-252,-1,0,-44],[BX+830,ground-252,-1,0,-44]]);
-  drawRoster('seen');
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
 function sceneSideClatter(){
@@ -773,13 +758,13 @@ function sceneSideClatter(){
   for(const r of [30,56,84]){ g.beginPath(); g.arc(BX+252,BY+424,r,0,7); g.stroke(); }
   sidePrints(BX+196,BX+420,BY+452,5,30,-96,-0.33,false);
   sideBeam(BX+452,BY+218,-1,290,'SEARCHING',null);
-  sideWatcher(BX+526,BY+340,-1,'MARA','REMEMBERS: GHOST ?',62,'SEARCHING');
+  sideWatcher(BX+526,BY+340,-1,'MARA \u00b7 away 2.1s','REMEMBERS: GHOST ?',62,'SEARCHING');
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind slides it \u2192');
   sideRunner(BX+762,BY+262,true,'');
   drawCauseSentence('clatter',BX+26,BY+104);
   sideCover(BX+648,BY+262);
   drawCausalLoop('clatter',[[BX+252,BY+330,-1],[BX+526,BY+132,-1],[BX+128,BY+392,1,0,64],[BX+762,BY+96,-1,0,-10]]);
-  drawRoster('clatter');
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   footerCover();
 }
 function sceneSideRecovery(){
@@ -788,14 +773,14 @@ function sceneSideRecovery(){
   sideGhost(BX+118,ground);
   sidePrints(BX+180,BX+410,ground+34,6,-110,-72,0,false);
   sideBeam(BX+404,ground-122,1,420,'SEARCHING',BX+570);
-  sideWatcher(BX+330,ground,1,'MARA','REMEMBERS: WEST ?',38,'SEARCHING');
+  sideWatcher(BX+330,ground,1,'MARA \u00b7 away 2.6s','REMEMBERS: WEST ?',38,'SEARCHING');
   rainCurtain(BX+570,290,'RAIN SHADE \u00b7 it cools you');
   drawGate(g,BX+902,BY+330,true,1.75);
   sideRunner(BX+712,ground,true,'');
   drawCauseSentence('recovery',BX+26,BY+118);
   sideCover(BX+600,ground);
   drawCausalLoop('recovery',[[BX+295,ground-24,-1,0,-8],[BX+330,ground-196,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-252,-1,0,-18]]);
-  drawRoster('recovery');
+  // r24: guard strip CUT - tiny unreadable HUD, breadth in footer/proof
   plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
   text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);
 }

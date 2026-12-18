@@ -316,24 +316,13 @@ export function plannerTiming(){
   return ['planner notes quantified','cooldown bar watcher feet','brighter colour-coded HIDE','route dashes cut','grain arrows thinned'];
 }
 export function plannerTimingLine(){ return plannerTiming().join(' | '); }
-export function cooldownReadout(pct){ return `${pct}% \u2192 18% \u00b7 cools 6s`; }
+export function cooldownReadout(pct,forget=6){ return `${pct}% \u2192 18% \u00b7 forgets ${forget}s`; }
 
-// r36 roster timers at glance scale (INKPAW/VM64 r35 loss calls:
-// roster/forget-timer HUD depth): ONE roster rail, four wardens,
-// each with suspicion %, turn/look-away timer and forget timer -
-// the per-guard clock INKPAW shows, in a single line, not plates.
-// Watcher name plates drop their duplicate timer (rail carries it).
-export function rosterTimers(kind){
-  const mara={cover:['MARA',45,'away 1.4s','forget 6s','#ffb35c'],
-    seen:['MARA',62,'turns 2.8s','forget 6s','#ffb35c'],
-    clatter:['MARA',62,'away 2.1s','forget 6s','#ffb35c'],
-    recovery:['MARA',38,'away 2.6s','forget 5s','#ffd166']}[kind];
-  const toll=kind==='seen'?['TOLL',100,'break line!','forget —','#ff5a4d']
-    :['TOLL',22,'turns 3.1s','forget 4s','#39e6a3'];
-  return [mara,toll,
-    ['VESK',31,'away 1.8s','forget 5s','#ffd166'],
-    ['ODILE',9,'turns 4.0s','forget 3s','#39e6a3']];
+// r37 subtract roster rail (r36 rail read as truncated percentage
+// clutter at judge shrink, INKPAW pooled 0.625->0.400): back to the
+// r35 sheet, ONE forget timer folded into the cooldown bar already
+// on the watcher body - no new HUD band, no roster percentages.
+export function forgetBadge(){
+  return ['roster rail cut','forget timer on cooldown bar','r35 sheet kept','no new HUD band','bright floor HIDE kept'];
 }
-export function rosterTimersLine(kind){
-  return rosterTimers(kind).map(w=>`${w[0]} ${w[1]}% ${w[2]} ${w[3]}`).join(' | ');
-}
+export function forgetBadgeLine(){ return forgetBadge().join(' | '); }
