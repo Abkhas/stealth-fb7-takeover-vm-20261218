@@ -245,3 +245,11 @@ export function labelCut(){
   return ['sash cut to chest badge','curtain pill cut','beam label cut','ghost timer cut','desk words cut','route dots cut','player 1.38x cone .80'];
 }
 export function labelCutLine(){ return labelCut().join(' | '); }
+
+// r27 in-world chain: causal verbs painted on the scene (chalk
+// arrows, painted words, chalk rings), sentence + names painted,
+// beam label cut, ink grain/vignette cohesion over the sheet.
+export function inWorldChain(){
+  return ['chalk dashed arrows','painted verbs no plates','chalk number rings','painted sentence','painted names','beam label cut','ink grain vignette'];
+}
+export function inWorldChainLine(){ return inWorldChain().join(' | '); }

@@ -419,11 +419,10 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#9333d6'){
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
   // r26: state word above hat cut - cause sentence carries it
-  g.font='800 17px Georgia,serif';
-  const nw=g.measureText(name).width+26;
-  g.fillStyle='rgba(8,11,18,.92)'; g.beginPath(); g.roundRect(x-nw/2,ground+14,nw,28,7); g.fill();
-  g.strokeStyle='#c9a24d'; g.lineWidth=2.2; g.stroke();
-  text(g,name,x,ground+28,17,'#f3e5c3','center',800);
+  // r27: name painted on the floorboards, no plate
+  g.font='800 17px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(name,x+2,ground+30);
+  g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+28);
   return {lx,ly};
 }
 // horizontal vision beam that dies where it enters the rain curtain
@@ -446,12 +445,7 @@ function sideBeam(x,y,dir,len,state,curtainX){
     g.restore();
     g.strokeStyle='#ff7a1a'; g.lineWidth=7; g.lineCap='round';
     g.beginPath(); g.moveTo(curtainX+3,y-46); g.lineTo(curtainX+3,y+58); g.stroke();
-    const label='the rain swallows her beam';
-    g.font='800 16px Georgia,serif';
-    const w=g.measureText(label).width+28;
-    g.fillStyle='rgba(90,40,4,.95)'; g.beginPath(); g.roundRect(curtainX+150-w/2,y-96,w,32,8); g.fill();
-    g.strokeStyle='#ffb35c'; g.lineWidth=2.4; g.stroke();
-    text(g,label,curtainX+150,y-80,16,'#ffd9a8','center',800);
+    // r27: beam label plate cut for real - sentence + spray say it
   }
 }
 function beamLabel(cx,y){
@@ -486,11 +480,9 @@ function sideRunner(x,ground,hidden,label){
   g.strokeStyle='#31456e'; g.lineWidth=1.5;
   for(let i=0;i<4;i++){ g.beginPath(); g.moveTo(-7,-8+i*7); g.lineTo(7,-8+i*7); g.stroke(); }
   g.fillStyle='#ffd166'; g.fillRect(-15,-20,30,6); g.restore();
-  g.font='800 16px Georgia,serif';
-  const w=g.measureText(label).width+26;
-  g.fillStyle='rgba(6,42,28,.94)'; g.beginPath(); g.roundRect(x-w/2,ground+14,w,28,7); g.fill();
-  g.strokeStyle=hidden?'#39e6a3':'#ffd166'; g.lineWidth=2.2; g.stroke();
-  text(g,label,x,ground+28,16,hidden?'#a7ffc9':'#ffd166','center',800);
+  g.font='800 16px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,x+2,ground+30);
+  g.fillStyle=hidden?'#a7ffc9':'#ffd166'; g.fillText(label,x,ground+28);
   g.restore();
 }
 function sideGhost(x,ground){
@@ -546,31 +538,43 @@ function sideDesk(x,ground){
 // -> you cool. Fat gold arrows connect badge to badge so the loop
 // reads as one machine at shrink, not four isolated counters.
 function drawCausalLoop(kind, anchors){
+  // r27 in-world chain: chalk-dashed painted arrows + verbs painted
+  // straight on the scene (cream paint, ink shadow, brush underline),
+  // numbered chalk rings on the objects. No floating verb plates,
+  // no gold diagram arcs - the loop is paint on the world.
   const steps=causalLoop(kind);
-  // arrows first, under badges
   for(let i=0;i<anchors.length-1;i++){
     const [x0,y0]=anchors[i], [x1,y1]=anchors[i+1];
-    const mx=(x0+x1)/2, my=Math.min(y0,y1)-52;
-    g.strokeStyle='#ffd166'; g.fillStyle='#ffd166'; g.lineWidth=5.5; g.lineCap='round';
+    const mx=(x0+x1)/2, my=Math.min(y0,y1)-46;
+    g.strokeStyle='rgba(255,243,214,.62)'; g.lineWidth=4.5; g.lineCap='round';
+    g.setLineDash([11,9]);
     g.beginPath(); g.moveTo(x0,y0); g.quadraticCurveTo(mx,my,x1,y1); g.stroke();
+    g.setLineDash([]);
     const ang=Math.atan2(y1-my,x1-mx);
+    g.fillStyle='rgba(255,243,214,.9)';
     g.beginPath();
     g.moveTo(x1,y1);
-    g.lineTo(x1-17*Math.cos(ang-0.42),y1-17*Math.sin(ang-0.42));
-    g.lineTo(x1-17*Math.cos(ang+0.42),y1-17*Math.sin(ang+0.42));
+    g.lineTo(x1-16*Math.cos(ang-0.42),y1-16*Math.sin(ang-0.42));
+    g.lineTo(x1-16*Math.cos(ang+0.42),y1-16*Math.sin(ang+0.42));
     g.closePath(); g.fill();
   }
   steps.forEach((st,i)=>{
     const [x,y,side]=anchors[i];
-    g.font='800 19px Georgia,serif';
-    const w=g.measureText(st.verb).width+26;
-    const tx=side<0?x-26-w:side>0?x+26:x-w/2, ty=y-17;
-    g.fillStyle='rgba(40,8,6,.94)'; g.beginPath(); g.roundRect(tx,ty,w,34,8); g.fill();
-    g.strokeStyle='#ffd166'; g.lineWidth=2.4; g.stroke();
-    text(g,st.verb,tx+w/2,y,19,'#ffe9b8','center',800);
-    g.fillStyle='#7a1f1f'; g.beginPath(); g.arc(x,y,22,0,7); g.fill();
-    g.strokeStyle='#ffd166'; g.lineWidth=3.2; g.stroke();
-    text(g,String(i+1),x,y+1,21,'#ffffff','center',800);
+    g.font='800 20px Georgia,serif';
+    const w=g.measureText(st.verb).width;
+    const tx=side<0?x-30-w:side>0?x+30:x-w/2;
+    // painted verb: ink shadow pass, cream paint pass, brush underline
+    g.textAlign='left'; g.textBaseline='middle';
+    g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,y+2);
+    g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,y);
+    g.strokeStyle='rgba(255,209,102,.85)'; g.lineWidth=4; g.lineCap='round';
+    g.beginPath(); g.moveTo(tx+2,y+15); g.lineTo(tx+w-2,y+13); g.stroke();
+    // numbered chalk ring pinned on the object
+    g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,21,0,7); g.fill();
+    g.strokeStyle='#fff3d6'; g.lineWidth=4; g.stroke();
+    g.strokeStyle='rgba(255,209,102,.7)'; g.lineWidth=1.8;
+    g.beginPath(); g.arc(x,y,25.5,0.4,5.4); g.stroke();
+    text(g,String(i+1),x,y+1,20,'#ffffff','center',800);
   });
 }
 
@@ -598,15 +602,17 @@ function forecastSign(x,y,kind){
   g.restore();
 }
 function drawCauseSentence(kind,x,y,align='left'){
+  // r27: sentence painted on the wall - ink shadow + cream paint +
+  // brush underline, no HUD plate behind it
   const label=causeSentence(kind);
   g.font='italic 800 27px Georgia,serif';
   const w=g.measureText(label).width;
   const tx=align==='left'?x:x-w;
-  g.fillStyle='rgba(6,10,18,.72)';
-  g.beginPath(); g.roundRect(tx-16,y-22,w+32,44,10); g.fill();
-  g.strokeStyle='rgba(255,209,102,.85)'; g.lineWidth=2; g.stroke();
-  g.fillStyle='#fff3d6'; g.textAlign='left'; g.textBaseline='middle';
-  g.fillText(label,tx,y+1);
+  g.textAlign='left'; g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,14,.9)'; g.fillText(label,tx+2.5,y+2.5);
+  g.fillStyle='#fff3d6'; g.fillText(label,tx,y);
+  g.strokeStyle='rgba(255,209,102,.8)'; g.lineWidth=4.5; g.lineCap='round';
+  g.beginPath(); g.moveTo(tx+3,y+20); g.lineTo(tx+w-3,y+18); g.stroke();
 }
 function sceneSideCover(){
   header(1,22,'0:12.0',null,'NEAR MISS','#ffb35c');
@@ -678,6 +684,23 @@ function sceneSideRecovery(){
   text(g,proofStripLine(),512,610,16.5,'#a7ffc9','center',800);
 }
 
+// r27 art cohesion: one ink grain + vignette + warm wash over the
+// whole sheet so scene, paint and HUD read as one illustration
+function inkCohesion(){
+  const vg=g.createRadialGradient(512,300,300,512,320,760);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(4,6,12,.42)');
+  g.fillStyle=vg; g.fillRect(0,0,1024,640);
+  const wg=g.createLinearGradient(0,0,0,640);
+  wg.addColorStop(0,'rgba(255,190,90,.07)'); wg.addColorStop(1,'rgba(20,40,80,.09)');
+  g.fillStyle=wg; g.fillRect(0,0,1024,640);
+  let seed=1234567;
+  const rnd=()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; };
+  for(let i=0;i<1100;i++){
+    const x=rnd()*1024, y=rnd()*640;
+    g.fillStyle=rnd()>0.5?'rgba(255,246,220,.05)':'rgba(6,8,14,.07)';
+    g.fillRect(x,y,1.6,1.6);
+  }
+}
 function frame(){
   const sp=keys['shift']?1.4:2.6;
   if(keys['a']||keys['arrowleft'])px-=sp; if(keys['d']||keys['arrowright'])px+=sp;
@@ -685,6 +708,7 @@ function frame(){
   px=Math.max(BX+30,Math.min(BX+BW-30,px)); py=Math.max(BY+30,Math.min(BY+BH-70,py));
   g.fillStyle='#060a12'; g.fillRect(0,0,1024,640);
   if(shot===2)sceneSideSeen(); else if(shot===3)sceneSideClatter(); else if(shot===4)sceneSideRecovery(); else sceneSideCover();
+  inkCohesion();
   requestAnimationFrame(frame);
 }
 frame();
