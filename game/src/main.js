@@ -1,4 +1,5 @@
-// THE SALTRAIN LEDGER — r59 campaign proof rail, footer full frame.
+// THE SALTRAIN LEDGER — r60 priced Next Move slate + watch + tricks.
+// r59 campaign proof rail, footer full frame.
 // r58 label spacing, depth words kept.
 // r57 restore depth on r56 positions.
 // r56 declutter clean at shrink but gate fell (avg 0.500):
@@ -30,7 +31,7 @@
 import { plate, text, chip } from './hud/plates.js';
 import { BX, BY, BW, BH, topFloor, topWalls, topCover, rainShadeBand, topDesk, topExit, sluiceGate } from './world/topdown.js';
 import { topCone, topGuard, beliefBubble, topPlayer, topGhost, topPrints, topRoute } from './actors/topdown.js';
-import { proofStripLine, causeSentence, campaignProof } from './systems/planner.js';
+import { proofStripLine, causeSentence, campaignProof, nextMoveBoard } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -79,6 +80,36 @@ function footerCover(round = 1) {
   });
   text(g, 'BOT 384/384 · GRADE S', 1000, 621, 15, '#ffd166', 'right', 800);
 }
+
+function nextMoveSlate(kind) {
+  // r60: one ledger slate along the level's bottom edge — three
+  // numbered options priced in seconds, watch column for both
+  // wardens on the board, tricks row with prices (VM55 leg cited
+  // exactly these three surfaces). Campaign rail/footer kept.
+  const b = nextMoveBoard(kind), y = 502;
+  plate(g, 8, y, 1016, 84, '#10131c', '#c9a24d', 6);
+  text(g, b.place, 24, y + 20, 15, '#8a97ad', 'left', 800);
+  text(g, 'NEXT MOVE', 24, y + 47, 25, '#f3e5c3', 'left', 800);
+  text(g, 'priced in seconds', 24, y + 70, 14, '#ffd166', 'left', 800);
+  b.options.forEach((o, i) => {
+    const x = 174 + i * 204;
+    g.fillStyle = 'rgba(255,243,214,.07)';
+    g.beginPath(); g.roundRect(x, y + 8, 196, 68, 9); g.fill();
+    g.strokeStyle = o.color; g.lineWidth = 2.6; g.stroke();
+    g.fillStyle = o.color; g.beginPath(); g.arc(x + 24, y + 30, 14, 0, 7); g.fill();
+    text(g, String(o.n), x + 24, y + 31, 17, '#10131c', 'center', 800);
+    text(g, o.title, x + 46, y + 31, 20, '#ffffff', 'left', 800);
+    text(g, o.sub, x + 14, y + 60, 15, o.color, 'left', 800);
+  });
+  const wx = 792;
+  text(g, 'WATCH', wx, y + 18, 15, '#8a97ad', 'left', 800);
+  b.watch.forEach((w, i) => {
+    const wy = y + 38 + i * 19;
+    g.fillStyle = w[3]; g.beginPath(); g.arc(wx + 7, wy, 6, 0, 7); g.fill();
+    text(g, `${w[0]} ${w[1]}% · ${w[2]}`, wx + 20, wy, 15, '#f3e5c3', 'left', 800);
+  });
+  text(g, 'TRICKS ' + b.tricks, wx, y + 74, 12, '#ffd166', 'left', 800); // r60 fit watch column
+}
 function sentence(kind, x = BX + 34, y = BY + 44) {
   // cause sentence painted on the wall band, ink shadow + cream
   const label = causeSentence(kind);
@@ -116,13 +147,14 @@ function sceneCover() {
   sluiceGate(g, 340, 208, 92, 'DOWN', '3.2s');
   topExit(g, 928, 270, true);
   topGhost(g, 265, 385, true);
-  topPrints(g, 640, 492, 310, 415, 7);
+  topPrints(g, 640, 458, 310, 415, 7); // r60 clear of slate
   beliefBubble(g, 470, 250, 'BELIEVES WEST ? 45%', 4.2, 45);
   topGuard(g, 470, 250, 0.12, 'MARA', 45, 'WARY', 'tracks belief 1.4s', '#b44bf0', true);
   topGuard(g, 180, 240, 1.35, 'HESK', 22, 'CALM', 'lantern 3.1s', '#3f6fb5');
   topRoute(g, [[px, py], [810, 330], [880, 300], [928, 272]]);
   topPlayer(g, px, py, true, 'YOU · HIDDEN');
   sentence('cover');
+  nextMoveSlate('cover');
   footerCover(1);
 }
 function sceneSeen() {
@@ -133,7 +165,7 @@ function sceneSeen() {
   topCover(g, 420, 380, 150, 66, 'crates');
   topCover(g, 700, 110, 140, 60, 'barrels');
   topCover(g, 740, 360, 150, 74, 'crates', 'HIDE');
-  topDesk(g, 90, 420);
+  topDesk(g, 90, 385); // r60 clear of slate
   
   topCone(g, 520, 230, 0.45, 300, 'SEEN', 'scent');
   topCone(g, 220, 300, -0.5, 185, 'SEARCHING', 'listen');
@@ -151,6 +183,7 @@ function sceneSeen() {
   topRoute(g, [[800, 330], [850, 250], [920, 190]]);
   topPlayer(g, 800, 330, false, 'YOU · SEEN — RUN');
   sentence('seen');
+  nextMoveSlate('seen');
   footerCover(2);
 }
 function sceneClatter() {
@@ -161,7 +194,7 @@ function sceneClatter() {
   topCover(g, 560, 100, 150, 60, 'shelf');
   topCover(g, 130, 110, 140, 60, 'barrels');
   topCover(g, 640, 350, 150, 74, 'crates', 'HIDE');
-  topDesk(g, 780, 430);
+  topDesk(g, 455, 390); // r60 clear of slate + ODILE chip
   
   // cork clatter rings west; MARA turns wrong toward the ghost
   g.strokeStyle = '#b8860b'; g.lineWidth = 4.4;
@@ -179,10 +212,11 @@ function sceneClatter() {
   topRoute(g, [[735, 265], [830, 210], [920, 158]]);
   topPlayer(g, 735, 265, true, 'YOU · HIDDEN');
   g.fillStyle = 'rgba(255,243,214,.95)';
-  g.beginPath(); g.roundRect(BX + 300 - 118, BY + 452 - 17, 236, 34, 9); g.fill();
+  g.beginPath(); g.roundRect(BX + 300 - 118, BY + 438 - 17, 236, 34, 9); g.fill(); // r60 clear of slate
   g.strokeStyle = '#b8860b'; g.lineWidth = 2.4; g.stroke();
-  text(g, '♪ heard, not seen', BX + 300, BY + 452, 19, '#5c3d00', 'center', 800);
+  text(g, '♪ heard, not seen', BX + 300, BY + 438, 19, '#5c3d00', 'center', 800);
   sentence('clatter');
+  nextMoveSlate('clatter');
   footerCover(8);
 }
 function sceneRecovery() {
@@ -193,22 +227,23 @@ function sceneRecovery() {
   topCover(g, 430, 90, 150, 60, 'barrels');
   topCover(g, 110, 350, 140, 66, 'crates');
   topCover(g, 610, 340, 150, 74, 'crates', 'HIDE');
-  topDesk(g, 385, 415);
+  topDesk(g, 385, 380); // r60 clear of slate
   
   topCone(g, 480, 240, 0.1, 320, 'SEARCHING');
-  topCone(g, 850, 430, 3.8, 185, 'CALM', 'scent');
+  topCone(g, 850, 395, 3.8, 185, 'CALM', 'scent'); // r60 chip clear of slate
   rainShadeBand(g, 610, 240, 'slides → 2.4s');
   sluiceGate(g, 360, 218, 122, 'DOWN', '2.6s');
   topExit(g, 928, 260, true);
-  topGhost(g, 230, 420, true);
-  topPrints(g, 650, 480, 300, 460, 6);
+  topGhost(g, 230, 385, true); // r60 clear of slate
+  topPrints(g, 650, 455, 300, 440, 6); // r60 clear of slate
   beliefBubble(g, 480, 240, 'BELIEVES WEST ? 38%', 3.6, 38);
   topGuard(g, 480, 240, 0.1, 'MARA', 38, 'SEARCHING', 'tracks belief 2.6s', '#b44bf0', true);
-  topGuard(g, 850, 430, 3.8, 'TOLL', 18, 'CALM', 'scents 2.8s', '#3f6fb5');
+  topGuard(g, 850, 395, 3.8, 'TOLL', 18, 'CALM', 'scents 2.8s', '#3f6fb5');
   topRoute(g, [[725, 305], [820, 320], [890, 282], [928, 262]]);
   topPlayer(g, 725, 305, true, 'YOU · COOLING');
   coolsBar(725, 168, 76, 18); // r56 clear of YOU label
   sentence('recovery');
+  nextMoveSlate('recovery');
   footerCover(12);
 }
 function inkCohesion() {

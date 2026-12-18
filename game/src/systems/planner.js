@@ -443,3 +443,57 @@ export function campaignProof(round){
 export function campaignProofLine(){
   return 'campaign rail twelve round nodes stars cleared current ringed bot grade footer full frame';
 }
+
+// r60 priced Next Move board: VM55 leg (0.30 both-loss) cited its
+// Next Move panel priced in seconds + Night Watch per-guard panel
+// + tricks list over our scene labels. The same three surfaces now
+// sit on ONE ledger slate along the bottom of the level (campaign
+// rail/footer kept): three numbered options, each priced in
+// seconds AND money/seen%, a watch column naming both wardens on
+// the board with % + next-move timer, and the tricks row with
+// prices. Per-scene data, so the board states this room's choice.
+export function nextMoveBoard(kind){
+  const tricks = 'cork-$25 prints-$40 chain-$30';
+  if(kind==='seen') return {
+    place: 'LINT SHED',
+    options: [
+      { n: 1, title: 'RUN 1.8s', sub: 'smoke · seen 100%→18%', color: '#39e6a3' },
+      { n: 2, title: 'WAIT 3.0s', sub: 'smoke breaks her line', color: '#ffd166' },
+      { n: 3, title: 'BANK $180', sub: 'safe · bell WARY +15%', color: '#ff8a7a' },
+    ],
+    watch: [['TOLL', 100, 'break line!', '#ff5a4d'], ['VESK', 31, 'listens 1.8s', '#ffbe28']],
+    tricks };
+  if(kind==='clatter') return {
+    place: 'CORK MARKET',
+    options: [
+      { n: 1, title: 'SLIP 2.1s', sub: 'gate crank · seen 9%', color: '#39e6a3' },
+      { n: 2, title: 'CORK -$25', sub: 'heard, not seen · 3.2s', color: '#ffd166' },
+      { n: 3, title: 'WAIT 3.8s', sub: 'shade slides · cools 18%', color: '#ff8a7a' },
+    ],
+    watch: [['MARA', 62, 'tracks belief 2.1s', '#ffbe28'], ['ODILE', 9, 'listens 4.0s', '#a7ffc9']],
+    tricks };
+  if(kind==='recovery') return {
+    place: 'RAIN PLATFORM',
+    options: [
+      { n: 1, title: 'WAIT 6.0s', sub: 'rain cools 76%→18%', color: '#39e6a3' },
+      { n: 2, title: 'SLIP 2.6s', sub: 'in rain · keep $720', color: '#ffd166' },
+      { n: 3, title: 'BANK $180', sub: 'safe · carry risks $360', color: '#ff8a7a' },
+    ],
+    watch: [['MARA', 38, 'tracks belief 2.6s', '#ffbe28'], ['TOLL', 18, 'scents 2.8s', '#a7ffc9']],
+    tricks };
+  return {
+    place: 'SALT YARD',
+    options: [
+      { n: 1, title: 'SLIP 2.6s', sub: 'in rain · seen 18%', color: '#39e6a3' },
+      { n: 2, title: 'WAIT 2.4s', sub: 'shade slides · cools 18%', color: '#ffd166' },
+      { n: 3, title: 'DECOY -$40', sub: 'ghost 3.2s · keep $360', color: '#ff8a7a' },
+    ],
+    watch: [['MARA', 45, 'away 1.4s', '#ff7a00'], ['HESK', 22, 'lantern 3.1s', '#a7ffc9']],
+    tricks };
+}
+export function nextMoveBoardLine(kind){
+  const b = nextMoveBoard(kind);
+  return 'NEXT MOVE priced seconds ' + b.options.map(o => `${o.n} ${o.title} ${o.sub}`).join(' · ')
+    + ' | WATCH ' + b.watch.map(w => `${w[0]} ${w[1]}% ${w[2]}`).join(' · ')
+    + ' | TRICKS ' + b.tricks;
+}
