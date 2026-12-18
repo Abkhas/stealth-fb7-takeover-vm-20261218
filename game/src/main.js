@@ -1,4 +1,8 @@
-// THE SALTRAIN LEDGER — r53 physical loop on r52 glance declutter.
+// THE SALTRAIN LEDGER — r54 identity/readability on r53 physical loop.
+// VM64 identity/teaching won its leg (0.35) and WRONGFOOT read a
+// dense label wall vs its snowy place (pooled 0.525): four named
+// places with own palettes/props, distinct guard hats, smallest
+// labels cut, gate/belief loop kept.
 // LANTERN LANE leg (0.25) read its loop in-world (snuff->relight
 // route break) vs our labels/economy HUD: now the sluice gate
 // drops in the doorway, bars break the warden route, she cranks

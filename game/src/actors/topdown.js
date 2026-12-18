@@ -53,19 +53,48 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   g.fillStyle = '#241332'; g.beginPath(); g.arc(cx, cy, r * 0.52, angle - 2.2, angle + 2.2); g.fill();
   g.fillStyle = '#ffd166'; g.beginPath();
   g.arc(cx + Math.cos(angle) * r * 0.72, cy + Math.sin(angle) * r * 0.72, 6, 0, 7); g.fill();
+  // r54 distinct hats: identity at shrink, not five same discs.
+  // MARA wide tracker brim, HESK lantern cap, TOLL bell hat,
+  // VESK listener hood, ODILE spectacles + bun.
+  g.save(); g.translate(cx, cy); g.rotate(angle);
+  if (name === 'MARA') {
+    g.strokeStyle = '#3a1450'; g.lineWidth = 7;
+    g.beginPath(); g.ellipse(0, 0, r * 0.78, r * 0.5, 0, 0, 7); g.stroke();
+    g.fillStyle = '#3a1450'; g.beginPath(); g.arc(0, 0, r * 0.34, 0, 7); g.fill();
+    g.fillStyle = '#ffd166'; g.beginPath(); g.arc(r * 0.3, -r * 0.42, 4.5, 0, 7); g.fill();
+  } else if (name === 'HESK') {
+    g.fillStyle = '#173a5e'; g.beginPath(); g.arc(0, 0, r * 0.4, Math.PI, 0); g.fill();
+    g.fillStyle = '#ffd166'; g.beginPath(); g.arc(r * 0.55, 0, 8, 0, 7); g.fill();
+    g.strokeStyle = '#fff3d6'; g.lineWidth = 2.4; g.stroke();
+  } else if (name === 'TOLL') {
+    g.fillStyle = '#c9a24d'; g.beginPath();
+    g.moveTo(-r * 0.42, r * 0.3); g.quadraticCurveTo(0, -r * 0.75, r * 0.42, r * 0.3); g.closePath(); g.fill();
+    g.strokeStyle = '#7a5c14'; g.lineWidth = 3; g.stroke();
+    g.fillStyle = '#7a1f1f'; g.beginPath(); g.arc(0, r * 0.38, 5.5, 0, 7); g.fill();
+  } else if (name === 'VESK') {
+    g.strokeStyle = '#2c1a33'; g.lineWidth = 8;
+    g.beginPath(); g.arc(0, 0, r * 0.52, Math.PI * 0.7, Math.PI * 1.9); g.stroke();
+    g.fillStyle = '#ffd166';
+    for (const s of [-1, 1]) { g.beginPath(); g.arc(-r * 0.18, s * r * 0.52, 6, 0, 7); g.fill(); }
+  } else if (name === 'ODILE') {
+    g.fillStyle = '#173d31'; g.beginPath(); g.arc(-r * 0.42, 0, r * 0.26, 0, 7); g.fill();
+    g.strokeStyle = '#10131c'; g.lineWidth = 3;
+    for (const s of [-1, 1]) { g.beginPath(); g.arc(r * 0.16, s * r * 0.24, r * 0.2, 0, 7); g.stroke(); }
+  }
+  g.restore();
   // suspicion arc around the guard
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : '#ffb35c'; g.lineWidth = 5; g.lineCap = 'round';
   g.beginPath(); g.arc(cx, cy, r + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct / 100); g.stroke();
   // name/state/timer chip under the guard, one line each
   const label = `${name} ${pct}% ${state}`;
-  g.font = '800 17px Georgia,serif';
-  const w = Math.max(g.measureText(label).width, g.measureText(timer).width) + 20;
+  g.font = '800 18px Georgia,serif';
+  const w = Math.max(g.measureText(label).width, g.measureText(timer).width) + 22;
   const lx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), ly = cy + r + 14;
   g.fillStyle = 'rgba(8,11,18,.92)';
-  g.beginPath(); g.roundRect(lx, ly, w, 40, 7); g.fill();
+  g.beginPath(); g.roundRect(lx, ly, w, 44, 7); g.fill();
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : '#c9a24d'; g.lineWidth = 2.2; g.stroke();
-  text(g, label, lx + w / 2, ly + 13, 17, '#ffffff', 'center', 800);
-  text(g, timer, lx + w / 2, ly + 30, 15, '#ffd166', 'center', 800);
+  text(g, label, lx + w / 2, ly + 14, 18, '#ffffff', 'center', 800);
+  text(g, timer, lx + w / 2, ly + 33, 16, '#ffd166', 'center', 800);
 }
 
 export function beliefBubble(g, x, y, label, forgetSec = null, pct = 45) {

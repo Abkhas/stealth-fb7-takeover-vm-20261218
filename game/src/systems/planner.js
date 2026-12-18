@@ -361,3 +361,16 @@ export function glanceDeclutter(){
   return ['prints label cut','desk words cut','route numbers cut','duplicate price tags cut','guard chips short','forgets behaviours kept'];
 }
 export function glanceDeclutterLine(){ return glanceDeclutter().join(' | '); }
+
+// r54 identity/readability: r53 physical loop lifted LANTERN LANE
+// to pooled 0.575 and INKPAW to 0.575, but VM64 identity/teaching
+// still won 0.35 and WRONGFOOT read a dense label wall vs its
+// snowy place (pooled 0.525). Each shot is now a named place
+// with its own floor palette and props (salt yard / lint shed /
+// cork market / rain platform), guards wear distinct hats, and
+// the smallest labels (slide timer, guard timer line) are cut
+// or merged so what remains reads bigger.
+export function identityPlace(){
+  return ['four named places own palette','salt piles lint bales cork awnings rails','distinct guard hats','slide label cut','guard chip one line','gate belief loop kept'];
+}
+export function identityPlaceLine(){ return identityPlace().join(' | '); }

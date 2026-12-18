@@ -7,15 +7,25 @@ import { text } from '../hud/plates.js';
 
 export const BX = 8, BY = 42, BW = 1008, BH = 540;
 
+// r54: each shot is a named place with its own palette + props,
+// so the sheet reads as four places (VM64/WRONGFOOT identity),
+// not one brown room relabelled four times.
+export const PLACES = {
+  1: { name: 'SALT YARD', a: '#e6d3a3', b: '#d9bd82', line: 'rgba(120,90,40,.35)' },
+  2: { name: 'LINT SHED', a: '#9db3c4', b: '#87a0b5', line: 'rgba(40,60,80,.35)' },
+  3: { name: 'CORK MARKET', a: '#b7c48d', b: '#a3b377', line: 'rgba(70,90,40,.35)' },
+  4: { name: 'RAIN PLATFORM', a: '#8d97a8', b: '#788394', line: 'rgba(30,40,60,.4)' },
+};
+
 export function topFloor(g, seed, tint) {
-  // warm stone tiles, checker rhythm readable at shrink
+  const place = PLACES[seed] || PLACES[1];
   const T = 56;
   for (let y = 0; y < BH / T; y++) for (let x = 0; x < BW / T; x++) {
-    g.fillStyle = (x + y + seed) % 2 ? '#c8a06a' : '#b98f56';
+    g.fillStyle = (x + y + seed) % 2 ? place.a : place.b;
     g.fillRect(BX + x * T, BY + y * T, T, T);
   }
   g.fillStyle = tint; g.fillRect(BX, BY, BW, BH);
-  g.strokeStyle = 'rgba(90,62,30,.35)'; g.lineWidth = 1.4;
+  g.strokeStyle = place.line; g.lineWidth = 1.4;
   for (let x = 0; x <= BW / T; x++) { g.beginPath(); g.moveTo(BX + x * T, BY); g.lineTo(BX + x * T, BY + BH); g.stroke(); }
   for (let y = 0; y <= BH / T; y++) { g.beginPath(); g.moveTo(BX, BY + y * T); g.lineTo(BX + BW, BY + y * T); g.stroke(); }
   // rugs / floor inlay: inhabited, not empty arena
@@ -23,6 +33,63 @@ export function topFloor(g, seed, tint) {
   g.strokeStyle = '#c9a24d'; g.lineWidth = 2.4; g.strokeRect(BX + 128, BY + BH - 88, 404, 38);
   g.fillStyle = 'rgba(47,93,80,.55)'; g.beginPath(); g.arc(BX + 820, BY + 120, 62, 0, 7); g.fill();
   g.strokeStyle = 'rgba(255,243,214,.5)'; g.stroke();
+  placeProps(g, seed);
+  // painted place sign, bottom-left floor, reads at shrink
+  g.save();
+  g.translate(BX + 36, BY + BH - 34); g.rotate(-0.02);
+  g.font = '800 30px Georgia,serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillStyle = 'rgba(20,26,38,.55)';
+  g.fillText(place.name, 3, 3);
+  g.fillStyle = 'rgba(255,243,214,.92)';
+  g.fillText(place.name, 0, 0);
+  g.restore();
+}
+
+function placeProps(g, seed) {
+  if (seed === 1) { // salt piles: white cones with sparkle rim
+    for (const [x, y, r] of [[150, 470, 44], [880, 470, 38], [520, 120, 30]]) {
+      g.fillStyle = 'rgba(90,70,40,.35)'; g.beginPath(); g.ellipse(BX + x + 6, BY + y + r * .55, r, r * .34, 0, 0, 7); g.fill();
+      g.fillStyle = '#f7f2e2'; g.beginPath();
+      g.moveTo(BX + x - r, BY + y + r * .55); g.lineTo(BX + x, BY + y - r); g.lineTo(BX + x + r, BY + y + r * .55); g.closePath(); g.fill();
+      g.strokeStyle = '#c9b98a'; g.lineWidth = 3; g.stroke();
+      g.strokeStyle = 'rgba(180,160,110,.8)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(BX + x, BY + y - r); g.lineTo(BX + x - r * .45, BY + y + r * .55); g.stroke();
+    }
+  } else if (seed === 2) { // lint bales: pale rounded blocks, twine bands
+    for (const [x, y] of [[130, 250], [880, 300], [470, 470]]) {
+      g.fillStyle = 'rgba(30,45,60,.4)'; g.beginPath(); g.roundRect(BX + x - 52, BY + y - 30, 112, 68, 18); g.fill();
+      g.fillStyle = '#eef3f6'; g.beginPath(); g.roundRect(BX + x - 58, BY + y - 38, 112, 68, 18); g.fill();
+      g.strokeStyle = '#7d94a8'; g.lineWidth = 3; g.stroke();
+      g.strokeStyle = '#b5542d'; g.lineWidth = 4;
+      for (const dx of [-30, 0, 30]) { g.beginPath(); g.moveTo(BX + x + dx, BY + y - 38); g.lineTo(BX + x + dx, BY + y + 30); g.stroke(); }
+    }
+  } else if (seed === 3) { // cork market awnings: striped canopies on posts
+    for (const [x, y, c] of [[210, 250, '#b5542d'], [820, 230, '#2f5d50']]) {
+      g.fillStyle = 'rgba(50,60,30,.4)'; g.fillRect(BX + x - 84, BY + y + 34, 176, 16);
+      for (let i = 0; i < 6; i++) {
+        g.fillStyle = i % 2 ? '#fff3d6' : c;
+        g.beginPath();
+        g.moveTo(BX + x - 88 + i * 30, BY + y + 30);
+        g.lineTo(BX + x - 58 + i * 30, BY + y - 34);
+        g.lineTo(BX + x - 28 + i * 30, BY + y - 34);
+        g.lineTo(BX + x - 58 + i * 30, BY + y + 30);
+        g.closePath(); g.fill();
+      }
+      g.strokeStyle = 'rgba(60,45,20,.7)'; g.lineWidth = 3;
+      g.strokeRect(BX + x - 88, BY + y - 34, 180, 64);
+    }
+  } else { // rain platform: twin rails + sleepers across the floor
+    for (const ry of [150, 430]) {
+      g.fillStyle = '#4a4238';
+      for (let x = 40; x < BW - 40; x += 46) g.fillRect(BX + x, BY + ry - 16, 26, 32);
+      g.fillStyle = '#d7dee8';
+      g.fillRect(BX + 24, BY + ry - 13, BW - 48, 6);
+      g.fillRect(BX + 24, BY + ry + 7, BW - 48, 6);
+      g.fillStyle = 'rgba(30,40,60,.55)';
+      g.fillRect(BX + 24, BY + ry - 7, BW - 48, 3);
+      g.fillRect(BX + 24, BY + ry + 13, BW - 48, 3);
+    }
+  }
 }
 
 export function topWalls(g, partitions) {
@@ -91,13 +158,13 @@ export function rainShadeBand(g, x, w, slideLabel) {
   const ay = BY + 48;
   g.beginPath(); g.moveTo(BX + x - 54, ay); g.lineTo(BX + x + w - 36, ay); g.stroke();
   g.beginPath(); g.moveTo(BX + x + w - 6, ay); g.lineTo(BX + x + w - 48, ay - 17); g.lineTo(BX + x + w - 48, ay + 17); g.closePath(); g.fill();
-  text(g, slideLabel, BX + x + w / 2, ay + 26, 17, '#06473c', 'center', 800);
-  g.font = '800 24px Georgia,serif';
+  // r54: slide-timer label cut — arrow + SAFE pill say it bigger
+  g.font = '800 26px Georgia,serif';
   const sw = g.measureText('SAFE IN RAIN').width + 32;
   g.fillStyle = 'rgba(6,42,38,.96)';
-  g.beginPath(); g.roundRect(BX + x + w / 2 - sw / 2, BY + 92, sw, 40, 11); g.fill();
+  g.beginPath(); g.roundRect(BX + x + w / 2 - sw / 2, BY + 92, sw, 44, 11); g.fill();
   g.strokeStyle = '#39e6a3'; g.lineWidth = 3; g.stroke();
-  text(g, 'SAFE IN RAIN', BX + x + w / 2, BY + 113, 24, '#a7ffc9', 'center', 800);
+  text(g, 'SAFE IN RAIN', BX + x + w / 2, BY + 115, 26, '#a7ffc9', 'center', 800);
 }
 
 export function topDesk(g, x, y) {
