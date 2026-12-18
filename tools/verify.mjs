@@ -4,7 +4,7 @@ import { coolSuspicion, stateFor, suspicionRate } from '../game/src/systems/dete
 import { lookAwayIn, turnsIn, forecastLine } from '../game/src/systems/patrol.js';
 import { bankOutcome, carryOutcome, waitOutcome } from '../game/src/systems/economy.js';
 import { DECOY_PRICE, MARA_FOLLOW_SEC, backwardsPrints, maraFollowGhostIn, decoyOutcome, printToeAngle } from '../game/src/systems/belief.js';
-import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine, detectionPlate, detectionPlateLine, thinPlannerLine, floorBannerLine, sceneMachinery, sceneMachineryLine, proofStripLine, sheetComposition, sideViewMemory, sideViewScene, sideViewLine, sidePlaces, sidePlacesLine } from '../game/src/systems/planner.js';
+import { movePlan, movePlannerLine, timerChips, guardStrip, guardStripLine, almanacMechanics, almanacLine, detectionPlate, detectionPlateLine, thinPlannerLine, floorBannerLine, sceneMachinery, sceneMachineryLine, proofStripLine, sheetComposition, sideViewMemory, sideViewScene, sideViewLine, sidePlaces, sidePlacesLine, nextMoveForecast, nextMoveForecastLine } from '../game/src/systems/planner.js';
 import { inRainShade, shadeArrivesIn, windShoveIn, bandXAfterWind, bandCutsCone, seenInsideBandSlice, WIND_STEP } from '../game/src/systems/weather.js';
 let passed = 0, worstPeak = 0;
 for (let r = 0; r < ROUNDS.length; r++) for (let v = 0; v < VARIANTS; v++) {
@@ -62,4 +62,9 @@ if (sideViewScene().length !== 4 || !sideViewScene()[0].includes('side-view cove
 if (!sideViewLine().includes('REMEMBERS: WEST')) throw new Error('side view line');
 if (sidePlaces().length !== 4 || new Set(sidePlaces().map(p=>p[0])).size !== 4) throw new Error('four distinct places');
 if (!sidePlacesLine().includes('STAIR') || !sidePlacesLine().includes('gangplank')) throw new Error('place routes');
-console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer, almanac 6 mechanics, detection floor banner + thin merged planner/strip, r19 side-view single cover scene, memory sash on watcher body, beam dies in rain curtain, r20 four side places quay/vault/stair/gate-yard route geometry per shot`);
+for (const k of ['cover','seen','clatter','recovery']) {
+  const f = nextMoveForecast(k);
+  if (f.title !== 'NEXT MOVE' || !f.options.includes('BANK $180') || !f.options.includes('CARRY $360')) throw new Error('forecast sign '+k);
+}
+if (!nextMoveForecastLine('cover').includes('looks away 1.4s')) throw new Error('forecast cover timer');
+console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, one LOOKS AWAY forecast chip, guard strip 4 wardens %/state/timer, almanac 6 mechanics, detection floor banner + thin merged planner/strip, r19 side-view single cover scene, memory sash on watcher body, beam dies in rain curtain, r20 four side places quay/vault/stair/gate-yard route geometry per shot, r21 giant NEXT MOVE forecast signage per place + bigger memory sash`);

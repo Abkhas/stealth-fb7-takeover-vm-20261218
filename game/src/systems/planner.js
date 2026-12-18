@@ -153,3 +153,17 @@ export function sidePlaces(){
 export function sidePlacesLine(){
   return sidePlaces().map(p=>p[0]+': '+p[1]).join(' | ');
 }
+
+// r21 depth at cover scale: ONE giant NEXT MOVE forecast per place,
+// merged into scene signage - forecast timer + priced options stated
+// at a size that survives the 2x2 shrink, not footer small print.
+export function nextMoveForecast(kind){
+  const opts = movePlan(45).map(o=>`${o.key} ${o.label}`).join('  \u00b7  ');
+  if(kind==='seen') return { title:'NEXT MOVE', forecast:'TOLL SEEN 100% \u2192 smoke 3.0s breaks line', options:opts, note:'seen 100%\u219218% \u00b7 alarm cools 76%\u219218%' };
+  if(kind==='clatter') return { title:'NEXT MOVE', forecast:'MARA away 2.1s \u2192 seen 9%', options:opts, note:'decoy ghost 3.2s \u00b7 cools 62%\u219218%' };
+  if(kind==='recovery') return { title:'NEXT MOVE', forecast:'MARA away 2.6s \u2192 seen 18%', options:opts, note:'rain shade cools 76%\u219218% in 6s' };
+  return { title:'NEXT MOVE', forecast:'MARA looks away 1.4s \u2192 seen 18%', options:opts, note:'wind 2.4s \u00b7 WAIT seen 76%\u219218%' };
+}
+export function nextMoveForecastLine(kind){
+  const f=nextMoveForecast(kind); return f.title+' | '+f.forecast+' | '+f.options+' | '+f.note;
+}

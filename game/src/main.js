@@ -9,7 +9,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -253,7 +253,7 @@ function sceneSeen(){
   drawBeliefBubble(BX+520,BY+190,sceneMachinery('seen').belief,100);
   drawRoutePrediction([[BX+800,BY+336],[BX+770,BY+428],[BX+852,BY+300],[BX+896,BY+196]],sceneMachinery('seen').route,'#39e6d0',-150);
   drawRunner(g,BX+800,BY+330,false);
-  forecastPlate('seen');
+  forecastSign(BX+16,BY+44,'seen');
   drawGuardStrip([['TOLL',100,'SEEN','break line!'],['VESK',31,'SEARCHING','away 1.8s'],
     ['MARA',58,'WARY','turns 2.2s'],['HESK',12,'CALM','turns 3.6s']]);
   footer(1);
@@ -278,7 +278,7 @@ function sceneClatter(){
   drawBeliefGhost(g,BX+348,BY+372);
   drawBeliefBubble(BX+500,BY+180,sceneMachinery('clatter').belief,62,'#ffd166');
   drawRoutePrediction([[BX+185,BY+336],[BX+430,BY+452],[BX+700,BY+440],[BX+884,BY+240]],sceneMachinery('clatter').route);
-  forecastPlate('clatter');
+  forecastSign(BX+330,BY+44,'clatter');
   drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
     ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
   footer(2);
@@ -302,7 +302,7 @@ function sceneRecovery(){
   drawBeliefGhost(g,BX+214,BY+438);
   drawRoutePrediction([[BX+688,BY+392],[BX+772,BY+360],[BX+838,BY+306],[BX+880,BY+262]],mach.route,'#39e6a3',-120);
   drawRunner(g,BX+688,BY+386,true);
-  forecastPlate('recovery');
+  forecastSign(BX+16,BY+44,'recovery');
   drawGuardStrip([['MARA',38,'SEARCHING','away 2.6s'],['TOLL',24,'CALM','turns 3.4s'],
     ['VESK',16,'CALM','away 4.1s'],['ODILE',6,'CALM','turns 4.8s']]);
   // proof strip: scale + bot + grade in ONE line, scene stays dominant
@@ -416,14 +416,14 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#9333d6'){
   g.strokeStyle='#ffd166'; g.lineWidth=2.6; g.strokeRect(lx-13,ly-18,26,36);
   // MEMORY SASH across the coat: belief + % written on the body
   g.save(); g.translate(x,top+128); g.rotate(-0.42*dir);
-  g.fillStyle='rgba(255,243,214,.97)'; g.fillRect(-104,-19,208,38);
-  g.strokeStyle=state==='SEEN'?'#ff5a4d':'#c9a24d'; g.lineWidth=3.4; g.strokeRect(-104,-19,208,38);
-  text(g,memory,0,1,16.5,'#7a1f1f','center',800);
+  g.fillStyle='rgba(255,243,214,.97)'; g.fillRect(-136,-25,272,50);
+  g.strokeStyle=state==='SEEN'?'#ff5a4d':'#c9a24d'; g.lineWidth=4.2; g.strokeRect(-136,-25,272,50);
+  text(g,memory,0,1,21,'#7a1f1f','center',800);
   g.restore();
   // suspicion arc over the hat + name at feet
   g.strokeStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.lineWidth=6; g.lineCap='round';
   g.beginPath(); g.arc(x,top-2,44,Math.PI*1.08,Math.PI*1.08+Math.PI*0.84*pct/100); g.stroke();
-  text(g,`${pct}%`,x,top-52,20,state==='SEEN'?'#ff8a7a':'#ffb35c','center',800);
+  text(g,`${pct}%`,x,top-56,27,state==='SEEN'?'#ff8a7a':'#ffb35c','center',800);
   g.font='800 17px Georgia,serif';
   const nw=g.measureText(name).width+26;
   g.fillStyle='rgba(8,11,18,.92)'; g.beginPath(); g.roundRect(x-nw/2,ground+14,nw,28,7); g.fill();
@@ -549,6 +549,21 @@ function sideDesk(x,ground){
   text(g,'BANK $180 \u00b7 bell +15%',x,ground-40,16,'#ffd166','center',800);
   text(g,'CARRY $360 at risk',x,ground-18,15,'#ffb35c','center',800);
 }
+
+// r21: giant NEXT MOVE forecast as hanging place signage - forecast
+// timer + priced options at cover scale inside each of the 4 places
+function forecastSign(x,y,kind){
+  const f=nextMoveForecast(kind), w=664, h=108;
+  g.strokeStyle='#2e2013'; g.lineWidth=8; g.lineCap='round';
+  g.beginPath(); g.moveTo(x+70,y); g.lineTo(x+70,y-26); g.moveTo(x+w-70,y); g.lineTo(x+w-70,y-26); g.stroke();
+  g.fillStyle='rgba(8,16,24,.96)'; g.beginPath(); g.roundRect(x,y,w,h,12); g.fill();
+  g.strokeStyle='#39e6d0'; g.lineWidth=4; g.stroke();
+  g.fillStyle='#ffd166'; g.beginPath(); g.roundRect(x+14,y+12,176,42,8); g.fill();
+  text(g,f.title,x+102,y+33,25,'#10131c','center',800);
+  text(g,f.forecast,x+206,y+33,25,'#ffffff','left',800);
+  text(g,f.options,x+w/2,y+72,22,'#a7ffc9','center',800);
+  text(g,f.note,x+w/2,y+96,17,'#ffb35c','center',800);
+}
 function sceneSideCover(){
   header(1,22,'0:12.0',null,'NEAR MISS','#ffb35c');
   const FY=quayBackdrop(g,BX,BY,BW,BH), ground=FY+64;
@@ -561,7 +576,8 @@ function sceneSideCover(){
   rainCurtain(BX+560,300,'RAIN SHADE \u00b7 wind 2.4s \u2192'); beamLabel(BX+710,ground-218);
   sideRunner(BX+712,ground,true,'YOU \u00b7 HIDDEN 18%');
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
-  footerCover();
+  forecastSign(BX+16,BY+14,'cover');
+  footer(0);
 }
 function sceneSideSeen(){
   header(2,64,'1:01.4',540,'SEEN','#ff6b5e');
@@ -576,7 +592,7 @@ function sceneSideSeen(){
     g.beginPath(); g.arc(cx,cy,26+((i*17)%30),0,7); g.fill(); }
   text(g,'LINT SMOKE -$150 \u00b7 line broken 3.0s',BX+800,ground-238,17,'#ffffff','center',800);
   sideRunner(BX+812,ground,false,'YOU \u00b7 SEEN 100%');
-  forecastPlate('seen');
+  forecastSign(BX+16,BY+44,'seen');
   drawGuardStrip([['TOLL',100,'SEEN','break line!'],['VESK',31,'SEARCHING','away 1.8s'],
     ['MARA',58,'WARY','turns 2.2s'],['HESK',12,'CALM','turns 3.6s']]);
   footer(1);
@@ -595,7 +611,7 @@ function sceneSideClatter(){
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind 3.8s \u2192');
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN 9%');
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
-  forecastPlate('clatter');
+  forecastSign(BX+330,BY+44,'clatter');
   drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
     ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
   footer(2);
@@ -611,7 +627,7 @@ function sceneSideRecovery(){
   rainCurtain(BX+570,290,'RAIN SHADE \u00b7 cools 76%\u219218%'); beamLabel(BX+715,ground-218);
   sideRunner(BX+724,ground,true,'YOU \u00b7 COOLING 18%');
   sideRoute([[BX+754,ground+30],[BX+812,ground-96],[BX+872,ground-64],[BX+902,ground-18]],'ROUTE \u00b7 crate arc \u2192 TIDE GATE');
-  forecastPlate('recovery');
+  forecastSign(BX+16,BY+44,'recovery');
   drawGuardStrip([['MARA',38,'SEARCHING','away 2.6s'],['TOLL',24,'CALM','turns 3.4s'],
     ['VESK',16,'CALM','away 4.1s'],['ODILE',6,'CALM','turns 4.8s']]);
   plate(g,8,588,1016,44,'#0d1420','#39e6a3',6);
