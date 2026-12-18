@@ -136,6 +136,9 @@ export function topCover(g, x, y, w, h, kind, label) {
     // teal safe rim + HIDE painted on the cover itself
     g.strokeStyle = '#39e6a3'; g.lineWidth = 5; g.lineCap = 'round';
     g.beginPath(); g.moveTo(BX + x + 4, BY + y - 4); g.lineTo(BX + x + w - 4, BY + y - 4); g.stroke();
+    // r58 dark backing so cone/route never muddles the word
+    g.fillStyle = 'rgba(8,11,18,.82)';
+    g.beginPath(); g.roundRect(BX + x + w / 2 - 52, BY + y + h / 2 - 19, 104, 38, 9); g.fill();
     text(g, label, BX + x + w / 2, BY + y + h / 2, 26, '#fff3d6', 'center', 800);
   }
 }
@@ -192,6 +195,8 @@ export function topExit(g, x, y, open) {
   g.strokeStyle = open ? '#39e6d0' : '#8a97ad'; g.lineWidth = 5; g.stroke();
   g.strokeStyle = 'rgba(255,255,255,.65)'; g.lineWidth = 2.4;
   g.beginPath(); g.moveTo(cx, cy - 58); g.lineTo(cx, cy + 58); g.stroke();
+  g.fillStyle = 'rgba(8,11,18,.82)'; // r58 backing clear of rain band
+  g.beginPath(); g.roundRect(cx - 46, cy - 95, 92, 38, 9); g.fill();
   text(g, 'EXIT', cx, cy - 76, 26, open ? '#39e6d0' : '#aebbd2', 'center', 800);
   text(g, '→', cx, cy + 4, 40, '#ffffff', 'center', 800);
 }
@@ -245,7 +250,7 @@ export function sluiceGate(g, x, y, h, state, timer, crankWest = false) {
   g.font = '800 19px Georgia,serif';
   const w = g.measureText(label).width + 28;
   g.fillStyle = down ? 'rgba(90,16,12,.96)' : 'rgba(6,42,38,.96)';
-  const px2 = cx + (down ? -128 : 82); // r56 west, clear of belief bubble
+  const px2 = cx + (down ? -162 : 82); // r58 pill further west, clear gap to belief bubble
   g.beginPath(); g.roundRect(px2 - w / 2, top - 62, w, 36, 10); g.fill();
   g.strokeStyle = down ? '#ff5a4d' : '#39e6a3'; g.lineWidth = 3; g.stroke();
   text(g, label, px2, top - 43, 19, down ? '#ffd9d2' : '#a7ffc9', 'center', 800);

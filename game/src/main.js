@@ -1,4 +1,5 @@
-// THE SALTRAIN LEDGER — r57 restore depth on r56 positions.
+// THE SALTRAIN LEDGER — r58 label spacing, depth words kept.
+// r57 restore depth on r56 positions.
 // r56 declutter clean at shrink but gate fell (avg 0.500):
 // two-line guard chip + crank wording back, trick-kit proof
 // in footer, r56 bubble/pill/YOU positions kept.

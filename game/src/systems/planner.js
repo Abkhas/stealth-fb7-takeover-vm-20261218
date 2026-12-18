@@ -412,3 +412,14 @@ export function restoreDepth(){
   return ['two line guard chip behaviour timer','gate crank wording restored','trick kit proof footer','r56 positions kept','cone grammar kept','belief forgets kept'];
 }
 export function restoreDepthLine(){ return restoreDepth().join(' | '); }
+
+// r58 spacing: r57 depth restore lifted bracket avg to 0.660
+// 5-leg but VM55 internal stayed 0.35 — clutter/overlap vs its
+// timers/facing. Keep every depth word; only spacing moves:
+// gate pill further west, belief bubble lifted, guard chip gap
+// under the suspicion arc, YOU label higher, dark backings
+// behind HIDE/EXIT so cone/route/rain never muddle the words.
+export function labelSpacing(){
+  return ['gate pill further west gap to bubble','belief bubble lifted over chip','guard chip gap under arc','you label higher above ring','hide exit dark backings','depth words kept'];
+}
+export function labelSpacingLine(){ return labelSpacing().join(' | '); }

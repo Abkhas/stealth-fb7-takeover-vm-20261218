@@ -124,7 +124,7 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   const label = `${name} ${pct}% ${state}`;
   g.font = '800 18px Georgia,serif';
   const w = Math.max(g.measureText(label).width, g.measureText(timer).width) + 24;
-  const lx = Math.max(BX + 16, Math.min(BX + 992 - w, cx - w / 2)), ly = cy + r + 14;
+  const lx = Math.max(BX + 16, Math.min(BX + 992 - w, cx - w / 2)), ly = cy + r + 21; // r58 gap under suspicion arc
   g.fillStyle = 'rgba(8,11,18,.92)';
   g.beginPath(); g.roundRect(lx, ly, w, 46, 7); g.fill();
   g.strokeStyle = state === 'SEEN' ? '#ff5a4d' : state === 'SEARCHING' ? '#ffbe28'
@@ -137,7 +137,7 @@ export function beliefBubble(g, x, y, label, forgetSec = null, pct = 45) {
   const cx = BX + x, cy = BY + y;
   g.font = '800 17px Georgia,serif';
   const w = g.measureText(label).width + 28;
-  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2 + 42)), by = cy - 132; // r56 east, clear of gate pill
+  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2 + 42)), by = cy - 146; // r58 lifted, gap over guard chip/cone
   const h = forgetSec === null ? 36 : 54;
   g.fillStyle = 'rgba(255,243,214,.97)';
   g.beginPath(); g.roundRect(bx, by, w, h, 16); g.fill();
@@ -171,9 +171,9 @@ export function topPlayer(g, x, y, hidden, label) {
   g.font = '800 16px Georgia,serif';
   const w = g.measureText(label).width + 20;
   g.fillStyle = 'rgba(6,42,28,.94)';
-  g.beginPath(); g.roundRect(cx - w / 2, cy - 78, w, 28, 7); g.fill(); // r56 above ring, clear of HIDE
+  g.beginPath(); g.roundRect(cx - w / 2, cy - 88, w, 28, 7); g.fill(); // r58 higher above ring, clear of cone/HIDE
   g.strokeStyle = hidden ? '#39e6a3' : '#ffd166'; g.lineWidth = 2.2; g.stroke();
-  text(g, label, cx, cy - 64, 16, hidden ? '#a7ffc9' : '#ffd166', 'center', 800);
+  text(g, label, cx, cy - 74, 16, hidden ? '#a7ffc9' : '#ffd166', 'center', 800);
 }
 
 export function topGhost(g, x, y, labelBelow = false) {
