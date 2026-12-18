@@ -34,7 +34,8 @@ function footerCover(){
   plate(g,8,588,1016,44,'#0d1420','#39e6d0',6);
   // r38 footer cut: one NEXT word, shorter quantified notes, bigger
   // type - repeated footer density was INKPAW glance complaint
-  text(g,'NEXT \u2192',52,610,17,'#ffd166','center',800);
+  text(g,'NEXT',52,602,16,'#ffd166','center',800);
+  text(g,'MOVE \u2192',52,620,16,'#ffd166','center',800); // r40 planner timing tell (VM55 loss)
   const shortNotes=['+15% \u00b7 away 1.4s','ghost 3.2s \u00b7 18%','76%\u219218% \u00b7 6s','catch -$360 \u00b7 82%'];
   movePlan(45).forEach((o,i)=>{
     const x=104+i*232;
@@ -367,6 +368,16 @@ function sideBackdrop(seed){
   return FY;
 }
 function rainCurtain(x,w,label){
+  // r40 wind-shifted cover tell: dashed ghost of where the shade
+  // sat before the last shove + painted wind tag with px/second
+  g.strokeStyle='rgba(243,229,195,.8)'; g.lineWidth=2.6; g.setLineDash([10,8]);
+  g.strokeRect(x-62,BY+6,w,BH-18); g.setLineDash([]);
+  g.font='800 15px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  const wt='WIND \u2192 shade +62px \u00b7 2.4s';
+  const ww=g.measureText(wt).width+24;
+  g.fillStyle='rgba(6,42,38,.94)'; g.beginPath(); g.roundRect(x+w/2-ww/2,BY+44,ww,28,8); g.fill();
+  g.strokeStyle='#39e6d0'; g.lineWidth=2.2; g.stroke();
+  g.fillStyle='#a7fff2'; g.fillText(wt,x+w/2,BY+58);
   const grad=g.createLinearGradient(x,0,x+w,0);
   grad.addColorStop(0,'rgba(243,229,195,0)'); grad.addColorStop(.16,'rgba(243,229,195,.74)');
   grad.addColorStop(.84,'rgba(243,229,195,.80)'); grad.addColorStop(1,'rgba(243,229,195,0)'); // r35 brighter curtain, gradient tail restored
@@ -450,14 +461,14 @@ function sideWatcher(x,ground,dir,name,memory,pct,state,coat='#b44bf0',scale=1){
   g.fillStyle='#f3e5c3'; g.fillText(name,x,ground+14/scale);
   // r35 quantified cooldown bar under the name; r37 forget timer
   // folded into this bar (roster rail cut, no new HUD band)
-  const bw=168, bx=x-bw/2, by=top+146;
+  const bw=204, bx=x-bw/2, by=top+146; // r40 tracked interest %
   g.fillStyle='rgba(8,11,18,.94)'; g.fillRect(bx-4,by-3,bw+8,21);
   g.fillStyle='#3a1620'; g.fillRect(bx,by,bw,15);
   g.fillStyle=state==='SEEN'?'#ff5a4d':'#ffb35c'; g.fillRect(bx,by,bw*pct/100,15);
   g.fillStyle='#39e6a3'; g.fillRect(bx,by,bw*18/100,15);
   g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=1.4; g.strokeRect(bx,by,bw,15);
   g.font='800 13px Georgia,serif'; g.textAlign='center';
-  g.fillStyle='#ffffff'; g.fillText(`${pct}% \u2192 18% \u00b7 forgets ${state==='SEEN'?'\u2014':'6s'}`,x,by+7.5);
+  g.fillStyle='#ffffff'; g.fillText(`INTEREST ${pct}% \u2192 18% \u00b7 forgets ${state==='SEEN'?'\u2014':'6s'}`,x,by+7.5);
   g.restore();
   return {lx,ly};
 }
@@ -640,7 +651,7 @@ function sideCover(x,ground,label='HIDE',scale=1){
 // prints lie -> belief flips -> watcher burns her timer on the ghost
 // -> you cool. Fat gold arrows connect badge to badge so the loop
 // reads as one machine at shrink, not four isolated counters.
-function drawCausalLoop(kind, anchors, verbPx=18){
+function drawCausalLoop(kind, anchors, verbPx=21){
   // r27 in-world chain: chalk-dashed painted arrows + verbs painted
   // straight on the scene (cream paint, ink shadow, brush underline),
   // numbered chalk rings on the objects. No floating verb plates,
@@ -650,7 +661,7 @@ function drawCausalLoop(kind, anchors, verbPx=18){
     const [x0,y0]=anchors[i], [x1,y1]=anchors[i+1];
     const mx=(x0+x1)/2, my=Math.max(y0,y1)+30;
     const d=Math.hypot(x1-x0,y1-y0)||1, ux=(x1-x0)/d, uy=(y1-y0)/d;
-    g.strokeStyle='rgba(255,243,214,.16)'; g.lineWidth=1.8; g.lineCap='round';
+    g.strokeStyle='rgba(255,243,214,.26)'; g.lineWidth=2.6; g.lineCap='round';
     g.setLineDash([9,10]);
     g.beginPath(); g.moveTo(x0+ux*30,y0+uy*30); g.quadraticCurveTo(mx,my,x1-ux*30,y1-uy*30); g.stroke();
     g.setLineDash([]);
@@ -665,31 +676,30 @@ function drawCausalLoop(kind, anchors, verbPx=18){
   // r29: one duplicate verb per scene is NOT painted (chest badge /
   // cause sentence already says it) - 3 verbs, 4 rings, less label
   // mass near the cone. Rings + arrows still carry the loop order.
-  // r39 subtract: TWO painted verbs per scene (priced cause + payoff),
-  // middle belief/search verbs cut - chest badge, state word and cause
-  // sentence already say them; rings+arrows keep loop order. Chain
-  // verbs 18px, rings smaller, arrows fainter: less label mass on
-  // cover/cones (direct-vs-r30 loss call), state word/cone kept.
-  const skipVerb={cover:[1,2],recovery:[1,2],seen:[0,2],clatter:[1,2]}[kind];
+  // r40 restore r38 chain: THREE painted verbs per scene - r39
+  // subtract removed depth proof (direct loss call praised the
+  // CHASES GHOST / SEARCHES WRONG callouts), verbs back to 21px,
+  // rings/arrows back to r38 weight.
+  const skipVerb={cover:1,recovery:1,seen:0,clatter:1}[kind];
   steps.forEach((st,i)=>{
     const [x,y,side,dx=0,dy=0]=anchors[i]; // r33 per-anchor text offset
     g.font=`800 ${verbPx}px Georgia,serif`;
     const w=g.measureText(st.verb).width;
     const tx=(side<0?x-30-w:side>0?x+30:x-w/2)+dx, ty=y+dy;
-    if(!skipVerb.includes(i)){
+    if(i!==skipVerb){
       // painted verb: ink shadow pass, cream paint pass, brush underline
       g.textAlign='left'; g.textBaseline='middle';
       g.fillStyle='rgba(6,8,14,.88)'; g.fillText(st.verb,tx+2,ty+2);
       g.fillStyle='#fff3d6'; g.fillText(st.verb,tx,ty);
       g.strokeStyle='rgba(255,209,102,.5)'; g.lineWidth=3; g.lineCap='round';
-      g.beginPath(); g.moveTo(tx+2,ty+12); g.lineTo(tx+w-2,ty+11); g.stroke();
+      g.beginPath(); g.moveTo(tx+2,ty+15); g.lineTo(tx+w-2,ty+13); g.stroke();
     }
     // numbered chalk ring pinned on the object
-    g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,16,0,7); g.fill();
-    g.strokeStyle='#fff3d6'; g.lineWidth=3; g.stroke();
-    g.strokeStyle='rgba(255,209,102,.55)'; g.lineWidth=1.4;
-    g.beginPath(); g.arc(x,y,19.5,0.4,5.4); g.stroke();
-    text(g,String(i+1),x,y+1,15,'#ffffff','center',800);
+    g.fillStyle='rgba(122,31,31,.55)'; g.beginPath(); g.arc(x,y,21,0,7); g.fill();
+    g.strokeStyle='#fff3d6'; g.lineWidth=4; g.stroke();
+    g.strokeStyle='rgba(255,209,102,.7)'; g.lineWidth=1.8;
+    g.beginPath(); g.arc(x,y,25.5,0.4,5.4); g.stroke();
+    text(g,String(i+1),x,y+1,20,'#ffffff','center',800);
   });
 }
 
@@ -746,7 +756,7 @@ function sceneSideCover(){
   drawCauseSentence('cover',BX+26,BY+86,'left',32);
   drawGate(g,BX+888,BY+312,true,1.95);
   sideCover(BX+580,ground,'HIDE',1.22);
-  drawCausalLoop('cover',[[BX+295,ground-24,-1,0,-8],[BX+308,ground-232,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-286,-1,0,-18]],18);
+  drawCausalLoop('cover',[[BX+295,ground-24,-1,0,-8],[BX+308,ground-232,1],[BX+118,ground-150,1,-112,-54],[BX+712,ground-286,-1,0,-18]],21);
   // r24: forecast board CUT on cover - timer on MARA name plate, chain is the statement
   footerCover();
 }

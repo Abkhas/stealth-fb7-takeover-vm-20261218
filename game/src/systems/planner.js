@@ -346,3 +346,12 @@ export function verbSubtract(){
   return ['two painted verbs per scene','middle verbs cut','chain verbs 18px rings smaller','arrows fainter','state word cone kept'];
 }
 export function verbSubtractLine(){ return verbSubtract().join(' | '); }
+
+// r40 restore r38 three-verb chain (r39 subtract removed depth
+// proof) + VM55 depth tells on sheet: wind-shifted cover ghost
+// curtain +62px/2.4s, tracked INTEREST % on watcher bar,
+// NEXT MOVE planner label with quantified timing notes.
+export function chainRestore(){
+  return ['three painted verbs restored 21px','wind shade +62px 2.4s ghost curtain','tracked INTEREST % watcher bar','NEXT MOVE planner timing footer','state word cone HIDE kept'];
+}
+export function chainRestoreLine(){ return chainRestore().join(' | '); }
