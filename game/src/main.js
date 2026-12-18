@@ -8,6 +8,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { bankOutcome, carryOutcome, waitOutcome } from './systems/economy.js';
 import { recoveryReadout } from './systems/detection.js';
+import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -46,7 +47,7 @@ function railCodex(y){
   // codex evidence instead of a roster: what each warden kind does to you
   plate(g,RX,y,RW,196,'#171008','#c9a24d',7);
   text(g,'WARDEN CODEX 16/16',RX+RW/2,y+24,17,'#ffd166','center',800);
-  const rows=[['MARA','hunts your wet prints','#ff8a7a'],
+  const rows=[['MARA','follows backwards prints','#ff8a7a'],
     ['TOLL','hears clatter \u00b7 cork -$25','#ffb35c'],
     ['VESK','watches the lamp pools','#a7fff2']];
   rows.forEach((r,i)=>{ const ry=y+58+i*40;
@@ -77,7 +78,26 @@ function lookAwayArrow(x,y,label){
 }
 function footerCover(){
   plate(g,8,554,1016,78,'#0d1420','#39e6d0',6);
-  text(g,'WASD move  \u00b7  SHIFT tiptoe  \u00b7  pale rain hides you  \u00b7  reach the glowing TIDE GATE',512,594,22,'#a7fff2','center',800);
+  text(g,'WALK BACKWARDS  \u00b7  MARA FOLLOWS YOUR PRINTS  \u00b7  PALE RAIN HIDES YOU',512,594,22,'#a7fff2','center',800);
+}
+function drawBackwardsPrints(x0,y0,x1,y1,n,toeDir=1){
+  // wet prints trail to the ghost, but every toe points BACK east -
+  // toward the real runner. MARA reads toes, so she walks west wrong.
+  for(let i=0;i<n;i++){ const t=i/(n-1);
+    const fx=x0+(x1-x0)*t, fy=y0+(y1-y0)*t+Math.sin(t*5.2)*16+(i%2?13:-13);
+    g.fillStyle='rgba(205,245,242,.97)';
+    g.beginPath(); g.ellipse(fx,fy,21,11,0.35,0,7); g.fill();
+    g.strokeStyle='rgba(16,80,74,.95)'; g.lineWidth=2.4; g.stroke();
+    // toe caps on the EAST end: the backwards lie, readable at shrink
+    g.fillStyle='rgba(16,80,74,.95)';
+    for(const dy of [-7,0,7]){ g.beginPath(); g.arc(fx+19*toeDir,fy+dy,3.6,0,7); g.fill(); } }
+}
+function decoyPlate(x,y){
+  // the priced misdirect, on the board where the decision happens
+  const d=decoyOutcome(45);
+  plate(g,x,y,352,70,'rgba(52,10,8,.96)','#ff5a4d',8);
+  text(g,`BACKWARDS PRINTS  -$${d.price}`,x+18,y+20,21,'#ffd9d2','left',800);
+  text(g,`MARA follows \u2192 ghost ${maraFollowGhostIn(0).toFixed(1)}s \u00b7 you slip east`,x+18,y+48,16,'#ffb3a7','left',800);
 }
 function footer(activeTool){
   plate(g,8,554,1016,78,'#0d1420','#c9a24d',6);
@@ -144,21 +164,17 @@ function sceneCover(){
   paleRainBand(BX+372,196,'2.4s');
   coolsPlate(BX+14,BY+12);
   drawWarden(g,BX+250,BY+150,0.55,'WARY','MARA');
-  lookAwayArrow(BX+250,BY+150,'MARA 45% \u00b7 looks away 1.4s');
-  // wet prints march to the dashed ghost - where MARA thinks you are
-  g.strokeStyle='rgba(255,90,77,.9)'; g.lineWidth=4; g.setLineDash([10,8]);
-  g.beginPath(); g.moveTo(BX+252,BY+178); g.quadraticCurveTo(BX+268,BY+300,BX+240,BY+372); g.stroke();
-  g.setLineDash([]);
-  for(let i=0;i<8;i++){const fx=BX+404-i*30, fy=BY+412+Math.sin(i*0.9)*14+(i%2)*16;
-    g.fillStyle='rgba(190,240,238,.95)';
-    g.beginPath(); g.ellipse(fx,fy,19,10,0.5,0,7); g.fill();
-    g.strokeStyle='rgba(20,90,84,.9)'; g.lineWidth=2; g.stroke();}
-  drawBeliefGhost(g,BX+238,BY+396);
-  plate(g,BX+140,BY+318,196,32,'rgba(60,10,8,.94)','#ff5a4d',6);
-  text(g,'MARA thinks: HERE',BX+238,BY+334,16,'#ffd9d2','center',800);
+  wardenLabel(BX+250,BY+196,'MARA 45%','#ffb3a7');
+  // backwards wet prints: trail leads west to the ghost, toes point
+  // east at the real runner - MARA follows the lie on a 3.2s timer
+  drawBackwardsPrints(BX+398,BY+428,BX+252,BY+402,7);
+  drawBeliefGhost(g,BX+196,BY+396);
+  decoyPlate(BX+18,BY+252);
+  // fat red follow arrow: MARA down the print trail to the ghost
+  g.strokeStyle='#ff5a4d'; g.fillStyle='#ff5a4d'; g.lineWidth=8; g.lineCap='round';
+  g.beginPath(); g.moveTo(BX+252,BY+238); g.quadraticCurveTo(BX+300,BY+310,BX+238,BY+356); g.stroke();
+  g.beginPath(); g.moveTo(BX+222,BY+366); g.lineTo(BX+226,BY+330); g.lineTo(BX+258,BY+348); g.closePath(); g.fill();
   drawRunner(g,px,py,true);
-  forecastPlate('PALE RAIN HIDES YOU \u00b7 SHE HUNTS PRINTS \u00b7 BANK $180');
-  timerChip(BX+470,BY+292,'YOU \u00b7 seen 18%','#39e6a3');
   railBankCarry(); railProof(BY+208); railCodex(BY+284);
   footerCover();
 }
@@ -172,7 +188,6 @@ function sceneSeen(){
   drawWarden(g,BX+470,BY+170,0.95,'SEEN','TOLL');
   drawWarden(g,BX+190,BY+150,0.35,'SEARCHING','VESK');
   coolsPlate(BX+14,BY+12);
-  timerChip(BX+410,BY+104,'DORAN SEEN 100%','#ff8a7a');
   drawRunner(g,BX+590,BY+330,false);
   timerChip(BX+500,BY+392,'BREAK THE LINE →','#ff8a7a');
   g.strokeStyle='#39e6d0'; g.lineWidth=5; g.setLineDash([12,8]);
@@ -197,12 +212,12 @@ function sceneClatter(){
   for(const r of [26,48,72]){g.beginPath();g.arc(BX+330,BY+300,r,0,7);g.stroke();}
   timerChip(BX+282,BY+392,'CLATTER -$25','#ffd166');
   drawRunner(g,BX+185,BY+330,true);
-  
-  forecastPlate('JORY follows the cork 2.1s -> looks away -> seen 9%');
+  // decoy prints laid backwards from the runner to a ghost she will chase
+  drawBackwardsPrints(BX+150,BY+392,BX+300,BY+420,6,-1);
+  drawBeliefGhost(g,BX+348,BY+408);
+  forecastPlate('decoy prints -$40 \u2192 MARA follows the ghost 3.2s \u2192 seen 9%');
   railBankCarry(); railProof(BY+208); railCodex(BY+284);
-  
-  meter(g,RX+24,BY+448,RW-48,18,'#39e6a3');
-  footer(0);
+  footer(2);
 }
 function sceneGrade(){
   g.fillStyle='#0a0f1a'; g.fillRect(0,0,1024,640);
@@ -221,7 +236,7 @@ function sceneGrade(){
     text(g,`${i+1}. ${r[0]}`,x+12,y+20,14,'#f3e5c3','left',800);
     text(g,`${r[1]} - par ${r[2]}s - 128 wardens`,x+12,y+42,12,'#aebbd2');
   });
-  text(g,'384 levels \u00b7 1,536 wardens \u00b7 1,152 medals \u00b7 codex 16/16 \u00b7 bot 384/384 unseen',512,612,17,'#a7ffc9','center',800);
+  text(g,'384 levels \u00b7 1,536 wardens \u00b7 1,152 medals \u00b7 codex 16/16 \u00b7 decoy prints -$40 \u00b7 bot 384/384 unseen',512,612,17,'#a7ffc9','center',800);
 }
 function frame(){
   const sp=keys['shift']?1.4:2.6;

@@ -3,6 +3,7 @@ import { ROUNDS, VARIANTS, LEVELS, TOTAL_WARDENS, MEDALS, COVER_KINDS, levelSeed
 import { coolSuspicion, stateFor, suspicionRate } from '../game/src/systems/detection.js';
 import { lookAwayIn, turnsIn, forecastLine } from '../game/src/systems/patrol.js';
 import { bankOutcome, carryOutcome, waitOutcome } from '../game/src/systems/economy.js';
+import { DECOY_PRICE, MARA_FOLLOW_SEC, backwardsPrints, maraFollowGhostIn, decoyOutcome, printToeAngle } from '../game/src/systems/belief.js';
 import { inRainShade, shadeArrivesIn, windShoveIn, bandXAfterWind, bandCutsCone, seenInsideBandSlice, WIND_STEP } from '../game/src/systems/weather.js';
 let passed = 0, worstPeak = 0;
 for (let r = 0; r < ROUNDS.length; r++) for (let v = 0; v < VARIANTS; v++) {
@@ -28,4 +29,9 @@ if (Math.abs(windShoveIn(0) - 2.4) > 1e-9) throw new Error('wind timer');
 if (bandXAfterWind(372, 1) !== 372 + WIND_STEP) throw new Error('wind step');
 if (!bandCutsCone(372, 196, 470) || bandCutsCone(372, 196, 300)) throw new Error('band cuts cone');
 if (seenInsideBandSlice(82) !== 18) throw new Error('slice seen%');
-console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%`);
+if (DECOY_PRICE !== 40 || MARA_FOLLOW_SEC !== 3.2) throw new Error('decoy price/timer');
+if (backwardsPrints(7).length !== 7 || backwardsPrints(7)[0].side !== 'L') throw new Error('print trail');
+if (Math.abs(printToeAngle(0) - Math.PI) > 1e-9) throw new Error('toes point backwards');
+if (maraFollowGhostIn(0) !== 3.2 || maraFollowGhostIn(9) !== 0) throw new Error('follow timer');
+if (!decoyOutcome(45).line.includes('-$40')) throw new Error('decoy priced');
+console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s`);

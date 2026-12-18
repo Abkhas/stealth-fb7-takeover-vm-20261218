@@ -14,7 +14,9 @@ seen% after it. At every ledger desk choose: BANK $180 safe but the
 desk bell raises WARY +15%, CARRY $360 to the tide gate while a catch
 loses all carried value, or WAIT in drifting rain shade while WARY
 cools 76% -> 18% in 6s. Cork clatter draws wardens, lint smoke breaks
-the line, detection is always recoverable.
+the line, and decoy prints (-$40) send MARA following your backwards
+wet trail to a ghost for 3.2s while you slip the other way.
+Detection is always recoverable.
 
 Play: open `game/index.html`. WASD/arrows move, Shift tiptoe, E
 bank/take, 1-3 tools, R restart. Screenshots: `?shot=1..4`.

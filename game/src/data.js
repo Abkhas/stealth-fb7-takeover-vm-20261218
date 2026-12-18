@@ -12,7 +12,7 @@ export const WARDEN_NAMES = ['MARA','TOLL','VESK','ODILE','HESK','DORAN','YARROW
 export const TOOLS = [
  {key:'1',name:'Cork',price:25,count:2,line:'toss: clatter draws the nearest warden'},
  {key:'2',name:'Lint',price:150,count:1,line:'smoke: break the line for 3.0s'},
- {key:'3',name:'Pick',price:75,count:1,line:'crack a ledger desk in 1.2s'}];
+ {key:'3',name:'Decoy prints',price:40,count:2,line:'walk backwards: MARA follows the ghost 3.2s'}];
 export const BANK_VALUE = 180, CARRY_VALUE = 360, BANK_BELL_RAISE = 15;
 export function levelSeed(round, variant){ return round * 131 + variant * 17 + 7; }
 export function wardenFor(round, slot){ return WARDEN_NAMES[(round * 4 + slot) % WARDEN_NAMES.length]; }
