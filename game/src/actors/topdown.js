@@ -1,19 +1,45 @@
-// r50 top-down actors: guards with vision cones, belief bubble on
+// r51 top-down actors: guards with vision cones, belief bubble on
 // the main warden, player ring, belief ghost + backwards prints.
+// Depth evidence in-world (r50 verdicts: INKPAW memory decay +
+// sound cues + distinct guards read deeper): belief bubble carries
+// a forgets timer + decay bar, cone shape differs per behaviour
+// (lantern narrow sweep, listener wide dashed ears, scent tracker),
+// guard chip second line names the behaviour + its timer.
 // State is read from the level itself, not from HUD plates.
 import { text } from '../hud/plates.js';
 import { BX, BY } from '../world/topdown.js';
 
-export function topCone(g, x, y, angle, len, state) {
+export function topCone(g, x, y, angle, len, state, style = 'watch') {
   const seen = state === 'SEEN';
   const col = seen ? '255,38,38' : state === 'SEARCHING' ? '255,170,0' : '255,122,0';
+  // behaviour shapes: lantern = narrow long sweep, listen = wide
+  // short dashed ear-arc, scent = watch cone + dotted smell trail
+  const half = style === 'lantern' ? 0.20 : style === 'listen' ? 0.58 : 0.34;
   g.beginPath(); g.moveTo(BX + x, BY + y);
-  g.arc(BX + x, BY + y, len, angle - 0.34, angle + 0.34); g.closePath();
-  g.fillStyle = `rgba(${col},.55)`; g.fill();
-  g.strokeStyle = seen ? '#ff2d2d' : '#ff9d00'; g.lineWidth = 4; g.stroke();
+  g.arc(BX + x, BY + y, len, angle - half, angle + half); g.closePath();
+  g.fillStyle = `rgba(${col},${style === 'listen' ? .30 : .55})`; g.fill();
+  g.strokeStyle = seen ? '#ff2d2d' : '#ff9d00'; g.lineWidth = 4;
+  if (style === 'listen') g.setLineDash([12, 9]);
+  g.stroke(); g.setLineDash([]);
   g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3;
   g.beginPath(); g.moveTo(BX + x, BY + y);
   g.lineTo(BX + x + Math.cos(angle) * len * 0.82, BY + y + Math.sin(angle) * len * 0.82); g.stroke();
+  if (style === 'listen') {
+    g.strokeStyle = 'rgba(255,209,102,.95)'; g.lineWidth = 4; g.lineCap = 'round';
+    for (const r of [52, 78]) {
+      g.beginPath(); g.arc(BX + x, BY + y, r, angle - 0.62, angle + 0.62); g.stroke();
+    }
+  }
+  if (style === 'scent') {
+    g.fillStyle = 'rgba(255,255,255,.9)';
+    for (let i = 1; i <= 5; i++) {
+      const d = len * i / 6, wob = Math.sin(i * 2.1) * 16;
+      g.beginPath();
+      g.arc(BX + x + Math.cos(angle) * d - Math.sin(angle) * wob,
+            BY + y + Math.sin(angle) * d + Math.cos(angle) * wob, 5.5, 0, 7);
+      g.fill();
+    }
+  }
 }
 
 export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = false) {
@@ -42,17 +68,24 @@ export function topGuard(g, x, y, angle, name, pct, state, timer, coat, main = f
   text(g, timer, lx + w / 2, ly + 30, 13.5, '#ffd166', 'center', 800);
 }
 
-export function beliefBubble(g, x, y, label) {
+export function beliefBubble(g, x, y, label, forgetSec = null, pct = 45) {
   const cx = BX + x, cy = BY + y;
   g.font = '800 17px Georgia,serif';
   const w = g.measureText(label).width + 28;
-  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), by = cy - 108;
+  const bx = Math.max(BX + 24, Math.min(BX + 984 - w, cx - w / 2)), by = cy - 118;
+  const h = forgetSec === null ? 36 : 54;
   g.fillStyle = 'rgba(255,243,214,.97)';
-  g.beginPath(); g.roundRect(bx, by, w, 36, 16); g.fill();
+  g.beginPath(); g.roundRect(bx, by, w, h, 16); g.fill();
   g.strokeStyle = '#ff5a4d'; g.lineWidth = 3; g.stroke();
-  g.beginPath(); g.arc(cx - 12, by + 48, 7, 0, 7); g.fill(); g.stroke();
-  g.beginPath(); g.arc(cx - 5, by + 62, 4.5, 0, 7); g.fill(); g.stroke();
-  text(g, label, bx + w / 2, by + 18, 17, '#7a1f1f', 'center', 800);
+  g.beginPath(); g.arc(cx - 12, by + h + 12, 7, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.arc(cx - 5, by + h + 26, 4.5, 0, 7); g.fill(); g.stroke();
+  text(g, label, bx + w / 2, by + 17, 17, '#7a1f1f', 'center', 800);
+  if (forgetSec !== null) {
+    // memory decay: belief % drains to zero over forgetSec
+    text(g, `forgets in ${forgetSec.toFixed(1)}s`, bx + w / 2 - 34, by + 40, 14.5, '#a31f14', 'center', 800);
+    g.fillStyle = '#e8d9b8'; g.fillRect(bx + w / 2 + 22, by + 34, 62, 10);
+    g.fillStyle = '#ff5a4d'; g.fillRect(bx + w / 2 + 22, by + 34, 62 * pct / 100, 10);
+  }
 }
 
 export function topPlayer(g, x, y, hidden, label) {

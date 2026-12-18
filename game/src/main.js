@@ -1,4 +1,4 @@
-// THE SALTRAIN LEDGER — r50 top-down level. Side-view sheets read
+// THE SALTRAIN LEDGER — r51 depth evidence on r50 top-down level. Side-view sheets read
 // as dense label collage vs clean top-down rivals (INKPAW pooled
 // 0.275, WRONGFOOT 0.350 at r49), so the level is now seen from
 // above: guards, cones, cover, moving rain shade, exit - one
@@ -72,15 +72,15 @@ function sceneCover() {
   topDesk(g, 340, 385);
   // MARA's cone spears east and dies in the moving rain shade
   topCone(g, 470, 250, 0.12, 330, 'WARY');
-  topCone(g, 180, 240, 1.35, 150, 'CALM');
+  topCone(g, 180, 240, 1.35, 205, 'CALM', 'lantern');
   rainShadeBand(g, 600, 240, 'slides → 2.4s');
   topExit(g, 928, 270, true);
   topGhost(g, 265, 385);
   topPrints(g, 640, 492, 310, 415, 7);
   printsLabel(470, 522);
-  beliefBubble(g, 470, 250, 'BELIEVES WEST ? 45%');
-  topGuard(g, 470, 250, 0.12, 'MARA', 45, 'WARY', 'looks away 1.4s', '#b44bf0', true);
-  topGuard(g, 180, 240, 1.35, 'HESK', 22, 'CALM', 'turns 3.1s', '#3f6fb5');
+  beliefBubble(g, 470, 250, 'BELIEVES WEST ? 45%', 4.2, 45);
+  topGuard(g, 470, 250, 0.12, 'MARA', 45, 'WARY', 'tracks belief · away 1.4s', '#b44bf0', true);
+  topGuard(g, 180, 240, 1.35, 'HESK', 22, 'CALM', 'lantern sweeps · turns 3.1s', '#3f6fb5');
   topRoute(g, [[px, py], [810, 330], [880, 300], [928, 272]]);
   topPlayer(g, px, py, true, 'YOU · HIDDEN');
   sentence('cover');
@@ -96,8 +96,8 @@ function sceneSeen() {
   topCover(g, 740, 360, 150, 74, 'crates', 'HIDE');
   topDesk(g, 90, 420);
   
-  topCone(g, 520, 230, 0.45, 300, 'SEEN');
-  topCone(g, 220, 300, -0.5, 200, 'SEARCHING');
+  topCone(g, 520, 230, 0.45, 300, 'SEEN', 'scent');
+  topCone(g, 220, 300, -0.5, 185, 'SEARCHING', 'listen');
   // lint smoke cloud swallowing the cone tip
   for (let i = 0; i < 26; i++) {
     const cx = BX + 790 + ((i * 53) % 140) - 70, cy = BY + 330 + ((i * 71) % 140) - 70;
@@ -107,8 +107,8 @@ function sceneSeen() {
   topExit(g, 928, 180, false);
   text(g, 'SMOKE -$150', BX + 760, BY + 452, 19, '#33414f', 'center', 800);
   beliefBubble(g, 520, 230, 'SEES YOU EAST ! 100%');
-  topGuard(g, 520, 230, 0.45, 'TOLL', 100, 'SEEN', 'break line!', '#3f6fb5', true);
-  topGuard(g, 220, 300, -0.5, 'VESK', 31, 'SEARCHING', 'away 1.8s', '#5d3a63');
+  topGuard(g, 520, 230, 0.45, 'TOLL', 100, 'SEEN', 'scents prints · break line!', '#3f6fb5', true);
+  topGuard(g, 220, 300, -0.5, 'VESK', 31, 'SEARCHING', 'listens · heard you 1.8s', '#5d3a63');
   topRoute(g, [[800, 330], [850, 250], [920, 190]]);
   topPlayer(g, 800, 330, false, 'YOU · SEEN — RUN');
   sentence('seen');
@@ -127,19 +127,19 @@ function sceneClatter() {
   // cork clatter rings west; MARA turns wrong toward the ghost
   g.strokeStyle = '#b8860b'; g.lineWidth = 4.4;
   for (const r of [30, 56, 84]) { g.beginPath(); g.arc(BX + 300, BY + 330, r, 0, 7); g.stroke(); }
-  text(g, 'CORK -$25', BX + 300, BY + 452, 19, '#7a5200', 'center', 800);
   topGhost(g, 170, 300);
   topPrints(g, 700, 470, 230, 340, 7);
   printsLabel(470, 492);
   topCone(g, 520, 270, 2.75, 280, 'SEARCHING');
-  topCone(g, 905, 355, 3.6, 140, 'CALM');
+  topCone(g, 905, 355, 3.6, 155, 'CALM', 'listen');
   rainShadeBand(g, 640, 220, 'slides → 3.8s');
   topExit(g, 928, 150, true);
-  beliefBubble(g, 520, 270, 'BELIEVES GHOST ? 62%');
-  topGuard(g, 520, 270, 2.75, 'MARA', 62, 'SEARCHING', 'away 2.1s', '#b44bf0', true);
-  topGuard(g, 905, 355, 3.6, 'ODILE', 9, 'CALM', 'turns 4.0s', '#2f5d50');
+  beliefBubble(g, 520, 270, 'BELIEVES GHOST ? 62%', 6.8, 62);
+  topGuard(g, 520, 270, 2.75, 'MARA', 62, 'SEARCHING', 'tracks belief · away 2.1s', '#b44bf0', true);
+  topGuard(g, 905, 355, 3.6, 'ODILE', 9, 'CALM', 'listens · turns 4.0s', '#2f5d50');
   topRoute(g, [[735, 265], [830, 210], [920, 158]]);
   topPlayer(g, 735, 265, true, 'YOU · HIDDEN');
+  text(g, 'CORK -$25 · ♪ heard, not seen', BX + 300, BY + 452, 19, '#5c3d00', 'center', 800);
   sentence('clatter');
   footerCover();
 }
@@ -154,15 +154,15 @@ function sceneRecovery() {
   topDesk(g, 385, 415);
   
   topCone(g, 480, 240, 0.1, 320, 'SEARCHING');
-  topCone(g, 850, 430, 3.8, 170, 'CALM');
+  topCone(g, 850, 430, 3.8, 185, 'CALM', 'scent');
   rainShadeBand(g, 610, 240, 'slides → 2.4s');
   topExit(g, 928, 260, true);
   topGhost(g, 230, 420);
   topPrints(g, 650, 480, 300, 460, 6);
   printsLabel(475, 518);
-  beliefBubble(g, 480, 240, 'BELIEVES WEST ? 38%');
-  topGuard(g, 480, 240, 0.1, 'MARA', 38, 'SEARCHING', 'away 2.6s', '#b44bf0', true);
-  topGuard(g, 850, 430, 3.8, 'TOLL', 18, 'CALM', 'turns 2.8s', '#3f6fb5');
+  beliefBubble(g, 480, 240, 'BELIEVES WEST ? 38%', 3.6, 38);
+  topGuard(g, 480, 240, 0.1, 'MARA', 38, 'SEARCHING', 'tracks belief · away 2.6s', '#b44bf0', true);
+  topGuard(g, 850, 430, 3.8, 'TOLL', 18, 'CALM', 'scents prints · turns 2.8s', '#3f6fb5');
   topRoute(g, [[725, 305], [820, 320], [890, 282], [928, 262]]);
   topPlayer(g, 725, 305, true, 'YOU · COOLING');
   coolsBar(725, 215, 76, 18);

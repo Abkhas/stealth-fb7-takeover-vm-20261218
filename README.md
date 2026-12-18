@@ -6,7 +6,7 @@
 
 **Bank the ledger. Carry the risk. Read the wardens.**
 
-A top-down stealth game across four rain-swept places - the Ink Quay, the Customs Vault, the Smugglers Stair and the Saltrain Gate Yard - each level seen from above: tiled floor, walls, cover, guard cones dying in a moving rain-shade band, belief bubble on the main warden (BELIEVES WEST ? 45%), backwards prints leading her to a ghost: 12 rounds x 32
+A top-down stealth game across four rain-swept places - the Ink Quay, the Customs Vault, the Smugglers Stair and the Saltrain Gate Yard - each level seen from above: tiled floor, walls, cover, guard cones dying in a moving rain-shade band, belief bubble on the main warden (BELIEVES WEST ? 45%, forgets in 4.2s with a decay bar), backwards prints leading her to a ghost, distinct wardens (MARA tracks belief, HESK sweeps a narrow lantern cone, ODILE/VESK listen on a wide dashed ear-arc - cork heard, not seen, TOLL scents prints on a dotted trail): 12 rounds x 32
 tide charts = 384 levels, 1,536 named wardens, 1,152 medals, 20 cover
 kinds. Every warden telegraphs on the board — a guard strip on the top board edge (all four wardens: name, WARY %,
 state, next-turn timer) — one detection plate per scene (headline merged with cools 76% -> 18% meter + look-away forecast) — and a move

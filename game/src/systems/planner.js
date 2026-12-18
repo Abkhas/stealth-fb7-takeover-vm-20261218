@@ -339,3 +339,15 @@ export function topDownLevel(){
   return ['top-down full level','tiled floor walls cover','cones die in rain shade','belief bubble main warden','prints ghost desk in room','no side-view label collage'];
 }
 export function topDownLevelLine(){ return topDownLevel().join(' | '); }
+
+// r51 depth evidence: r50 top-down lifted bracket avg to 0.642
+// but VM55/VM64/INKPAW verdicts still read rivals deeper -
+// memory decay ("forgets in 10.1s"), sound cues ("heard, not
+// seen"), distinct guard behaviours. Added in-world, no new HUD:
+// forgets timer + decay bar inside the belief bubble, cone shape
+// per behaviour (lantern narrow sweep / listener wide dashed
+// ear-arc / scent dotted trail), behaviour named in guard chip.
+export function depthEvidence(){
+  return ['belief forgets timer decay bar','heard not seen sound cue','lantern sweeps narrow cone','listens wide dashed ear arc','scents prints dotted trail','tracks belief main warden'];
+}
+export function depthEvidenceLine(){ return depthEvidence().join(' | '); }
