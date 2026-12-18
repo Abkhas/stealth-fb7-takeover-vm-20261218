@@ -122,3 +122,19 @@ export function proofStripLine(){
 export function sheetComposition(){
   return ['cover-dominant scene','seen recovery','clatter decoy','recovery gameplay + proof strip'];
 }
+
+// r19 side-view identity: ONE huge profile scene (customs-house
+// cross-section), watcher memory written ON the body as a sash -
+// name, wrong belief, suspicion % - not a HUD counter or strip.
+export function sideViewMemory(name, belief, pct){
+  return `${name} REMEMBERS: ${belief} ${pct}%`;
+}
+export function sideViewScene(){
+  return ['side-view cover: MARA profile, cone dies in rain curtain',
+    'seen: TOLL profile, lint smoke breaks the beam',
+    'clatter: MARA turns to the ghost, runner in shade',
+    'recovery: MARA searches west, proof strip'];
+}
+export function sideViewLine(){
+  return sideViewMemory('MARA','WEST ?','45') + ' | ' + sideViewScene()[0];
+}
