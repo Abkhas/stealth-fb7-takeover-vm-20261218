@@ -4,6 +4,7 @@ import { coolSuspicion, stateFor, suspicionRate } from '../game/src/systems/dete
 import { lookAwayIn, turnsIn, forecastLine } from '../game/src/systems/patrol.js';
 import { bankOutcome, carryOutcome, waitOutcome } from '../game/src/systems/economy.js';
 import { DECOY_PRICE, MARA_FOLLOW_SEC, backwardsPrints, maraFollowGhostIn, decoyOutcome, printToeAngle } from '../game/src/systems/belief.js';
+import { movePlan, movePlannerLine, timerChips } from '../game/src/systems/planner.js';
 import { inRainShade, shadeArrivesIn, windShoveIn, bandXAfterWind, bandCutsCone, seenInsideBandSlice, WIND_STEP } from '../game/src/systems/weather.js';
 let passed = 0, worstPeak = 0;
 for (let r = 0; r < ROUNDS.length; r++) for (let v = 0; v < VARIANTS; v++) {
@@ -34,4 +35,8 @@ if (backwardsPrints(7).length !== 7 || backwardsPrints(7)[0].side !== 'L') throw
 if (Math.abs(printToeAngle(0) - Math.PI) > 1e-9) throw new Error('toes point backwards');
 if (maraFollowGhostIn(0) !== 3.2 || maraFollowGhostIn(9) !== 0) throw new Error('follow timer');
 if (!decoyOutcome(45).line.includes('-$40')) throw new Error('decoy priced');
-console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s`);
+if (movePlan(45).length !== 4 || movePlan(45)[1].label !== 'DECOY -$40') throw new Error('planner options');
+if (!movePlannerLine(45).includes('BANK $180') || !movePlannerLine(45).includes('76%')) throw new Error('planner line');
+if (!timerChips('MARA',45,1.4,2.0)[0].includes('LOOKS AWAY 1.4s')) throw new Error('look-away chip');
+if (!timerChips('MARA',45,1.4,2.0)[1].includes('TURNS EAST 2.0s')) throw new Error('turn chip');
+console.log(`bot ${passed}/${LEVELS} unseen, worst peak ${worstPeak}%, wardens ${TOTAL_WARDENS}, medals ${MEDALS}, recovery 76%->18% 6s, wind shove 2.4s/+${WIND_STEP}px, band slice seen 82%->18%, decoy prints -$${DECOY_PRICE} MARA follows ghost ${MARA_FOLLOW_SEC}s, planner 4 priced options, timers LOOKS AWAY/TURNS EAST`);
