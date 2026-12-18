@@ -22,3 +22,17 @@ export function movePlannerLine(waryPct = 45){
 export function timerChips(name, pct, lookAwaySec, turnSec, seenAfter = 18){
   return [`${name} ${pct}% \u00b7 LOOKS AWAY ${lookAwaySec.toFixed(1)}s \u2192 seen ${seenAfter}%`];
 }
+// r13 guard strip: ALL FOUR wardens' state on one thin line inside the
+// top board edge - name, WARY %, state word, next-turn timer. Breadth
+// evidence without a rail: the playfield stays full width.
+export function guardStrip(wardens){
+  return wardens.map(w => ({
+    name: w[0], pct: w[1], state: w[2], timer: w[3],
+    label: `${w[0]} ${w[1]}% ${w[2]} \u00b7 ${w[3]}`,
+    color: w[2]==='SEEN' ? '#ff8a7a' : w[2]==='WARY' ? '#ffb35c'
+      : w[2]==='SEARCHING' ? '#ffd166' : '#a7ffc9',
+  }));
+}
+export function guardStripLine(wardens){
+  return guardStrip(wardens).map(w => w.label).join('  |  ');
+}
