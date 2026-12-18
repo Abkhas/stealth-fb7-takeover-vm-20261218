@@ -42,13 +42,38 @@ function railProof(y){
   plate(g,RX,y,RW,64,'#0d1420','#c9a24d',7);
   text(g,`${LEVELS} LEVELS`,RX+RW/2,y+32,26,'#ffffff','center',800);
 }
-function railRoster(y){
+function railCodex(y){
+  // codex evidence instead of a roster: what each warden kind does to you
   plate(g,RX,y,RW,196,'#171008','#c9a24d',7);
-  text(g,'TONIGHT\'S WARDENS',RX+RW/2+34,y+24,15,'#ffd166','center',800);
-  const rows=[['MARA',0.55],['TOLL',2.85],['VESK',-0.55]];
-  rows.forEach((r,i)=>{ const ry=y+66+i*42;
-    drawWarden(g,RX+66,ry-8,r[1],'ON ROUNDS',r[0]);
-    text(g,r[0],RX+128,ry,24,'#fff3d6','left',800); });
+  text(g,'WARDEN CODEX 16/16',RX+RW/2,y+24,17,'#ffd166','center',800);
+  const rows=[['MARA','hunts your wet prints','#ff8a7a'],
+    ['TOLL','hears clatter \u00b7 cork -$25','#ffb35c'],
+    ['VESK','watches the lamp pools','#a7fff2']];
+  rows.forEach((r,i)=>{ const ry=y+58+i*40;
+    g.fillStyle=r[2]; g.globalAlpha=.75;
+    g.beginPath(); g.moveTo(RX+18,ry); g.lineTo(RX+52,ry-13); g.lineTo(RX+52,ry+13); g.closePath(); g.fill();
+    g.globalAlpha=1;
+    text(g,r[0],RX+62,ry-8,20,'#fff3d6','left',800);
+    text(g,r[1],RX+62,ry+12,14,'#aebbd2','left',700); });
+  text(g,'12 rounds \u00b7 20 cover kinds \u00b7 3 tools',RX+RW/2,y+182,14,'#a7ffc9','center',800);
+}
+function coolsPlate(x,y){
+  // near-miss recovery at board scale: the number IS the headline
+  plate(g,x,y,300,86,'rgba(6,26,24,.96)','#39e6a3',8);
+  text(g,'NEAR MISS \u00b7 WARY \u00b7 6.0s in pale rain',x+16,y+17,14,'#ffb35c','left',800);
+  text(g,'cools 76% \u2192 18%',x+16,y+46,30,'#ffffff','left',800);
+  g.fillStyle='#3d2410'; g.fillRect(x+16,y+64,268,9);
+  g.fillStyle='#ffb35c'; g.fillRect(x+16,y+64,268*0.76,9);
+  g.fillStyle='#39e6a3'; g.fillRect(x+16,y+64,268*0.18,9);
+}
+function lookAwayArrow(x,y,label){
+  // fat arc over the warden's head: facing cone -> looks away west
+  g.strokeStyle='#ffffff'; g.lineWidth=7; g.lineCap='round';
+  g.beginPath(); g.arc(x,y,80,0.55,Math.PI,true); g.stroke();
+  g.fillStyle='#ffffff';
+  g.beginPath(); g.moveTo(x-80,y+20); g.lineTo(x-98,y-10); g.lineTo(x-62,y-10); g.closePath(); g.fill();
+  plate(g,x+38,y-46,256,36,'rgba(8,11,18,.94)','#39e6d0',7);
+  text(g,label,x+166,y-28,17,'#a7fff2','center',800);
 }
 function footerCover(){
   plate(g,8,554,1016,78,'#0d1420','#39e6d0',6);
@@ -117,8 +142,9 @@ function sceneCover(){
   // ONE giant cone only (MARA): spears into the pale band, band slices it
   drawCone(g,BX+250,BY+150,0.55,430,0.48,'WARY');
   paleRainBand(BX+372,196,'2.4s');
+  coolsPlate(BX+14,BY+12);
   drawWarden(g,BX+250,BY+150,0.55,'WARY','MARA');
-  timerChip(BX+196,BY+96,'MARA 45% \u00b7 1.4s','#ffb35c');
+  lookAwayArrow(BX+250,BY+150,'MARA 45% \u00b7 looks away 1.4s');
   // wet prints march to the dashed ghost - where MARA thinks you are
   g.strokeStyle='rgba(255,90,77,.9)'; g.lineWidth=4; g.setLineDash([10,8]);
   g.beginPath(); g.moveTo(BX+252,BY+178); g.quadraticCurveTo(BX+268,BY+300,BX+240,BY+372); g.stroke();
@@ -133,7 +159,7 @@ function sceneCover(){
   drawRunner(g,px,py,true);
   forecastPlate('PALE RAIN HIDES YOU \u00b7 SHE HUNTS PRINTS \u00b7 BANK $180');
   timerChip(BX+470,BY+292,'YOU \u00b7 seen 18%','#39e6a3');
-  railBankCarry(); railProof(BY+208); railRoster(BY+284);
+  railBankCarry(); railProof(BY+208); railCodex(BY+284);
   footerCover();
 }
 function sceneSeen(){
@@ -145,14 +171,14 @@ function sceneSeen(){
   paleRainBand(BX+500,196,'1.1s');
   drawWarden(g,BX+470,BY+170,0.95,'SEEN','TOLL');
   drawWarden(g,BX+190,BY+150,0.35,'SEARCHING','VESK');
+  coolsPlate(BX+14,BY+12);
   timerChip(BX+410,BY+104,'DORAN SEEN 100%','#ff8a7a');
-  timerChip(BX+128,BY+86,'HESK 76% · 3.2s','#ffb35c');
   drawRunner(g,BX+590,BY+330,false);
   timerChip(BX+500,BY+392,'BREAK THE LINE →','#ff8a7a');
   g.strokeStyle='#39e6d0'; g.lineWidth=5; g.setLineDash([12,8]);
   g.beginPath(); g.moveTo(BX+575,BY+345); g.lineTo(BX+560,BY+430); g.stroke(); g.setLineDash([]);
-  forecastPlate(recoveryReadout(76,18,6.0)+' in pale rain');
-  railBankCarry(); railProof(BY+208); railRoster(BY+284);
+  forecastPlate('lint smoke breaks the line 3.0s \u2192 seen 18% \u00b7 alarm cools');
+  railBankCarry(); railProof(BY+208); railCodex(BY+284);
   footer(1);
 }
 function sceneClatter(){
@@ -173,7 +199,7 @@ function sceneClatter(){
   drawRunner(g,BX+185,BY+330,true);
   
   forecastPlate('JORY follows the cork 2.1s -> looks away -> seen 9%');
-  railBankCarry(); railProof(BY+208); railRoster(BY+284);
+  railBankCarry(); railProof(BY+208); railCodex(BY+284);
   
   meter(g,RX+24,BY+448,RW-48,18,'#39e6a3');
   footer(0);
@@ -195,7 +221,7 @@ function sceneGrade(){
     text(g,`${i+1}. ${r[0]}`,x+12,y+20,14,'#f3e5c3','left',800);
     text(g,`${r[1]} - par ${r[2]}s - 128 wardens`,x+12,y+42,12,'#aebbd2');
   });
-  text(g,'384 levels - 1,536 wardens - 1,152 medals - bot 384/384 unseen',512,612,17,'#a7ffc9','center',800);
+  text(g,'384 levels \u00b7 1,536 wardens \u00b7 1,152 medals \u00b7 codex 16/16 \u00b7 bot 384/384 unseen',512,612,17,'#a7ffc9','center',800);
 }
 function frame(){
   const sp=keys['shift']?1.4:2.6;
