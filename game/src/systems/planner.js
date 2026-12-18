@@ -8,10 +8,10 @@ export function movePlan(waryPct = 45){
   const bank = bankOutcome(waryPct), decoy = decoyOutcome(waryPct);
   const wait = waitOutcome(76, 18, 2.4), carry = carryOutcome();
   return [
-    { key: 1, label: `BANK $${bank.value}`, note: `safe \u00b7 bell rings, she turns`, color: '#39e6a3' },
-    { key: 2, label: `DECOY -$${decoy.price}`, note: `MARA chases ghost ${decoy.followSec.toFixed(1)}s`, color: '#ff8a7a' },
-    { key: 3, label: 'WAIT 2.4s', note: `rain cools you, unseen`, color: '#39e6d0' },
-    { key: 4, label: `CARRY $${carry.value}`, note: `catch loses $${carry.atRisk}`, color: '#ffb35c' },
+    { key: 1, label: `BANK $${bank.value}`, note: `bell +15% \u00b7 away 1.4s`, color: '#39e6a3' },
+    { key: 2, label: `DECOY -$${decoy.price}`, note: `ghost ${decoy.followSec.toFixed(1)}s \u00b7 seen 18%`, color: '#ff8a7a' },
+    { key: 3, label: 'WAIT 2.4s', note: `cools 76%\u219218% \u00b7 6s rain`, color: '#39e6d0' },
+    { key: 4, label: `CARRY $${carry.value}`, note: `catch -$${carry.atRisk} \u00b7 seen 82%`, color: '#ffb35c' },
   ];
 }
 export function movePlannerLine(waryPct = 45){
@@ -305,3 +305,15 @@ export function figurePop(){
   return ['spotlight pools ink halos','dark under-outline figures','ground rings thicker','rain curtain thinned','sentence 30px verbs 21px'];
 }
 export function figurePopLine(){ return figurePop().join(' | '); }
+
+// r35 quantified cooldown + planner timings (VM64/INKPAW r34 loss
+// calls: quantified cooldown/planner readout, brighter colour-coded
+// cover, annotation-heavy): every planner note carries its timer/%,
+// watcher feet carry a draining cooldown bar (pct -> 18% in 6s),
+// HIDE cover brighter colour-coded wood + teal rim, route dashes +
+// chain-arrow weight + ink grain cut so numbers read at a glance.
+export function plannerTiming(){
+  return ['planner notes quantified','cooldown bar watcher feet','brighter colour-coded HIDE','route dashes cut','grain arrows thinned'];
+}
+export function plannerTimingLine(){ return plannerTiming().join(' | '); }
+export function cooldownReadout(pct){ return `${pct}% \u2192 18% \u00b7 cools 6s`; }
