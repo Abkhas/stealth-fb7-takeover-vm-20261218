@@ -167,3 +167,19 @@ export function nextMoveForecast(kind){
 export function nextMoveForecastLine(kind){
   const f=nextMoveForecast(kind); return f.title+' | '+f.forecast+' | '+f.options+' | '+f.note;
 }
+
+// r22 painted board: forecast WORDS only, painted in-world - the
+// priced options live in the footer, not on a dark HUD sign (r21
+// giant sign read as tutorial overlay and crowded the four places).
+export function paintedForecast(kind){
+  if(kind==='seen') return { kicker:'TIDE LEDGER \u00b7 FORECAST', forecast:'TOLL SEEN 100% \u2192 smoke breaks line 3.0s' };
+  if(kind==='clatter') return { kicker:'TIDE LEDGER \u00b7 FORECAST', forecast:'MARA away 2.1s \u2192 seen 9%' };
+  if(kind==='recovery') return { kicker:'TIDE LEDGER \u00b7 FORECAST', forecast:'MARA away 2.6s \u2192 seen 18%' };
+  return { kicker:'TIDE LEDGER \u00b7 FORECAST', forecast:'MARA looks away 1.4s \u2192 seen 18%' };
+}
+export function paintedForecastLine(kind){
+  const f=paintedForecast(kind); return f.kicker+' | '+f.forecast;
+}
+export function pricedFooterLine(waryPct=45){
+  return movePlan(waryPct).map(o=>`${o.key} ${o.label} ${o.note}`).join(' \u00b7 ');
+}

@@ -9,7 +9,7 @@ import { drawRunner, drawBeliefGhost, drawWarden, drawDesk, drawGate } from './a
 import { plate, text, chip, meter } from './hud/plates.js';
 import { recoveryReadout } from './systems/detection.js';
 import { decoyOutcome, maraFollowGhostIn } from './systems/belief.js';
-import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast } from './systems/planner.js';
+import { movePlan, guardStrip, almanacMechanics, detectionPlate, sceneMachinery, proofStripLine, sideViewMemory, nextMoveForecast, paintedForecast } from './systems/planner.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -256,7 +256,7 @@ function sceneSeen(){
   forecastSign(BX+16,BY+44,'seen');
   drawGuardStrip([['TOLL',100,'SEEN','break line!'],['VESK',31,'SEARCHING','away 1.8s'],
     ['MARA',58,'WARY','turns 2.2s'],['HESK',12,'CALM','turns 3.6s']]);
-  footer(1);
+  footerCover();
 }
 function sceneClatter(){
   header(7,8,'0:58.4',0,'CLATTER','#ffd166');
@@ -278,10 +278,10 @@ function sceneClatter(){
   drawBeliefGhost(g,BX+348,BY+372);
   drawBeliefBubble(BX+500,BY+180,sceneMachinery('clatter').belief,62,'#ffd166');
   drawRoutePrediction([[BX+185,BY+336],[BX+430,BY+452],[BX+700,BY+440],[BX+884,BY+240]],sceneMachinery('clatter').route);
-  forecastSign(BX+330,BY+44,'clatter');
+  forecastSign(BX+250,BY+44,'clatter');
   drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
     ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
-  footer(2);
+  footerCover();
 }
 function sceneRecovery(){
   // r18: shot 4 = SECOND GAMEPLAY STATE (near-miss recovery), not a
@@ -550,19 +550,28 @@ function sideDesk(x,ground){
   text(g,'CARRY $360 at risk',x,ground-18,15,'#ffb35c','center',800);
 }
 
-// r21: giant NEXT MOVE forecast as hanging place signage - forecast
-// timer + priced options at cover scale inside each of the 4 places
+// r22: forecast as an in-world PAINTED board - weathered planks,
+// cream paint, forecast words only, smaller; priced options moved
+// back to the footer (r21 dark sign read as tutorial overlay)
 function forecastSign(x,y,kind){
-  const f=nextMoveForecast(kind), w=664, h=108;
-  g.strokeStyle='#2e2013'; g.lineWidth=8; g.lineCap='round';
-  g.beginPath(); g.moveTo(x+70,y); g.lineTo(x+70,y-26); g.moveTo(x+w-70,y); g.lineTo(x+w-70,y-26); g.stroke();
-  g.fillStyle='rgba(8,16,24,.96)'; g.beginPath(); g.roundRect(x,y,w,h,12); g.fill();
-  g.strokeStyle='#39e6d0'; g.lineWidth=4; g.stroke();
-  g.fillStyle='#ffd166'; g.beginPath(); g.roundRect(x+14,y+12,176,42,8); g.fill();
-  text(g,f.title,x+102,y+33,25,'#10131c','center',800);
-  text(g,f.forecast,x+206,y+33,25,'#ffffff','left',800);
-  text(g,f.options,x+w/2,y+72,22,'#a7ffc9','center',800);
-  text(g,f.note,x+w/2,y+96,17,'#ffb35c','center',800);
+  const f=paintedForecast(kind), w=496, h=66;
+  g.save(); g.translate(x+w/2,y+h/2); g.rotate(-0.018); g.translate(-w/2,-h/2);
+  // posts + planks
+  g.fillStyle='#4a3220'; g.fillRect(34,-16,14,h+22); g.fillRect(w-48,-16,14,h+22);
+  const planks=['#7a5636','#86603c','#75522f'];
+  planks.forEach((c,i)=>{ g.fillStyle=c; g.fillRect(0,i*22,w,21); });
+  g.strokeStyle='rgba(46,32,19,.85)'; g.lineWidth=2;
+  planks.forEach((c,i)=>{ g.beginPath(); g.moveTo(0,i*22+21.5); g.lineTo(w,i*22+21.5); g.stroke(); });
+  // wood grain + nails
+  g.strokeStyle='rgba(58,38,20,.45)'; g.lineWidth=1.4;
+  for(let i=0;i<9;i++){ const gy=8+i*7; g.beginPath(); g.moveTo(14,gy);
+    g.bezierCurveTo(w*0.3,gy+3,w*0.6,gy-3,w-14,gy+2); g.stroke(); }
+  g.fillStyle='#2e2013';
+  for(const nx of [18,w-18]) for(const ny of [11,33,55]){ g.beginPath(); g.arc(nx,ny,3.4,0,7); g.fill(); }
+  // painted words, slightly worn cream
+  text(g,f.kicker,w/2,17,13,'rgba(255,226,160,.92)','center',800);
+  text(g,f.forecast,w/2,45,21,'#fff6df','center',800);
+  g.restore();
 }
 function sceneSideCover(){
   header(1,22,'0:12.0',null,'NEAR MISS','#ffb35c');
@@ -577,7 +586,7 @@ function sceneSideCover(){
   sideRunner(BX+712,ground,true,'YOU \u00b7 HIDDEN 18%');
   sideRoute([[BX+742,ground+30],[BX+806,ground-16],[BX+884,ground-72]],'ROUTE \u00b7 gangplank up \u2192 FERRY GATE');
   forecastSign(BX+16,BY+14,'cover');
-  footer(0);
+  footerCover();
 }
 function sceneSideSeen(){
   header(2,64,'1:01.4',540,'SEEN','#ff6b5e');
@@ -595,7 +604,7 @@ function sceneSideSeen(){
   forecastSign(BX+16,BY+44,'seen');
   drawGuardStrip([['TOLL',100,'SEEN','break line!'],['VESK',31,'SEARCHING','away 1.8s'],
     ['MARA',58,'WARY','turns 2.2s'],['HESK',12,'CALM','turns 3.6s']]);
-  footer(1);
+  footerCover();
 }
 function sceneSideClatter(){
   header(8,8,'0:58.4',0,'CLATTER','#ffd166');
@@ -611,10 +620,10 @@ function sceneSideClatter(){
   rainCurtain(BX+648,248,'SKYLIGHT RAIN \u00b7 wind 3.8s \u2192');
   sideRunner(BX+762,BY+262,true,'YOU \u00b7 HIDDEN 9%');
   sideRoute([[BX+792,BY+292],[BX+838,BY+240],[BX+884,BY+206],[BX+922,BY+182]],'ROUTE \u00b7 stair zigzag \u2192 GATE',40);
-  forecastSign(BX+330,BY+44,'clatter');
+  forecastSign(BX+250,BY+44,'clatter');
   drawGuardStrip([['MARA',62,'SEARCHING','away 2.1s'],['VESK',44,'WARY','turns 1.6s'],
     ['TOLL',18,'CALM','turns 2.9s'],['ODILE',7,'CALM','away 4.4s']]);
-  footer(2);
+  footerCover();
 }
 function sceneSideRecovery(){
   header(12,18,'2:04.7',720,'COOLING','#39e6a3');
