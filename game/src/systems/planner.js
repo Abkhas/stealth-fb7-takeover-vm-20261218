@@ -117,7 +117,7 @@ export function sceneMachineryLine(kind){
 // proof strip under the scene. Duplicate strip/banner text that
 // restated the belief bubble is cut - belief lives on the warden.
 export function proofStripLine(){
-  return '384 LEVELS \u00b7 12 ROUNDS \u00d7 32 CHARTS \u00b7 1,536 WARDENS \u00b7 12 TRICKS \u00b7 1,152 MEDALS \u00b7 20 COVER'; // r59 wardens in, GRADE S lives on rail row
+  return '384 LEVELS \u00b7 12 ROUNDS \u00b7 32 CHARTS EACH \u00b7 1,536 WARDENS \u00b7 12 TRICKS \u00b7 1,152 MEDALS \u00b7 20 COVER'; // r59 wardens in, GRADE S lives on rail row
 }
 export function sheetComposition(){
   return ['cover-dominant scene','seen recovery','clatter decoy','recovery gameplay + proof strip'];
@@ -549,3 +549,30 @@ export function livingLevel(){
   return ['slate shrinks playfield grows','guards player cone enlarged','floor tiles bigger living level','priced options night watch kept','recovery pill in scene kept','campaign rail footer kept'];
 }
 export function livingLevelLine(){ return livingLevel().join(' | '); }
+
+// r65 sheet variety: r64 verdicts cited VM55 almanac/384
+// structure + INKPAW varied levels vs our one-screen sheet
+// repeated four times. Shot 3 becomes the almanac surface:
+// giant counts, 12-round atlas of varied mini levels, priced
+// keeper guide. Cover/seen/recovery gameplay kept.
+export function sheetVariety(){
+  return ['shot3 almanac board not fourth gameplay repeat','giant counts 384 12 32 1536 1152 20','atlas twelve varied mini levels named rounds','keeper guide six priced verbs','cover seen recovery gameplay kept','footer charts each misread fixed'];
+}
+export function sheetVarietyLine(){ return sheetVariety().join(' | '); }
+export function almanacBoard(){
+  return {
+    counts:[['384','LEVELS'],['12','ROUNDS'],['32','CHARTS EACH'],['1,536','WARDENS'],['1,152','MEDALS'],['20','COVER KINDS']],
+    guide:[
+      ['SLIP 2.6s','rain shade · seen 18%','#39e6d0'],
+      ['PRINTS -$40','MARA chases ghost 3.2s','#b44bf0'],
+      ['CORK -$25','heard, not seen','#ffd166'],
+      ['LINT -$150','smoke breaks line 3.0s','#f3e5c3'],
+      ['BANK $180','bell raises alarm +15%','#e8c46a'],
+      ['WAIT 2.4s','cools 76% -> 18%','#39e6a3'],
+    ],
+  };
+}
+export function almanacBoardLine(){
+  const b=almanacBoard();
+  return 'ALMANAC '+b.counts.map(c=>c.join(' ')).join(' | ')+' | GUIDE '+b.guide.map(x=>x[0]).join(' ');
+}

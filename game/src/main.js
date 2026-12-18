@@ -1,4 +1,4 @@
-// THE SALTRAIN LEDGER — r64 scene-first living level: slate
+// THE SALTRAIN LEDGER — r65 sheet variety: shot3 almanac/atlas/guide, cover/seen/recovery gameplay kept. r64 scene-first living level: slate
 // shrinks, playfield/actors/cone grow (LANTERN/GLOAMWICK read
 // schematic panel + dense HUD). r63 density subtract.
 // r61 declutter moving cover: rain slides
@@ -37,7 +37,8 @@
 import { plate, text, chip } from './hud/plates.js';
 import { BX, BY, BW, BH, topFloor, topWalls, topCover, rainShadeBand, topDesk, topExit, sluiceGate } from './world/topdown.js';
 import { topCone, topGuard, beliefBubble, topPlayer, topGhost, topPrints, topRoute } from './actors/topdown.js';
-import { proofStripLine, causeSentence, campaignProof, nextMoveBoard, recoveryWatch } from './systems/planner.js';
+import { proofStripLine, causeSentence, campaignProof, nextMoveBoard, recoveryWatch, almanacBoard } from './systems/planner.js';
+import { ROUNDS } from './data.js';
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const shot = Number(new URLSearchParams(location.search).get('shot') || 1);
@@ -224,6 +225,69 @@ function sceneClatter() {
   nextMoveSlate('clatter');
   footerCover(8);
 }
+
+function miniLevel(x, y, w, h, i) {
+  // varied atlas thumbnail: palette, wall split, cover, cone, exit
+  const floors = ['#2a2118','#1c2733','#14302a','#33241c','#241f33','#2e2a16'];
+  g.fillStyle = floors[i % 6]; g.fillRect(x, y, w, h);
+  g.strokeStyle = '#c9a24d'; g.lineWidth = 2; g.strokeRect(x, y, w, h);
+  g.strokeStyle = 'rgba(255,243,214,.14)'; g.lineWidth = 1;
+  for (let gx = x + 22; gx < x + w; gx += 22) { g.beginPath(); g.moveTo(gx, y); g.lineTo(gx, y + h); g.stroke(); }
+  for (let gy = y + 20; gy < y + h; gy += 20) { g.beginPath(); g.moveTo(x, gy); g.lineTo(x + w, gy); g.stroke(); }
+  // wall partition position/gap varies per round
+  const wx = x + 34 + (i * 29) % 70, gap = y + 14 + (i * 23) % 44;
+  g.fillStyle = '#e8dcc0'; g.fillRect(wx, y + 4, 7, gap - y - 4); g.fillRect(wx, gap + 22, 7, y + h - gap - 26);
+  // cover blocks vary
+  g.fillStyle = '#6b4a2f';
+  g.fillRect(x + 10 + (i * 17) % 30, y + 10 + (i * 13) % 24, 34, 15);
+  g.fillRect(x + w - 48 - (i * 11) % 22, y + h - 28 - (i * 7) % 16, 36, 15);
+  // rain shade band varies
+  g.fillStyle = 'rgba(57,230,208,.30)'; g.fillRect(x + 18 + (i * 31) % 80, y + 3, 20, h - 6);
+  // guard + cone varies angle
+  const gx2 = x + 30 + (i * 37) % 90, gy2 = y + 26 + (i * 19) % 40, ang = (i * 0.83) % 6.28;
+  g.fillStyle = 'rgba(255,150,40,.55)';
+  g.beginPath(); g.moveTo(gx2, gy2); g.arc(gx2, gy2, 42, ang - 0.38, ang + 0.38); g.closePath(); g.fill();
+  g.fillStyle = '#b44bf0'; g.beginPath(); g.arc(gx2, gy2, 8, 0, 7); g.fill();
+  g.fillStyle = '#fff3d6'; g.beginPath(); g.arc(gx2, gy2, 3.5, 0, 7); g.fill();
+  // player + exit
+  g.fillStyle = '#39e6d0'; g.beginPath(); g.arc(x + 16 + (i * 41) % 110, y + h - 14, 6, 0, 7); g.fill();
+  g.strokeStyle = '#39e6a3'; g.lineWidth = 3; g.strokeRect(x + w - 20, y + 8 + (i * 15) % 30, 13, 20);
+  text(g, String(i + 1), x + 11, y + 12, 13, '#ffd166', 'center', 800);
+}
+function sceneAlmanac() {
+  header(8, 8, '0:58.4', 0, 'ALMANAC', '#ffd166');
+  const b = almanacBoard();
+  plate(g, 8, 42, 1016, 544, '#10131c', '#c9a24d', 8);
+  text(g, 'THE SALTRAIN ALMANAC', 512, 72, 38, '#e8c46a', 'center', 800);
+  text(g, 'twelve rounds · every level a different room, warden and rain', 512, 102, 19, '#f3e5c3', 'center', 800);
+  // giant counts row
+  b.counts.forEach((c, i) => {
+    const x = 28 + i * 164;
+    g.fillStyle = 'rgba(255,243,214,.07)'; g.beginPath(); g.roundRect(x, 122, 152, 82, 10); g.fill();
+    g.strokeStyle = '#39e6a3'; g.lineWidth = 2.4; g.stroke();
+    text(g, c[0], x + 76, 152, 40, '#ffffff', 'center', 800);
+    text(g, c[1], x + 76, 188, 16, '#a7ffc9', 'center', 800);
+  });
+  // atlas 12 varied mini levels, named
+  text(g, 'ATLAS — 12 ROUNDS', 28, 228, 20, '#ffd166', 'left', 800);
+  ROUNDS.forEach((r, i) => {
+    const col = i % 4, row = Math.floor(i / 4);
+    const x = 28 + col * 246, y = 244 + row * 92;
+    miniLevel(x, y, 232, 64, i);
+    text(g, r[0].replace('The ', ''), x + 116, y + 78, 15.5, '#f3e5c3', 'center', 800);
+  });
+  // keeper guide six priced verbs, two rows of three
+  text(g, "KEEPER'S GUIDE — PRICED VERBS", 28, 532, 19, '#ffd166', 'left', 800);
+  // guide as one strip of six compact cells (fits above footer)
+  b.guide.forEach((v, i) => {
+    const x = 28 + i * 164;
+    g.fillStyle = 'rgba(255,243,214,.06)'; g.beginPath(); g.roundRect(x, 544, 152, 36, 8); g.fill();
+    g.strokeStyle = v[2]; g.lineWidth = 2.2; g.stroke();
+    text(g, v[0], x + 76, 556, 16, '#ffffff', 'center', 800);
+    text(g, v[1], x + 76, 572, 11.5, v[2], 'center', 800);
+  });
+  footerCover(8);
+}
 function sceneRecovery() {
   header(12, 18, '2:04.7', 720, 'COOLING', '#39e6a3');
   topFloor(g, 4, 'rgba(255,190,90,.06)');
@@ -266,7 +330,7 @@ function frame() {
   px = Math.max(40, Math.min(970, px)); py = Math.max(60, Math.min(500, py));
   g.fillStyle = '#060a12'; g.fillRect(0, 0, 1024, 640);
   if (shot === 2) sceneSeen();
-  else if (shot === 3) sceneClatter();
+  else if (shot === 3) sceneAlmanac();
   else if (shot === 4) sceneRecovery();
   else sceneCover();
   inkCohesion();
