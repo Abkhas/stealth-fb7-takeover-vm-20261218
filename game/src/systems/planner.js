@@ -183,3 +183,34 @@ export function paintedForecastLine(kind){
 export function pricedFooterLine(waryPct=45){
   return movePlan(waryPct).map(o=>`${o.key} ${o.label} ${o.note}`).join(' \u00b7 ');
 }
+
+// r23 interlock verbs: the mechanics are ONE causal loop, not isolated
+// counters - prints lie -> belief flips -> watcher spends her timer on
+// the ghost -> your suspicion cools while she is wrong. Each step's
+// output is the next step's input (price paid, belief held, seconds
+// bought, % cooled), drawn as numbered badges ON the scene objects.
+export function causalLoop(kind){
+  if(kind==='seen') return [
+    { verb:'SEEN 100%', feeds:'smoke' },
+    { verb:'SMOKE -$150', feeds:'line broken' },
+    { verb:'LINE BROKEN 3.0s', feeds:'cools' },
+    { verb:'COOLS 76%\u219218%', feeds:'gate' } ];
+  if(kind==='clatter') return [
+    { verb:'CORK -$25', feeds:'turns' },
+    { verb:'MARA TURNS', feeds:'ghost' },
+    { verb:'PRINTS -$40 \u2192 GHOST', feeds:'hidden' },
+    { verb:'HIDDEN 9%', feeds:'gate' } ];
+  if(kind==='recovery') return [
+    { verb:'PRINTS -$40', feeds:'believes west' },
+    { verb:'BELIEVES WEST ?', feeds:'searches wrong' },
+    { verb:'SEARCHES WRONG 3.2s', feeds:'cools' },
+    { verb:'COOLS 76%\u219218%', feeds:'gate' } ];
+  return [
+    { verb:'PRINTS -$40', feeds:'believes west' },
+    { verb:'BELIEVES WEST ?', feeds:'chases ghost' },
+    { verb:'CHASES GHOST 3.2s', feeds:'cools' },
+    { verb:'COOLS 76%\u219218%', feeds:'gate' } ];
+}
+export function causalLoopLine(kind){
+  return causalLoop(kind).map((s,i)=>`${i+1} ${s.verb}`).join(' \u2192 ');
+}
