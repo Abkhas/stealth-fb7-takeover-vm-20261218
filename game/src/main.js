@@ -31,37 +31,31 @@ function railBankCarry(){
   text(g,'NEXT MOVE',RX+RW/2,BY+22,16,'#ffd166','center',800);
   const b=bankOutcome(45), c=carryOutcome(), w=waitOutcome(45,18,2.4);
   plate(g,RX+12,BY+38,RW-24,46,'#123524','#39e6a3',6);
-  text(g,'1  BANK $180',RX+24,BY+54,19,'#a7ffc9','left',800);
-  text(g,'WARY 45% -> 60%',RX+24,BY+73,13,'#e8f5e9');
+  text(g,'1  BANK $180',RX+RW/2,BY+61,24,'#a7ffc9','center',800);
   plate(g,RX+12,BY+90,RW-24,46,'#3d2410','#ffb35c',6);
-  text(g,'2  CARRY $360',RX+24,BY+106,19,'#ffd9a0','left',800);
-  text(g,'lose $360 if caught',RX+24,BY+125,13,'#fff0dd');
+  text(g,'2  CARRY $360',RX+RW/2,BY+113,24,'#ffd9a0','center',800);
   plate(g,RX+12,BY+142,RW-24,46,'#0b3230','#39e6d0',6);
-  text(g,'3  WAIT 2.4s',RX+24,BY+158,19,'#a7fff2','left',800);
-  text(g,'seen 45% -> 18%',RX+24,BY+177,13,'#e0fffa');
+  text(g,'3  WAIT 2.4s',RX+RW/2,BY+165,24,'#a7fff2','center',800);
   return [b,c,w];
 }
 function railProof(y){
   plate(g,RX,y,RW,64,'#0d1420','#c9a24d',7);
-  text(g,`${LEVELS} LEVELS · ${TOTAL_WARDENS.toLocaleString()} WARDENS`,RX+RW/2,y+24,17,'#ffffff','center',800);
-  text(g,`${MEDALS.toLocaleString()} medals · ${COVER_KINDS.length} cover kinds`,RX+RW/2,y+46,13,'#f3e5c3','center');
+  text(g,`${LEVELS} LEVELS`,RX+RW/2,y+32,26,'#ffffff','center',800);
 }
 function railRoster(y){
   plate(g,RX,y,RW,196,'#171008','#c9a24d',7);
   text(g,'TONIGHT\'S WARDENS',RX+RW/2,y+24,15,'#ffd166','center',800);
-  const rows=[['MARA','hunts wet prints',0.55],['TOLL','never hurries',2.85],['VESK','forgets fast',-0.55]];
-  rows.forEach((r,i)=>{ const ry=y+62+i*46;
-    drawWarden(g,RX+40,ry-6,r[2],'ON ROUNDS',r[0]);
-    text(g,r[0],RX+98,ry-8,17,'#fff3d6','left',800);
-    text(g,r[1],RX+98,ry+12,13,'#d8c58f','left'); });
+  const rows=[['MARA',0.55],['TOLL',2.85],['VESK',-0.55]];
+  rows.forEach((r,i)=>{ const ry=y+58+i*44;
+    drawWarden(g,RX+66,ry-8,r[1],'ON ROUNDS',r[0]);
+    text(g,r[0],RX+128,ry,24,'#fff3d6','left',800); });
 }
 function footer(activeTool){
   plate(g,8,554,1016,78,'#0d1420','#c9a24d',6);
   TOOLS.forEach((tool,i)=>{
     const x=18+i*248;
     plate(g,x,566,232,54,i===activeTool?'#24304a':'#141d2e',i===activeTool?'#ffd166':'#5b6b86',6);
-    text(g,`[${tool.key}] ${tool.name} x${tool.count}`,x+116,586,19,'#f3e5c3','center',800);
-    text(g,`-$${tool.price}`,x+116,608,14,'#ffd166','center',800);
+    text(g,`[${tool.key}] ${tool.name} -$${tool.price}`,x+116,594,21,'#f3e5c3','center',800);
   });
   text(g,'WASD move · SHIFT tiptoe',890,594,15,'#aebbd2','center',800);
 }
@@ -116,7 +110,7 @@ function sceneCover(){
   drawDesk(g,BX+300,BY+292); drawGate(g,BX+690,BY+300,true);
   // cones FIRST: MARA's cone spears into the pale band and the band edge
   // visibly slices it — inside the slice seen% drops 82% -> 18%
-  drawCone(g,BX+250,BY+150,0.55,300,0.36,'WARY');
+  drawCone(g,BX+250,BY+150,0.55,345,0.43,'WARY');
   drawCone(g,BX+620,BY+120,2.85,175,0.36,'ON ROUNDS');
   drawCone(g,BX+150,BY+400,-0.55,175,0.36,'WARY');
   paleRainBand(BX+372,196,'2.4s');
@@ -139,7 +133,8 @@ function sceneCover(){
   plate(g,BX+140,BY+318,196,32,'rgba(60,10,8,.94)','#ff5a4d',6);
   text(g,'MARA thinks: HERE',BX+238,BY+334,16,'#ffd9d2','center',800);
   drawRunner(g,px,py,true);
-  forecastPlate('SHE HUNTS YOUR WET PRINTS — YOU ARE NOT THERE · seen 18%');
+  forecastPlate('PALE RAIN HIDES YOU · SHE HUNTS PRINTS · BANK $180');
+  timerChip(BX+470,BY+292,'YOU · seen 18%','#39e6a3');
   railBankCarry(); railProof(BY+208); railRoster(BY+284);
   footer(0);
 }

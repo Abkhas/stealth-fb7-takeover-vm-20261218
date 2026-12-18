@@ -2,10 +2,10 @@
 // windows, hanging lamps, barrels, a sleeping cat - a place people work in,
 // not a checkerboard diagram (r6 scene-class fix from gate verdicts).
 export function drawFloor(g,x,y,w,h,seed=0){
-  g.fillStyle='#54402a'; g.fillRect(x,y,w,h);
+  g.fillStyle='#7d6242'; g.fillRect(x,y,w,h);
   const plank=34;
   for(let py=y,i=0;py<y+h;py+=plank,i++){
-    g.fillStyle=i%2?'#5d4830':'#503c28'; g.fillRect(x,py,w,plank-2);
+    g.fillStyle=i%2?'#8a6d49':'#755a3a'; g.fillRect(x,py,w,plank-2);
     g.strokeStyle='rgba(30,20,10,.55)'; g.lineWidth=1.4;
     g.beginPath(); g.moveTo(x,py+plank-2); g.lineTo(x+w,py+plank-2); g.stroke();
     g.strokeStyle='rgba(120,90,55,.5)';
@@ -15,7 +15,7 @@ export function drawFloor(g,x,y,w,h,seed=0){
     g.beginPath(); g.moveTo(x,py+plank/2);
     g.bezierCurveTo(x+w*.3,py+plank/2-4,x+w*.6,py+plank/2+4,x+w,py+plank/2); g.stroke();
   }
-  g.fillStyle='rgba(122,44,44,.85)'; g.fillRect(x+70,y+h-118,w-210,64);
+  g.fillStyle='rgba(165,62,52,.92)'; g.fillRect(x+70,y+h-118,w-210,64);
   g.strokeStyle='#c9a24d'; g.lineWidth=2.4; g.strokeRect(x+78,y+h-110,w-226,48);
   g.strokeStyle='rgba(201,162,77,.5)';
   for(let rx=x+110;rx<x+w-170;rx+=44){ g.beginPath();
@@ -23,14 +23,14 @@ export function drawFloor(g,x,y,w,h,seed=0){
     g.lineTo(rx+16,y+h-102); g.closePath(); g.stroke(); }
   for(const [px,py,pr] of [[180,250,44],[520,300,56],[330,120,36],[640,430,48]]){
     const rg=g.createRadialGradient(x+px,y+py,4,x+px,y+py,pr);
-    rg.addColorStop(0,'rgba(170,220,225,.5)'); rg.addColorStop(1,'rgba(120,180,195,.06)');
+    rg.addColorStop(0,'rgba(205,245,248,.72)'); rg.addColorStop(1,'rgba(120,180,195,.06)');
     g.fillStyle=rg; g.beginPath(); g.ellipse(x+px,y+py,pr,pr*.42,0,0,7); g.fill();
     g.strokeStyle='rgba(220,245,245,.5)'; g.lineWidth=1.4;
     g.beginPath(); g.ellipse(x+px,y+py,pr*.55,pr*.24,0,0.3,2.6); g.stroke();
   }
 }
 function shelf(g,x,y,w){
-  g.fillStyle='#2e2013'; g.fillRect(x,y,w,58);
+  g.fillStyle='#4a3520'; g.fillRect(x,y,w,58);
   g.fillStyle='#6b4a2a'; g.fillRect(x,y+52,w,6);
   const cols=['#8e3b2f','#2f5d50','#31456e','#8a6d2f','#5d3a63','#7a4a2b','#3f6b35'];
   let bx=x+6;
@@ -56,7 +56,7 @@ function windowRain(g,x,y){
 }
 function lamp(g,x,y){
   const rg=g.createRadialGradient(x,y,4,x,y,86);
-  rg.addColorStop(0,'rgba(255,214,130,.5)'); rg.addColorStop(1,'rgba(255,214,130,0)');
+  rg.addColorStop(0,'rgba(255,226,155,.72)'); rg.addColorStop(1,'rgba(255,214,130,0)');
   g.fillStyle=rg; g.beginPath(); g.arc(x,y,86,0,7); g.fill();
   g.strokeStyle='#1c1409'; g.lineWidth=3;
   g.beginPath(); g.moveTo(x,y-46); g.lineTo(x,y-12); g.stroke();
@@ -107,8 +107,8 @@ function clerk(g,x,y){
   g.fillStyle='#8e3b2f'; g.fillRect(x+26,y+14,11,8);
 }
 export function drawInhabited(g,x,y,w,h,seed=0){
-  g.fillStyle='#3a2c1c'; g.fillRect(x,y,w,66);
-  g.fillStyle='#2e2114'; g.fillRect(x,y+62,w,5);
+  g.fillStyle='#5a4630'; g.fillRect(x,y,w,66);
+  g.fillStyle='#43331f'; g.fillRect(x,y+62,w,5);
   shelf(g,x+14,y+6,238); shelf(g,x+470,y+6,250);
   windowRain(g,x+272,y+4); windowRain(g,x+356,y+4);
   crateStack(g,x+22,y+250); barrel(g,x+52,y+428); barrel(g,x+96,y+446);
